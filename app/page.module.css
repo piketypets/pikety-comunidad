@@ -1,0 +1,397 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-light);
+}
+
+/* Header */
+.header {
+  background-color: var(--bg-dark);
+  color: #ffffff;
+  width: 100%;
+}
+
+.headerInner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.logoLink {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logoImg {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+.navDesktop {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.navButton {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 400;
+  cursor: pointer;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: opacity 0.15s ease;
+}
+
+.navButton:hover {
+  opacity: 0.85;
+}
+
+.navButtonActive {
+  background-color: var(--brand-primary);
+  color: #ffffff;
+  font-weight: 600;
+  padding: 8px 18px;
+}
+
+.loginButton {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.loginButton:hover {
+  opacity: 0.85;
+}
+
+.menuToggle {
+  display: none;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mobileMenu {
+  display: none;
+}
+
+/* Simple "Próximamente" Notice */
+.noticeBar {
+  max-width: 1200px;
+  width: calc(100% - 48px);
+  margin: 16px auto 0;
+  background-color: #ffffff;
+  border: 1px solid var(--brand-primary);
+  border-left: 4px solid var(--brand-secondary);
+  border-radius: 8px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--text-primary);
+  box-shadow: 0 4px 12px rgba(46, 46, 46, 0.06);
+}
+
+.noticeClose {
+  background: transparent;
+  border: 1px solid #d5d7dc;
+  color: var(--text-secondary);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 15px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.noticeClose:hover {
+  background-color: var(--bg-light);
+}
+
+/* Main Content */
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 36px 24px 72px;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+.breadcrumbLink {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 15px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.breadcrumbLink:hover {
+  text-decoration: underline;
+}
+
+.breadcrumbCurrent {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.title {
+  margin: 0 0 8px;
+  font-size: 34px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--bg-dark);
+}
+
+.subtitle {
+  margin: 0 0 32px;
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+/* Cards Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background-color: var(--surface-white);
+  border: none;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 16px rgba(46, 46, 46, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(46, 46, 46, 0.1);
+}
+
+.cardIconWrap {
+  width: 100%;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.cardIcon {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.cardTitle {
+  margin: 0 0 8px;
+  font-size: 18px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--bg-dark);
+}
+
+.cardDescription {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--brand-primary);
+}
+
+/* Footer */
+.footer {
+  background-color: var(--brand-tertiary);
+  color: var(--text-secondary);
+  width: 100%;
+  padding: 48px 0 28px;
+}
+
+.footerInner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.footerTop {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 40px;
+}
+
+.footerBrand {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footerLogo {
+  height: 46px;
+  width: auto;
+  align-self: flex-start;
+  display: block;
+}
+
+.footerLegal {
+  margin: 0;
+  max-width: 340px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.footerColTitle {
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--bg-dark);
+}
+
+.footerList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footerLink {
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: left;
+  font-size: 15px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.footerLink:hover {
+  text-decoration: underline;
+}
+
+.footerCopyright {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footerTop {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Fold header menu before horizontal overflow */
+@media (max-width: 920px) {
+  .navDesktop,
+  .loginButton {
+    display: none;
+  }
+
+  .menuToggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .mobileMenu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 24px 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .mobileMenu .navButton,
+  .mobileMenu .loginButton {
+    display: block;
+    width: 100%;
+    text-align: left;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .headerInner {
+    padding: 0 16px;
+  }
+
+  .mobileMenu {
+    padding: 0 16px 16px;
+  }
+
+  .noticeBar {
+    width: calc(100% - 32px);
+  }
+
+  .main {
+    padding: 28px 16px 48px;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footerInner {
+    padding: 0 16px;
+  }
+
+  .footerTop {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
