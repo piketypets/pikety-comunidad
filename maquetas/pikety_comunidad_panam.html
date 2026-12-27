@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pikety Comunidad | Todo para tu mascota en Panamá</title>
+    <!-- Tipografía Poppins de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        pikety: {
+                            dark: '#2E2E2E',
+                            green: '#759359',
+                            orange: '#CC6633',
+                            light: '#D8E5C0',
+                            cream: '#FAF7F0',
+                            text: '#3C4257',
+                            muted: '#5C5F55',
+                        }
+                    },
+                    maxWidth: {
+                        'site': '1440px',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #FAF7F0;
+            color: #3C4257;
+            overflow-x: hidden;
+        }
+        .card-soft {
+            box-shadow: 0 8px 24px -6px rgba(46, 46, 46, 0.08);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .card-soft:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px -8px rgba(46, 46, 46, 0.14);
+        }
+        .nav-tooltip {
+            position: relative;
+        }
+        .nav-tooltip .tooltip-badge {
+            opacity: 0;
+            transform: translateY(4px);
+            pointer-events: none;
+            transition: all 0.2s ease;
+        }
+        .nav-tooltip:hover .tooltip-badge,
+        .nav-tooltip:focus .tooltip-badge {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .cat-circle.active .cat-ring {
+            border-color: #759359;
+            box-shadow: 0 0 0 4px rgba(117, 147, 89, 0.28);
+            transform: scale(1.05);
+        }
+        .cat-circle.active .cat-label {
+            color: #759359;
+            font-weight: 700;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .ticket-cut {
+            border-left: 6px solid #759359;
+            background-color: #FAF7F0;
+        }
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.95) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: modalPop 0.22s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-pikety-cream text-pikety-text antialiased">
+
+    <!-- SECCIÓN 1: ENCABEZADO OSCURO (#2E2E2E) -->
+    <header class="bg-pikety-dark text-pikety-cream sticky top-0 z-40 border-b border-pikety-cream/10">
+        <div class="max-w-site mx-auto px-4 sm:px-6 lg:px-10 h-20 flex items-center justify-between gap-4">
+            <!-- Logo Pikety (isotipo + wordmark SVG inline) -->
+            <a href="#sec-hero" class="flex items-center gap-3 shrink-0 group">
+                <svg class="w-11 h-11 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Pikety">
+                    <circle cx="50" cy="50" r="46" fill="#759359"/>
+                    <path d="M27 52C27 38 36 27 48 27C62 27 72 40 72 56L54 83C41 79 27 67 27 52Z" fill="#FAF7F0"/>
+                    <circle cx="50" cy="55" r="10.5" fill="#CC6633"/>
+                    <ellipse cx="39" cy="43" rx="4.5" ry="5.5" transform="rotate(-18 39 43)" fill="#CC6633"/>
+                    <ellipse cx="48" cy="38" rx="4.5" ry="5.8" transform="rotate(-4 48 38)" fill="#CC6633"/>
+                    <ellipse cx="58" cy="41" rx="4.2" ry="5.4" transform="rotate(14 58 41)" fill="#CC6633"/>
+                    <ellipse cx="36" cy="54" rx="3.8" ry="4.5" transform="rotate(-32 36 54)" fill="#CC6633"/>
+                </svg>
+                <span class="text-2xl sm:text-3xl font-bold tracking-tight text-pikety-green">pikety</span>
+            </a>
+
+            <!-- Navegación -->
+            <nav class="hidden md:flex items-center gap-2 lg:gap-6 text-[15px] font-medium" aria-label="Navegación principal">
+                <button type="button" onclick="showToast('Inicio estará disponible próximamente.')" class="nav-tooltip px-3 py-2 rounded-xl text-pikety-cream/80 hover:text-pikety-cream transition-colors">
+                    Inicio
+                    <span class="tooltip-badge absolute left-1/2 -translate-x-1/2 top-full mt-1 whitespace-nowrap text-[11px] font-semibold bg-pikety-light text-pikety-text px-2.5 py-0.5 rounded-full shadow">Próximamente</span>
+                </button>
+                <button type="button" onclick="showToast('Servicios estará disponible próximamente.')" class="nav-tooltip px-3 py-2 rounded-xl text-pikety-cream/80 hover:text-pikety-cream transition-colors">
+                    Servicios
+                    <span class="tooltip-badge absolute left-1/2 -translate-x-1/2 top-full mt-1 whitespace-nowrap text-[11px] font-semibold bg-pikety-light text-pikety-text px-2.5 py-0.5 rounded-full shadow">Próximamente</span>
+                </button>
+                <button type="button" onclick="showToast('Especialistas estará disponible próximamente.')" class="nav-tooltip px-3 py-2 rounded-xl text-pikety-cream/80 hover:text-pikety-cream transition-colors">
+                    Especialistas
+                    <span class="tooltip-badge absolute left-1/2 -translate-x-1/2 top-full mt-1 whitespace-nowrap text-[11px] font-semibold bg-pikety-light text-pikety-text px-2.5 py-0.5 rounded-full shadow">Próximamente</span>
+                </button>
+                <button type="button" onclick="showToast('Productos estará disponible próximamente.')" class="nav-tooltip px-3 py-2 rounded-xl text-pikety-cream/80 hover:text-pikety-cream transition-colors">
+                    Productos
+                    <span class="tooltip-badge absolute left-1/2 -translate-x-1/2 top-full mt-1 whitespace-nowrap text-[11px] font-semibold bg-pikety-light text-pikety-text px-2.5 py-0.5 rounded-full shadow">Próximamente</span>
+                </button>
+                <a href="#sec-hero" class="px-4 py-2 rounded-full bg-pikety-green text-pikety-cream font-semibold shadow-sm">
+                    Comunidad
+                </a>
+            </nav>
+
+            <!-- Botón Entrar -->
+            <button type="button" onclick="openLoginModal()" class="px-5 py-2.5 rounded-full border-2 border-pikety-cream text-pikety-cream hover:bg-pikety-green hover:border-pikety-green font-semibold text-sm sm:text-[15px] transition-all">
+                Entrar
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- SECCIÓN 2: BREADCRUMB + HERO COMPACTO (#FAF7F0) -->
+        <section id="sec-hero" class="border-b border-pikety-light/80 bg-pikety-cream">
+            <!-- Breadcrumb -->
+            <div class="max-w-site mx-auto px-4 sm:px-6 lg:px-10 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm border-b border-pikety-light/60">
+                <div class="flex items-center gap-2 text-pikety-muted">
+                    <button type="button" onclick="showToast('Ruta: Inicio > Comunidad · Panamá (USD).')" class="hover:text-pikety-text">Inicio</button>
+                    <span>&gt;</span>
+                    <span class="font-semibold text-pikety-green">Comunidad</span>
+                    <span>· Panamá (USD)</span>
+                </div>
+                <span class="text-xs text-pikety-muted font-medium">Explora libremente sin iniciar sesión</span>
+            </div>
+
+            <!-- Título y barra de filtros -->
+            <div class="max-w-site mx-auto px-4 sm:px-6 lg:px-10 pt-8 pb-9">
+                <div class="max-w-3xl">
+                    <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-pikety-text leading-[1.15] tracking-tight">
+                        ¿Qué necesita hoy tu mascota?
+                    </h1>
+                    <p class="mt-2.5 text-sm sm:text-base text-pikety-muted">
+                        Encuentra guarderías, hoteles, baño y peluquería, paquetes, tiendas, veterinarias y adopción en Panamá.
+                    </p>
+                </div>
+
+                <!-- Barra de filtros funcional -->
+                <div class="mt-6 bg-pikety-cream rounded-3xl p-4 sm:p-5 shadow-md border-2 border-pikety-light">
+                    <form id="filterForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-10 gap-3 sm:gap-4 items-end">
+                        <div class="lg:col-span-3">
+                            <label for="filterCategoria" class="block text-xs font-semibold text-pikety-muted mb-1.5 ml-1">Categoría</label>
+                            <select id="filterCategoria" class="w-full rounded-2xl bg-pikety-cream border border-pikety-light px-4 py-3 text-sm font-medium text-pikety-text focus:outline-none focus:ring-2 focus:ring-pikety-green">
+                                <option value="todas">Todas las categorías</option>
+                                <option value="guarderias">Guarderías y hoteles</option>
+                                <option value="bano">Baño y peluquería</option>
+                                <option value="entrenamiento">Entrenamiento</option>
+                                <option value="tiendas">Tiendas</option>
+                                <option value="veterinarias">Veterinarias</option>
+                                <option value="petfriendly">Sitios pet friendly</option>
+                                <option value="adopcion">Adopción</option>
+                                <option value="perdidas">Perdidas</option>
+                            </select>
+                        </div>
+                        <div class="lg:col-span-2">
+                            <label for="filterTipo" class="block text-xs font-semibold text-pikety-muted mb-1.5 ml-1">Perro o gato</label>
+                            <select id="filterTipo" class="w-full rounded-2xl bg-pikety-cream border border-pikety-light px-4 py-3 text-sm font-medium text-pikety-text focus:outline-none focus:ring-2 focus:ring-pikety-green">
+                                <option value="todos">Todos</option>
+                                <option value="perro">Perro</option>
+                                <option value="gato">Gato</option>
+                            </select>
+                        </div>
+                        <div class="lg:col-span-3">
+                            <label for="filterZona" class="block text-xs font-semibold text-pikety-muted mb-1.5 ml-1">Zona en Panamá</label>
+                            <select id="filterZona" class="w-full rounded-2xl bg-pikety-cream border border-pikety-light px-4 py-3 text-sm font-medium text-pikety-text focus:outline-none focus:ring-2 focus:ring-pikety-green">
+                                <option value="todas">Todas las zonas</option>
+                                <option value="San Francisco">San Francisco</option>
+                                <option value="Costa del Este">Costa del Este</option>
+                                <option value="Bella Vista">Bella Vista</option>
+                                <option value="Condado del Rey">Condado del Rey</option>
+                            </select>
+                        </div>
+                        <div class="lg:col-span-2">
+                            <button type="submit" class="w-full bg-pikety-orange hover:bg-pikety-orange/90 text-pikety-cream font-bold py-3 px-6 rounded-2xl shadow-md transition-all active:scale-95 flex items-center justify-center gap-2 text-[15px]">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                                </svg>
+                                Buscar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: ACCESOS PRINCIPALES (3 TARJETAS LIMPIAS) -->
+        <section id="sec-accesos" class="max-w-site mx-auto px-4 sm:px-6 lg:px-10 pt-8 pb-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <button type="button" onclick="scrollToSection('sec-negocios', 'guarderias')" class="bg-pikety-cream border-2 border-pikety-light hover:border-pikety-green rounded-3xl p-5 flex items-center gap-4 text-left card-soft">
+                    <div class="w-12 h-12 rounded-2xl bg-pikety-light flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6 text-pikety-green" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-8 9 8M5 10v10h14V10"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-base font-bold text-pikety-text">Negocios locales</h2>
+                        <p class="text-xs sm:text-sm text-pikety-muted">Guarderías, hoteles, baño y entrenamiento</p>
+                    </div>
+                </button>
+
+                <button type="button" onclick="scrollToSection('sec-paquetes', 'guarderias')" class="bg-pikety-cream border-2 border-pikety-light hover:border-pikety-green rounded-3xl p-5 flex items-center gap-4 text-left card-soft">
+                    <div class="w-12 h-12 rounded-2xl bg-pikety-light flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6 text-pikety-orange" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-base font-bold text-pikety-text">Paquetes que rinden</h2>
+                        <p class="text-xs sm:text-sm text-pikety-muted">10 días de hotel + 2 baños y planes</p>
+                    </div>
+                </button>
+
+                <button type="button" onclick="scrollToSection('sec-productos', 'tiendas')" class="bg-pikety-cream border-2 border-pikety-light hover:border-pikety-green rounded-3xl p-5 flex items-center gap-4 text-left card-soft">
+                    <div class="w-12 h-12 rounded-2xl bg-pikety-light flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6 text-pikety-text" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-base font-bold text-pikety-text">Productos y comida</h2>
+                        <p class="text-xs sm:text-sm text-pikety-muted">Juguetes, alimento y accesorios, sin carrito</p>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: EXPLORA POR CATEGORÍA (ÚNICA FILA DE 8 CÍRCULOS) -->
+        <section id="sec-categorias" class="max-w-site mx-auto px-4 sm:px-6 lg:px-10 py-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+                <div>
+                    <h2 class="text-2xl sm:text-[28px] font-bold text-pikety-text">Explora por categoría</h2>
+                    <p class="text-sm text-pikety-muted">Ordenadas por prioridad en Pikety Comunidad</p>
+                </div>
+                <button type="button" onclick="resetFilters()" class="self-start sm:self-auto text-sm font-semibold text-pikety-green hover:underline">
+                    Ver todas
+                </button>
+            </div>
+
+            <div class="flex lg:grid lg:grid-cols-8 gap-5 overflow-x-auto no-scrollbar pb-2 pt-1">
+                <!-- 1. Guarderías y hoteles -->
+                <button type="button" data-cat="guarderias" onclick="selectCategoryCircle(this, 'guarderias', 'sec-negocios')" class="cat-circle flex flex-col items-center gap-2.5 min-w-[104px] lg:min-w-0 group focus:outline-none">
+                    <div class="cat-ring w-24 h-24 sm:w-28 sm:h-28 rounded-full border-4 border-pikety-green overflow-hidden transition-all duration-300 bg-pikety-light">
+                        <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=300&q=80" onerror="this.src='https://placehold.co/150/759359/FAF7F0?text=Hotel'" alt="Guarderías y hoteles" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <span class="cat-label text-xs sm:text-sm font-semibold text-pikety-text text-center leading-tight">Guarderías y hoteles</span>
+                </button>
+
+                <!-- 2. Baño y peluquería -->
+                <button type="button" data-cat="bano" onclick="selectCategoryCircle(this, 'bano', 'sec-negocios')" class="cat-circle flex flex-col items-center gap-2.5 min-w-[104px] lg:min-w-0 group focus:outline-none">
+                    <div class="cat-ring w-24 h-24 sm:w-28 sm:h-28 rounded-full border-4 border-pikety-green overflow-hidden transition-all duration-300 bg-pikety-light">
+                        <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=300&q=80" onerror="this.src='https://placehold.co/150/759359/FAF7F0?text=Bano'" alt="Baño y peluquería" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <span class="cat-label text-xs sm:text-sm font-semibold text-pikety-text text-center leading-tight">Baño y peluquería</span>
+                </button>
+
+                <!-- 3. Entrenamiento -->
+                <button type="button" data-cat="entrenamiento" onclick="selectCategoryCircle(this, 'entrenamiento', 'sec-negocios')" class="cat-circle flex flex-col items-center gap-2.5 min-w-[104px] lg:min-w-0 group focus:outline-none">
+                    <div class="cat-ring w-24 h-24 sm:w-28 sm:h-28 rounded-full border-4 border-pikety-green overflow-hidden transition-all duration-300 bg-pikety-light">
+                        <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=300&q=80" onerror="this.src='https://placehold.co/150/759359/FAF7F0?text=Entreno'" alt="Entrenamiento" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <span class="cat-label text-xs sm:text-sm font-semibold text-pikety-text text-center leading-tight">Entrenamiento</span>
+                </button>
+
+                <!-- 4. Tiendas -->
+                <button type="button" data-cat="tiendas" onclick="selectCategoryCircle(this, 'tiendas', 'sec-productos')" class="cat-circle flex flex-col items-center gap-2.5 min-w-[104px] lg:min-w-0 group focus:outline-none">
+                    <div class="cat-ring w-24 h-24 sm:w-28 sm:h-28 rounded-full border-4 border-pikety-green overflow-hidden transition-all duration-300 bg-pikety-light">
+                        <img src="https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=300&q=80" onerror="this.src='https://placehold.co/150/759359/FAF7F0?text=Tiendas'" alt="Tiendas" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <span class="cat-label text-xs sm:text-sm font-semibold text-pikety-text text-center leading-tight">Tiendas</span>
+                </button>
+
+                <!-- 5. Veterinarias -->
+                <button type="button" data-cat="veterinarias" onclick="selectCategoryCircle(this, 'veterinarias', 'sec-veterinarias')" class="cat-circle flex flex-col items-center gap-2.5 min-w-[104px] lg:min-w-0 group focus:outline-none">
+                    <div class="cat-ring w-24 h-24 sm:w-28 sm:h-28 rounded-full border-4 border-pikety-light overflow-hidden transition-all duration-300 bg-pikety-light">
+                        <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=300&q=80" onerror="this.src='https://placehold.co/150/D8E5C0/3C4257?text=Vet'" alt="Veterinarias" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <span class="cat-label text-xs sm:text-sm font-semibold text-pikety-text text-center leading-tight">Veterinarias</span>
+                </button>
+
+                <!-- 6. Sitios pet friendly -->
+                <button type="button" data-cat="petfriendly" onclick="selectCategoryCircle(this, 'petfriendly', 'sec-comunidad')" class="cat-circle flex flex-col items-center gap-2.5 min-w-[104px] lg:min-w-0 group focus:outline-none">
+                    <div class="cat-ring w-24 h-24 sm:w-28 sm:h-28 rounded-full border-4 border-pikety-light overflow-hidden transition-all duration-300 bg-pikety-light">
+                        <img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=300&q=80" onerror="this.src='https://placehold.co/150/D8E5C0/3C4257?text=Lugares'" alt="Sitios pet friendly" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <span class="cat-label text-xs sm:text-sm font-semibold text-pikety-text text-center leading-tight">Sitios pet friendly</span>
+                </button>
+
+                <!-- 7. Adopción -->
+                <button type="button" data-cat="adopcion" onclick="selectCategoryCircle(this, 'adopcion', 'sec-comunidad')" class="cat-circle flex flex-col items-center gap-2.5 min-w-[104px] lg:min-w-0 group focus:outline-none">
+                    <div class="cat-ring w-24 h-24 sm:w-28 sm:h-28 rounded-full border-4 border-pikety-light overflow-hidden transition-all duration-300 bg-pikety-light">
+                        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=300&q=80" onerror="this.src='https://placehold.co/150/CC6633/FAF7F0?text=Adopcion'" alt="Adopción" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <span class="cat-label text-xs sm:text-sm font-semibold text-pikety-text text-center leading-tight">Adopción</span>
+                </button>
+
+                <!-- 8. Perdidas -->
+                <button type="button" data-cat="perdidas" onclick="selectCategoryCircle(this, 'perdidas', 'sec-perdidas')" class="cat-circle flex flex-col items-center gap-2.5 min-w-[104px] lg:min-w-0 group focus:outline-none">
+                    <div class="cat-ring w-24 h-24 sm:w-28 sm:h-28 rounded-full border-4 border-pikety-light overflow-hidden transition-all duration-300 bg-pikety-light">
+                        <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=300&q=80" onerror="this.src='https://placehold.co/150/3C4257/FAF7F0?text=Perdidas'" alt="Perdidas" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <span class="cat-label text-xs sm:text-sm font-semibold text-pikety-text text-center leading-tight">Perdidas</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5: PAQUETES DESTACADOS (CORE SAAS) -->
+        <section id="sec-paquetes" class="max-w-site mx-auto px-4 sm:px-6 lg:px-10 py-8">
+            <div class="bg-pikety-light rounded-3xl p-6 sm:p-9">
+                <div class="mb-7">
+                    <span class="inline-block bg-pikety-green text-pikety-cream text-xs font-bold px-3 py-1 rounded-full mb-2">Core SaaS • Sin carrito</span>
+                    <h2 class="text-2xl sm:text-[30px] font-bold text-pikety-text">Paquetes destacados</h2>
+                    <p class="text-sm sm:text-base text-pikety-muted mt-1 max-w-2xl">
+                        Planes con vigencia mensual gestionados por negocios locales en Panamá. Consulta condiciones en la landing de cada proveedor.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Ticket 1 -->
+                    <article class="ticket-cut rounded-2xl p-6 card-soft flex flex-col justify-between border border-pikety-green/25">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-pikety-green bg-pikety-light px-3 py-1 rounded-full">Hotel + Baño</span>
+                                <span class="text-xs text-pikety-muted font-medium">San Francisco</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-pikety-text">10 días de hotel + 2 baños</h3>
+                            <p class="text-sm text-pikety-muted mt-2">Hospedaje supervisado con reportes diarios y 2 baños completos con secado. Vigencia 30 días.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-pikety-light flex items-center justify-between gap-3">
+                            <div>
+                                <span class="block text-[11px] text-pikety-muted">Referencia</span>
+                                <span class="text-base font-bold text-pikety-text">Desde $185 USD</span>
+                            </div>
+                            <button type="button" onclick="openDetailModal('10 días de hotel + 2 baños', 'Hotel Canino El Parque · San Francisco', 'https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=800&q=80', 'Incluye 10 noches de estancia y 2 baños completos. Tarifas según tamaño de mascota se consultan en la landing del proveedor.', 'Desde $185 USD', 'Ver landing de ejemplo')" class="bg-pikety-orange hover:bg-pikety-orange/90 text-pikety-cream text-xs font-bold px-4 py-2.5 rounded-full transition">
+                                Ver detalles
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Ticket 2 -->
+                    <article class="ticket-cut rounded-2xl p-6 card-soft flex flex-col justify-between border border-pikety-green/25">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-pikety-green bg-pikety-light px-3 py-1 rounded-full">Guardería</span>
+                                <span class="text-xs text-pikety-muted font-medium">Costa del Este</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-pikety-text">Pase de 12 días de guardería</h3>
+                            <p class="text-sm text-pikety-muted mt-2">12 jornadas diurnas de socialización y recreación guiada con control de cupos. Vigencia mensual.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-pikety-light flex items-center justify-between gap-3">
+                            <div>
+                                <span class="block text-[11px] text-pikety-muted">Referencia</span>
+                                <span class="text-base font-bold text-pikety-text">Desde $140 USD</span>
+                            </div>
+                            <button type="button" onclick="openDetailModal('Pase de 12 días de guardería', 'Club Patas del Este · Costa del Este', 'https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=800&q=80', 'Acceso a 12 días de guardería durante el mes calendario. Sin cobros ni carrito dentro de Pikety Comunidad.', 'Desde $140 USD', 'Ver landing de ejemplo')" class="bg-pikety-orange hover:bg-pikety-orange/90 text-pikety-cream text-xs font-bold px-4 py-2.5 rounded-full transition">
+                                Ver detalles
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Ticket 3 -->
+                    <article class="ticket-cut rounded-2xl p-6 card-soft flex flex-col justify-between border border-pikety-green/25">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-pikety-green bg-pikety-light px-3 py-1 rounded-full">Grooming</span>
+                                <span class="text-xs text-pikety-muted font-medium">Bella Vista</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-pikety-text">Plan mensual baño y corte</h3>
+                            <p class="text-sm text-pikety-muted mt-2">2 baños sanitarios y 1 corte higiénico al mes con secado suave y limpieza de oídos.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-pikety-light flex items-center justify-between gap-3">
+                            <div>
+                                <span class="block text-[11px] text-pikety-muted">Referencia</span>
+                                <span class="text-base font-bold text-pikety-text">Desde $65 USD</span>
+                            </div>
+                            <button type="button" onclick="openDetailModal('Plan mensual baño y corte', 'Estética Espuma & Pelos · Bella Vista', 'https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=800&q=80', 'Plan mensual ideal para mantener higiene y pelaje saludable. Reserva directa en la landing del negocio.', 'Desde $65 USD', 'Ver landing de ejemplo')" class="bg-pikety-orange hover:bg-pikety-orange/90 text-pikety-cream text-xs font-bold px-4 py-2.5 rounded-full transition">
+                                Ver detalles
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 6: NEGOCIOS Y SERVICIOS CERCA DE TI -->
+        <section id="sec-negocios" class="max-w-site mx-auto px-4 sm:px-6 lg:px-10 py-10">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-7 gap-3">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-pikety-green">Guarderías, hoteles, grooming y entrenamiento</span>
+                    <h2 class="text-2xl sm:text-[30px] font-bold text-pikety-text mt-1">Negocios y servicios cerca de ti</h2>
+                </div>
+                <p id="bizCount" class="text-sm text-pikety-muted font-medium">4 negocios disponibles</p>
+            </div>
+            <div id="bizGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </section>
+
+        <!-- SECCIÓN 7: APOYO VETERINARIO EN TU ZONA (COMPACTO SECUNDARIO) -->
+        <section id="sec-veterinarias" class="max-w-site mx-auto px-4 sm:px-6 lg:px-10 py-8">
+            <div class="border-2 border-pikety-light rounded-3xl p-6 sm:p-8 bg-pikety-cream">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-pikety-muted">Bloque complementario</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-pikety-text mt-0.5">Apoyo veterinario en tu zona</h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-pikety-muted">Consultas, vacunación, desparasitación y hospitalización</p>
+                </div>
+                <div id="vetGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 8: PRODUCTOS PARA EXPLORAR (SIN CARRITO) -->
+        <section id="sec-productos" class="max-w-site mx-auto px-4 sm:px-6 lg:px-10 py-10">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-7 gap-3">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-pikety-green">Catálogo informativo</span>
+                    <h2 class="text-2xl sm:text-[30px] font-bold text-pikety-text mt-1">Productos para explorar</h2>
+                </div>
+                <p class="text-sm text-pikety-muted font-medium">Precios referenciales en USD · Sin carrito ni pagos</p>
+            </div>
+            <div id="prodGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </section>
+
+        <!-- SECCIÓN 9: COMUNIDAD (ADOPCIÓN, PET FRIENDLY Y MASCOTAS PERDIDAS) -->
+        <section id="sec-comunidad" class="max-w-site mx-auto px-4 sm:px-6 lg:px-10 py-10 space-y-12">
+            <!-- 9A. Esperan un hogar -->
+            <div>
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-pikety-orange">Adopción responsable</span>
+                        <h2 class="text-2xl sm:text-[28px] font-bold text-pikety-text mt-0.5">Esperan un hogar</h2>
+                    </div>
+                    <p class="text-sm text-pikety-muted">Fichas de refugios aliados en Panamá</p>
+                </div>
+                <div id="adoptGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+            </div>
+
+            <!-- 9B. Sitios pet friendly -->
+            <div>
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-pikety-green">Salidas juntos</span>
+                        <h2 class="text-2xl sm:text-[28px] font-bold text-pikety-text mt-0.5">Sitios pet friendly</h2>
+                    </div>
+                    <p class="text-sm text-pikety-muted">Restaurantes y parques recomendados</p>
+                </div>
+                <div id="friendlyGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+            </div>
+
+            <!-- 9C. Mascotas perdidas (3 reportes compactos) -->
+            <div id="sec-perdidas" class="border-t border-pikety-light pt-10">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-5 gap-2">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-pikety-orange">Red de apoyo</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-pikety-text mt-0.5">Mascotas perdidas</h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-pikety-muted">Reportes recientes por zona</p>
+                </div>
+                <div id="lostGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 10: PRÓXIMAMENTE EN PIKETY (NIVEL MENOR) -->
+        <section id="sec-proximamente" class="max-w-site mx-auto px-4 sm:px-6 lg:px-10 py-8">
+            <div class="mb-5">
+                <span class="text-xs font-semibold uppercase tracking-wider text-pikety-muted">Hoja de ruta comunitaria</span>
+                <h2 class="text-xl sm:text-2xl font-bold text-pikety-text mt-0.5">Próximamente en Pikety</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <article class="rounded-3xl p-5 border border-pikety-light bg-pikety-cream flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block text-[11px] font-bold bg-pikety-light text-pikety-text px-3 py-1 rounded-full mb-3">Próximamente</span>
+                        <h3 class="text-base font-bold text-pikety-text">Programas de entrenamiento</h3>
+                        <p class="text-xs text-pikety-muted mt-1.5">Rutas guiadas de socialización y obediencia básica con academias locales.</p>
+                    </div>
+                </article>
+
+                <article class="rounded-3xl p-5 border border-pikety-light bg-pikety-cream flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="inline-block text-[11px] font-bold bg-pikety-light text-pikety-text px-3 py-1 rounded-full">Tindog</span>
+                            <span class="inline-block text-[10px] font-semibold bg-pikety-cream text-pikety-muted border border-pikety-light px-2 py-0.5 rounded-full">Nombre en revisión</span>
+                        </div>
+                        <h3 class="text-base font-bold text-pikety-text">Encuentros entre mascotas</h3>
+                        <p class="text-xs text-pikety-muted mt-1.5">Espacio para conocer otras mascotas en paseos y parques de tu zona.</p>
+                    </div>
+                </article>
+
+                <article class="rounded-3xl p-5 border border-pikety-light bg-pikety-cream flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block text-[11px] font-bold bg-pikety-light text-pikety-text px-3 py-1 rounded-full mb-3">Próximamente</span>
+                        <h3 class="text-base font-bold text-pikety-text">Pikety Lovers</h3>
+                        <p class="text-xs text-pikety-muted mt-1.5">Foros, guías y comunidad para compartir y aprender sobre cuidado responsable.</p>
+                    </div>
+                </article>
+
+                <article class="rounded-3xl p-5 border border-pikety-light bg-pikety-cream flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block text-[11px] font-bold bg-pikety-light text-pikety-text px-3 py-1 rounded-full mb-3">Próximamente</span>
+                        <h3 class="text-base font-bold text-pikety-text">Padrinazgo</h3>
+                        <p class="text-xs text-pikety-muted mt-1.5">Apoyo solidario para refugios y mascotas en recuperación.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 11: BANNER CTA -->
+        <section id="sec-banner" class="max-w-site mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-14">
+            <div class="bg-pikety-green rounded-3xl p-8 sm:p-12 text-pikety-cream flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 shadow-lg">
+                <div class="max-w-2xl">
+                    <span class="inline-block bg-pikety-light text-pikety-text text-xs font-bold px-3.5 py-1 rounded-full mb-4">
+                        Plataforma SaaS en Panamá
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-bold leading-tight">
+                        ¿Tienes un negocio o refugio?
+                    </h2>
+                    <p class="mt-3 text-base sm:text-lg text-pikety-cream/90">
+                        Organiza tu agenda, cupos, paquetes, inventario, historial y adopciones con tu propia landing page en Pikety.
+                    </p>
+                </div>
+                <button type="button" onclick="openDetailModal('Pikety para Negocios y Refugios', 'Plataforma SaaS · Panamá', 'https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=800&q=80', 'Centraliza la operación de guarderías, hoteles, peluquerías, entrenamiento, veterinarias, tiendas y refugios con enlaces propios.', 'Activo en Panamá', 'Solicitar información')" class="shrink-0 bg-pikety-orange hover:bg-pikety-orange/90 text-pikety-cream font-bold text-base px-8 py-4 rounded-full shadow-md transition-all active:scale-95">
+                    Conoce Pikety
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- SECCIÓN 12: FOOTER (#D8E5C0) -->
+    <footer class="bg-pikety-light text-pikety-text mt-4">
+        <div class="max-w-site mx-auto px-4 sm:px-6 lg:px-10 py-12">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <svg class="w-9 h-9" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Pikety Footer">
+                            <circle cx="50" cy="50" r="46" fill="#759359"/>
+                            <path d="M27 52C27 38 36 27 48 27C62 27 72 40 72 56L54 83C41 79 27 67 27 52Z" fill="#FAF7F0"/>
+                            <circle cx="50" cy="55" r="10.5" fill="#CC6633"/>
+                            <ellipse cx="39" cy="43" rx="4.5" ry="5.5" transform="rotate(-18 39 43)" fill="#CC6633"/>
+                            <ellipse cx="48" cy="38" rx="4.5" ry="5.8" transform="rotate(-4 48 38)" fill="#CC6633"/>
+                            <ellipse cx="58" cy="41" rx="4.2" ry="5.4" transform="rotate(14 58 41)" fill="#CC6633"/>
+                            <ellipse cx="36" cy="54" rx="3.8" ry="4.5" transform="rotate(-32 36 54)" fill="#CC6633"/>
+                        </svg>
+                        <span class="text-2xl font-bold text-pikety-green">pikety</span>
+                    </div>
+                    <p class="text-sm text-pikety-muted leading-relaxed">
+                        Directorio y comunidad para conectar a dueños de mascotas con negocios, servicios y refugios en Panamá.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="text-sm font-bold text-pikety-text mb-3">Explorar</h3>
+                    <ul class="space-y-2 text-sm text-pikety-muted">
+                        <li><a href="#sec-paquetes" class="hover:text-pikety-green">Paquetes destacados</a></li>
+                        <li><a href="#sec-negocios" class="hover:text-pikety-green">Negocios y servicios</a></li>
+                        <li><a href="#sec-veterinarias" class="hover:text-pikety-green">Veterinarias</a></li>
+                        <li><a href="#sec-productos" class="hover:text-pikety-green">Productos</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-sm font-bold text-pikety-text mb-3">Comunidad</h3>
+                    <ul class="space-y-2 text-sm text-pikety-muted">
+                        <li><a href="#sec-comunidad" class="hover:text-pikety-green">Adopción</a></li>
+                        <li><a href="#sec-comunidad" class="hover:text-pikety-green">Sitios pet friendly</a></li>
+                        <li><a href="#sec-perdidas" class="hover:text-pikety-green">Mascotas perdidas</a></li>
+                        <li><a href="#sec-proximamente" class="hover:text-pikety-green">Próximamente</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-sm font-bold text-pikety-text mb-3">Panamá</h3>
+                    <p class="text-sm text-pikety-muted">Precios referenciales en USD.</p>
+                    <p class="text-xs text-pikety-muted mt-2">Sin registro requerido para explorar.</p>
+                </div>
+            </div>
+
+            <div class="mt-10 pt-6 border-t border-pikety-green/25 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-pikety-muted">
+                <span>© 2026 Pikety Panamá. Todos los derechos reservados.</span>
+                <span>Pikety Comunidad · Inicio &gt; Comunidad</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL ÚNICO DE DETALLES / LOGIN -->
+    <div id="infoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pikety-dark/70 backdrop-blur-sm">
+        <div class="modal-animate bg-pikety-cream rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-pikety-light">
+            <div class="relative h-48 bg-pikety-light">
+                <img id="modalImg" src="" alt="Detalle Pikety" class="w-full h-full object-cover">
+                <button type="button" onclick="closeModal()" aria-label="Cerrar modal" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-pikety-dark/80 text-pikety-cream font-bold flex items-center justify-center hover:bg-pikety-dark">
+                    &times;
+                </button>
+                <span id="modalBadge" class="absolute bottom-3 left-3 bg-pikety-green text-pikety-cream text-xs font-bold px-3 py-1 rounded-full shadow"></span>
+            </div>
+            <div class="p-6">
+                <p id="modalSubtitle" class="text-xs font-semibold text-pikety-green uppercase tracking-wide"></p>
+                <h3 id="modalTitle" class="text-xl sm:text-2xl font-bold text-pikety-text mt-1"></h3>
+                <p id="modalDesc" class="text-sm text-pikety-muted mt-3 leading-relaxed"></p>
+                <div class="mt-6 flex items-center justify-end gap-3">
+                    <button type="button" onclick="closeModal()" class="px-5 py-2.5 rounded-full border border-pikety-light text-pikety-muted hover:text-pikety-text text-sm font-semibold">
+                        Cerrar
+                    </button>
+                    <button id="modalActionBtn" type="button" onclick="handleModalAction()" class="px-6 py-2.5 rounded-full bg-pikety-orange hover:bg-pikety-orange/90 text-pikety-cream text-sm font-bold shadow">
+                        Ver landing
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST ÚNICO -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-pikety-dark text-pikety-cream text-sm font-medium px-5 py-3 rounded-2xl shadow-xl border border-pikety-green/40">
+        <span class="w-2.5 h-2.5 rounded-full bg-pikety-green shrink-0"></span>
+        <span id="toastText"></span>
+    </div>
+
+    <script>
+        // Datos inventados ambientados en Panamá (USD)
+        const bizData = [
+            {
+                id: 1,
+                nombre: "Hotel Canino El Parque",
+                categoria: "Guarderías y hoteles",
+                catKey: "guarderias",
+                zona: "San Francisco",
+                precio: "Desde $25 USD/noche",
+                tipo: ["perro", "gato"],
+                img: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=600&q=80",
+                desc: "Habitaciones climatizadas, control de cupos y paquetes de estancia con reportes diarios."
+            },
+            {
+                id: 2,
+                nombre: "Club Patas del Este",
+                categoria: "Guarderías y hoteles",
+                catKey: "guarderias",
+                zona: "Costa del Este",
+                precio: "Desde $18 USD/día",
+                tipo: ["perro"],
+                img: "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=600&q=80",
+                desc: "Guardería diurna con áreas supervisadas y opción de baño al finalizar la jornada."
+            },
+            {
+                id: 3,
+                nombre: "Estética Espuma & Pelos",
+                categoria: "Baño y peluquería",
+                catKey: "bano",
+                zona: "Bella Vista",
+                precio: "Desde $22 USD",
+                tipo: ["perro", "gato"],
+                img: "https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=600&q=80",
+                desc: "Baño sanitario, corte de raza y secado tranquilo con aviso al dueño."
+            },
+            {
+                id: 4,
+                nombre: "Academia Paso Firme",
+                categoria: "Entrenamiento",
+                catKey: "entrenamiento",
+                zona: "Condado del Rey",
+                precio: "Desde $30 USD/sesión",
+                tipo: ["perro"],
+                img: "https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=600&q=80",
+                desc: "Entrenamiento con refuerzo positivo, obediencia básica y socialización guiada."
+            }
+        ];
+
+        const vetsData = [
+            {
+                id: 1,
+                nombre: "Clínica Huellas San Francisco",
+                zona: "San Francisco",
+                servicios: "Consultas · Vacunación",
+                precio: "Consulta desde $25 USD",
+                img: "https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=600&q=80",
+                desc: "Consultas generales, vacunación y desparasitaciones con historial digital."
+            },
+            {
+                id: 2,
+                nombre: "VetCare Costa del Este",
+                zona: "Costa del Este",
+                servicios: "Hospitalización · Consultas",
+                precio: "Consulta desde $30 USD",
+                img: "https://images.unsplash.com/photo-1583511655826-05700d52f4d9?auto=format&fit=crop&w=600&q=80",
+                desc: "Atención clínica integral y área de hospitalización monitoreada."
+            },
+            {
+                id: 3,
+                nombre: "Centro Veterinario Bella Vista",
+                zona: "Bella Vista",
+                servicios: "Desparasitación · Vacunas",
+                precio: "Consulta desde $22 USD",
+                img: "https://images.unsplash.com/photo-1596272875729-ed2ff7d6d9c5?auto=format&fit=crop&w=600&q=80",
+                desc: "Controles preventivos, desparasitación y seguimiento periódico."
+            },
+            {
+                id: 4,
+                nombre: "Hospital Mascota del Rey",
+                zona: "Condado del Rey",
+                servicios: "Hospitalización · Vacunación",
+                precio: "Consulta desde $28 USD",
+                img: "https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=600&q=80",
+                desc: "Atención médica para perros y gatos con control de expediente."
+            }
+        ];
+
+        const prodData = [
+            {
+                id: 1,
+                nombre: "Alimento balanceado adulto",
+                categoria: "Alimento",
+                precio: "Ref. desde $14 USD",
+                img: "https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=600&q=80",
+                desc: "Fórmulas nutritivas disponibles en tiendas locales aliadas en Panamá."
+            },
+            {
+                id: 2,
+                nombre: "Juguetes interactivos",
+                categoria: "Juguetes",
+                precio: "Ref. desde $9 USD",
+                img: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=600&q=80",
+                desc: "Opciones de estimulación y juego seguro para perros y gatos."
+            },
+            {
+                id: 3,
+                nombre: "Higiene y cuidado diario",
+                categoria: "Farmacia / Higiene",
+                precio: "Ref. desde $12 USD",
+                img: "https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=600&q=80",
+                desc: "Champús suaves, cepillos y artículos de higiene preventiva."
+            },
+            {
+                id: 4,
+                nombre: "Arneses y correas de paseo",
+                categoria: "Accesorios",
+                precio: "Ref. desde $16 USD",
+                img: "https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=600&q=80",
+                desc: "Diseño cómodo y resistente para caminatas diarias."
+            }
+        ];
+
+        const adoptData = [
+            {
+                id: 1,
+                nombre: "Luna",
+                edad: "8 meses",
+                zona: "San Francisco",
+                refugio: "Refugio Patitas Panamá",
+                img: "https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=600&q=80",
+                desc: "Luna es juguetona, cariñosa y ya cuenta con sus vacunas al día. Lista para un hogar amoroso."
+            },
+            {
+                id: 2,
+                nombre: "Max",
+                edad: "2 años",
+                zona: "Condado del Rey",
+                refugio: "Hogar Seguro PTY",
+                img: "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=600&q=80",
+                desc: "Max es tranquilo, noble y muy obediente. Disfruta paseos calmados y tardes en familia."
+            },
+            {
+                id: 3,
+                nombre: "Michi",
+                edad: "5 meses",
+                zona: "Bella Vista",
+                refugio: "Rescate Felino Centro",
+                img: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=80",
+                desc: "Michi es curioso, limpio y le encanta descansar junto a la ventana."
+            },
+            {
+                id: 4,
+                nombre: "Rocco",
+                edad: "1 año",
+                zona: "Costa del Este",
+                refugio: "Huellas del Este",
+                img: "https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=600&q=80",
+                desc: "Rocco es alegre y sociable con otros perros. Ideal para personas activas."
+            }
+        ];
+
+        const friendlyData = [
+            {
+                id: 1,
+                nombre: "Café Ladrido",
+                tipoLugar: "Cafetería con terraza",
+                zona: "Bella Vista",
+                img: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=80",
+                desc: "Terraza sombreada con estación de agua fresca para tu mascota."
+            },
+            {
+                id: 2,
+                nombre: "Parque Omar Zona Verde",
+                tipoLugar: "Parque al aire libre",
+                zona: "San Francisco",
+                img: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=600&q=80",
+                desc: "Amplios senderos y áreas verdes para caminatas seguras."
+            },
+            {
+                id: 3,
+                nombre: "Terraza Brisa",
+                tipoLugar: "Restaurante",
+                zona: "Costa del Este",
+                img: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80",
+                desc: "Mesas exteriores cómodas para disfrutar en compañía de tu perro."
+            },
+            {
+                id: 4,
+                nombre: "Paseo del Rey",
+                tipoLugar: "Plaza pet friendly",
+                zona: "Condado del Rey",
+                img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80",
+                desc: "Recorrido abierto con espacios amplios para pasear por la tarde."
+            }
+        ];
+
+        const lostData = [
+            {
+                nombre: "Canela",
+                detalle: "Perra mediana color miel · collar verde",
+                zona: "San Francisco",
+                estado: "Vista hace 2 horas"
+            },
+            {
+                nombre: "Nube",
+                detalle: "Gato blanco de ojos claros",
+                zona: "Bella Vista",
+                estado: "Reportado ayer"
+            },
+            {
+                nombre: "Bruno",
+                detalle: "Perro negro pequeño · sin collar",
+                zona: "Condado del Rey",
+                estado: "Vista esta mañana"
+            }
+        ];
+
+        // Renderizado de secciones dinámicas
+        function renderBiz(lista) {
+            const grid = document.getElementById('bizGrid');
+            const count = document.getElementById('bizCount');
+            count.textContent = `${lista.length} negocio${lista.length === 1 ? '' : 's'} disponible${lista.length === 1 ? '' : 's'}`;
+            if (lista.length === 0) {
+                grid.innerHTML = `<div class="col-span-full rounded-3xl p-8 text-center border-2 border-pikety-light"><p class="text-pikety-muted">No encontramos negocios con ese filtro.</p><button type="button" onclick="resetFilters()" class="mt-3 text-sm font-bold text-pikety-green hover:underline">Mostrar todos</button></div>`;
+                return;
+            }
+            grid.innerHTML = lista.map(b => `
+                <article class="bg-pikety-cream rounded-3xl overflow-hidden card-soft border border-pikety-light flex flex-col">
+                    <div class="h-44 overflow-hidden bg-pikety-light">
+                        <img src="${b.img}" onerror="this.src='https://placehold.co/400x260/759359/FAF7F0?text=Negocio'" alt="${b.nombre}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block text-[11px] font-semibold bg-pikety-light text-pikety-text px-2.5 py-1 rounded-full mb-2">${b.categoria} · ${b.zona}</span>
+                            <h3 class="font-bold text-lg text-pikety-text leading-snug">${b.nombre}</h3>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-pikety-light flex items-center justify-between gap-2">
+                            <div>
+                                <span class="block text-[11px] text-pikety-muted">Tarifa</span>
+                                <span class="text-sm font-bold text-pikety-text">${b.precio}</span>
+                            </div>
+                            <button type="button" onclick="openDetailModal('${b.nombre}', '${b.categoria} · ${b.zona}', '${b.img}', '${b.desc}', '${b.precio}', 'Ver landing del proveedor')" class="bg-pikety-orange hover:bg-pikety-orange/90 text-pikety-cream text-xs font-bold px-4 py-2.5 rounded-full transition">
+                                Ver detalles
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function renderVets(lista) {
+            const grid = document.getElementById('vetGrid');
+            grid.innerHTML = lista.map(v => `
+                <article class="rounded-2xl p-4 border border-pikety-light bg-pikety-cream flex flex-col justify-between card-soft">
+                    <div>
+                        <span class="inline-block text-[11px] font-semibold bg-pikety-light text-pikety-text px-2.5 py-0.5 rounded-full mb-2">${v.zona}</span>
+                        <h3 class="font-bold text-base text-pikety-text leading-snug">${v.nombre}</h3>
+                        <p class="text-xs text-pikety-muted mt-1">${v.servicios}</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-pikety-light flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-pikety-text">${v.precio}</span>
+                        <button type="button" onclick="openDetailModal('${v.nombre}', '${v.servicios} · ${v.zona}', '${v.img}', '${v.desc}', '${v.precio}', 'Ver landing clínica')" class="bg-pikety-orange hover:bg-pikety-orange/90 text-pikety-cream text-[11px] font-bold px-3.5 py-2 rounded-full transition">
+                            Ver detalles
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function renderProducts(lista) {
+            const grid = document.getElementById('prodGrid');
+            grid.innerHTML = lista.map(p => `
+                <article class="bg-pikety-cream rounded-3xl overflow-hidden card-soft border border-pikety-light flex flex-col">
+                    <div class="h-40 overflow-hidden bg-pikety-light">
+                        <img src="${p.img}" onerror="this.src='https://placehold.co/400x240/759359/FAF7F0?text=Producto'" alt="${p.nombre}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block text-[11px] font-semibold bg-pikety-light text-pikety-text px-2.5 py-1 rounded-full mb-2">${p.categoria}</span>
+                            <h3 class="font-bold text-base text-pikety-text leading-snug">${p.nombre}</h3>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-pikety-light flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-pikety-text">${p.precio}</span>
+                            <button type="button" onclick="openDetailModal('${p.nombre}', '${p.categoria} · Informativo', '${p.img}', '${p.desc}', '${p.precio}', 'Ver tienda aliada')" class="bg-pikety-orange hover:bg-pikety-orange/90 text-pikety-cream text-xs font-bold px-3.5 py-2 rounded-full transition">
+                                Ver detalles
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function renderAdopt(lista) {
+            const grid = document.getElementById('adoptGrid');
+            grid.innerHTML = lista.map(pet => `
+                <article class="bg-pikety-cream rounded-3xl overflow-hidden card-soft border border-pikety-light flex flex-col">
+                    <div class="h-44 overflow-hidden bg-pikety-light">
+                        <img src="${pet.img}" onerror="this.src='https://placehold.co/400x260/CC6633/FAF7F0?text=Adopcion'" alt="${pet.nombre}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block text-[11px] font-semibold bg-pikety-light text-pikety-text px-2.5 py-1 rounded-full mb-2">${pet.edad} · ${pet.zona}</span>
+                            <h3 class="font-bold text-lg text-pikety-text leading-snug">${pet.nombre}</h3>
+                            <p class="text-xs text-pikety-muted mt-1">${pet.refugio}</p>
+                        </div>
+                        <button type="button" onclick="openDetailModal('${pet.nombre}', '${pet.edad} · ${pet.refugio} · ${pet.zona}', '${pet.img}', '${pet.desc}', 'Adopción', 'Conocer refugio')" class="mt-5 w-full bg-pikety-orange hover:bg-pikety-orange/90 text-pikety-cream text-xs font-bold py-2.5 rounded-full transition">
+                            Conocer
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function renderFriendly(lista) {
+            const grid = document.getElementById('friendlyGrid');
+            grid.innerHTML = lista.map(place => `
+                <article class="bg-pikety-cream rounded-3xl overflow-hidden card-soft border border-pikety-light flex flex-col">
+                    <div class="h-44 overflow-hidden bg-pikety-light">
+                        <img src="${place.img}" onerror="this.src='https://placehold.co/400x260/759359/FAF7F0?text=Pet+Friendly'" alt="${place.nombre}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block text-[11px] font-semibold bg-pikety-light text-pikety-text px-2.5 py-1 rounded-full mb-2">${place.tipoLugar}</span>
+                            <h3 class="font-bold text-lg text-pikety-text leading-snug">${place.nombre}</h3>
+                            <p class="text-xs text-pikety-muted mt-1">${place.zona}, Panamá</p>
+                        </div>
+                        <button type="button" onclick="openDetailModal('${place.nombre}', '${place.tipoLugar} · ${place.zona}', '${place.img}', '${place.desc}', 'Pet friendly', 'Ver detalles')" class="mt-5 w-full bg-pikety-green hover:bg-pikety-green/90 text-pikety-cream text-xs font-bold py-2.5 rounded-full transition">
+                            Ver detalles
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function renderLost(lista) {
+            const grid = document.getElementById('lostGrid');
+            grid.innerHTML = lista.map(item => `
+                <article class="rounded-2xl p-4 border border-pikety-orange/40 bg-pikety-cream flex items-center justify-between gap-3">
+                    <div>
+                        <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-pikety-orange mb-1">${item.estado}</span>
+                        <h3 class="font-bold text-base text-pikety-text">${item.nombre} · ${item.zona}</h3>
+                        <p class="text-xs text-pikety-muted mt-0.5">${item.detalle}</p>
+                    </div>
+                    <button type="button" onclick="showToast('Reporte de ${item.nombre} en ${item.zona} (solo lectura).')" class="shrink-0 bg-pikety-light hover:bg-pikety-green hover:text-pikety-cream text-pikety-text text-xs font-bold px-3.5 py-2 rounded-full transition">
+                        Ver
+                    </button>
+                </article>
+            `).join('');
+        }
+
+        // Filtros en vivo
+        function applyFilters(e) {
+            if (e) e.preventDefault();
+            const cat = document.getElementById('filterCategoria').value;
+            const tipo = document.getElementById('filterTipo').value;
+            const zona = document.getElementById('filterZona').value;
+
+            const bizFiltered = bizData.filter(b =>
+                (cat === 'todas' || cat === 'veterinarias' || cat === 'tiendas' || cat === 'petfriendly' || cat === 'adopcion' || cat === 'perdidas' || b.catKey === cat) &&
+                (tipo === 'todos' || b.tipo.includes(tipo)) &&
+                (zona === 'todas' || b.zona === zona)
+            );
+
+            renderBiz(bizFiltered);
+
+            if (cat === 'veterinarias') {
+                document.getElementById('sec-veterinarias').scrollIntoView({ behavior: 'smooth' });
+            } else if (cat === 'tiendas') {
+                document.getElementById('sec-productos').scrollIntoView({ behavior: 'smooth' });
+            } else if (cat === 'petfriendly' || cat === 'adopcion') {
+                document.getElementById('sec-comunidad').scrollIntoView({ behavior: 'smooth' });
+            } else if (cat === 'perdidas') {
+                document.getElementById('sec-perdidas').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                document.getElementById('sec-negocios').scrollIntoView({ behavior: 'smooth' });
+            }
+
+            showToast(`Filtros aplicados: ${bizFiltered.length} negocio(s) en la lista.`);
+        }
+
+        function resetFilters() {
+            document.getElementById('filterCategoria').value = 'todas';
+            document.getElementById('filterTipo').value = 'todos';
+            document.getElementById('filterZona').value = 'todas';
+            document.querySelectorAll('.cat-circle').forEach(el => el.classList.remove('active'));
+            renderBiz(bizData);
+            showToast('Mostrando todas las categorías en Panamá.');
+        }
+
+        function selectCategoryCircle(btn, catValue, sectionId) {
+            document.querySelectorAll('.cat-circle').forEach(el => el.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('filterCategoria').value = catValue;
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+            showToast(`Explorando: ${btn.querySelector('.cat-label').textContent}`);
+        }
+
+        function scrollToSection(sectionId, catValue) {
+            document.getElementById('filterCategoria').value = catValue;
+            document.querySelectorAll('.cat-circle').forEach(el => el.classList.remove('active'));
+            const circle = document.querySelector(`.cat-circle[data-cat="${catValue}"]`);
+            if (circle) circle.classList.add('active');
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Modales
+        function openDetailModal(title, subtitle, img, desc, badge, actionText) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalSubtitle').textContent = subtitle;
+            document.getElementById('modalImg').src = img;
+            document.getElementById('modalDesc').textContent = desc;
+            document.getElementById('modalBadge').textContent = badge;
+            document.getElementById('modalActionBtn').textContent = actionText;
+            const modal = document.getElementById('infoModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function openLoginModal() {
+            openDetailModal(
+                'Explora libremente',
+                'Pikety Comunidad · Panamá',
+                'https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=800&q=80',
+                'No necesitas iniciar sesión para explorar servicios, paquetes, negocios, veterinarias, adopción o sitios pet friendly. El acceso con cuenta está reservado para negocios y refugios.',
+                'Sin registro requerido',
+                'Seguir explorando'
+            );
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('infoModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleModalAction() {
+            closeModal();
+            showToast('Enlace demostrativo a la landing del proveedor o refugio.');
+        }
+
+        document.getElementById('infoModal').addEventListener('click', (e) => {
+            if (e.target.id === 'infoModal') closeModal();
+        });
+
+        // Toast
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastText').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        // Inicialización
+        document.getElementById('filterForm').addEventListener('submit', applyFilters);
+        window.addEventListener('DOMContentLoaded', () => {
+            renderBiz(bizData);
+            renderVets(vetsData);
+            renderProducts(prodData);
+            renderAdopt(adoptData);
+            renderFriendly(friendlyData);
+            renderLost(lostData);
+        });
+    </script>
+</body>
+</html>

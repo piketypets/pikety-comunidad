@@ -1,0 +1,449 @@
+// Datos inventados ambientados en Panamá (USD), tomados del contenido de la guía visual.
+
+export const NAV_ITEMS = [
+  { id: "inicio", label: "Inicio", active: false },
+  { id: "servicios", label: "Servicios", active: false },
+  { id: "especialistas", label: "Especialistas", active: false },
+  { id: "productos", label: "Productos", active: false },
+  { id: "comunidad", label: "Comunidad", active: true },
+];
+
+export const DESKTOP_ACCESS = [
+  {
+    id: "negocios-locales",
+    title: "Negocios locales",
+    description: "Guarderías, hoteles, baño y entrenamiento",
+    target: "sec-negocios",
+    categoria: "guarderias",
+    iconColor: "green",
+  },
+  {
+    id: "paquetes-rinden",
+    title: "Paquetes que rinden",
+    description: "10 días de hotel + 2 baños y planes",
+    target: "sec-paquetes",
+    categoria: "todas",
+    iconColor: "orange",
+  },
+  {
+    id: "productos-comida",
+    title: "Productos y comida",
+    description: "Juguetes, alimento y accesorios, sin carrito",
+    target: "sec-productos",
+    categoria: "tiendas",
+    iconColor: "text",
+  },
+];
+
+export const CATEGORIAS = [
+  { value: "todas", label: "Todas las categorías" },
+  { value: "guarderias", label: "Guarderías y hoteles" },
+  { value: "bano", label: "Baño y peluquería" },
+  { value: "entrenamiento", label: "Entrenamiento" },
+  { value: "tiendas", label: "Tiendas" },
+  { value: "veterinarias", label: "Veterinarias" },
+  { value: "petfriendly", label: "Sitios pet friendly" },
+  { value: "adopcion", label: "Adopción" },
+  { value: "perdidas", label: "Perdidas" },
+];
+
+export const MASCOTAS = [
+  { value: "todos", label: "Todos" },
+  { value: "perro", label: "Perro" },
+  { value: "gato", label: "Gato" },
+];
+
+export const ZONAS = [
+  { value: "todas", label: "Todas las zonas" },
+  { value: "San Francisco", label: "San Francisco" },
+  { value: "Costa del Este", label: "Costa del Este" },
+  { value: "Bella Vista", label: "Bella Vista" },
+  { value: "Condado del Rey", label: "Condado del Rey" },
+];
+
+export const CATEGORY_CIRCLES = [
+  {
+    cat: "guarderias",
+    label: "Guarderías y hoteles",
+    section: "sec-negocios",
+    img: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=300&q=80",
+    ring: "green",
+  },
+  {
+    cat: "bano",
+    label: "Baño y peluquería",
+    section: "sec-negocios",
+    img: "https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=300&q=80",
+    ring: "green",
+  },
+  {
+    cat: "entrenamiento",
+    label: "Entrenamiento",
+    section: "sec-negocios",
+    img: "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=300&q=80",
+    ring: "green",
+  },
+  {
+    cat: "tiendas",
+    label: "Tiendas",
+    section: "sec-productos",
+    img: "https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=300&q=80",
+    ring: "green",
+  },
+  {
+    cat: "veterinarias",
+    label: "Veterinarias",
+    section: "sec-veterinarias",
+    img: "https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=300&q=80",
+    ring: "light",
+  },
+  {
+    cat: "petfriendly",
+    label: "Sitios pet friendly",
+    section: "sec-comunidad",
+    img: "https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=300&q=80",
+    ring: "light",
+  },
+  {
+    cat: "adopcion",
+    label: "Adopción",
+    section: "sec-comunidad",
+    img: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=300&q=80",
+    ring: "light",
+  },
+  {
+    cat: "perdidas",
+    label: "Perdidas",
+    section: "sec-perdidas",
+    img: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=300&q=80",
+    ring: "light",
+  },
+];
+
+export const PACKAGES = [
+  {
+    id: 1,
+    tag: "Hotel + Baño",
+    zone: "San Francisco",
+    title: "10 días de hotel + 2 baños",
+    description:
+      "Hospedaje supervisado con reportes diarios y 2 baños completos con secado. Vigencia 30 días.",
+    price: "Desde $185 USD",
+    subtitle: "Hotel Canino El Parque · San Francisco",
+    detail:
+      "Incluye 10 noches de estancia y 2 baños completos. Tarifas según tamaño de mascota se consultan en la landing del proveedor.",
+    img: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=800&q=80",
+    action: "Ver landing de ejemplo",
+  },
+  {
+    id: 2,
+    tag: "Guardería",
+    zone: "Costa del Este",
+    title: "Pase de 12 días de guardería",
+    description:
+      "12 jornadas diurnas de socialización y recreación guiada con control de cupos. Vigencia mensual.",
+    price: "Desde $140 USD",
+    subtitle: "Club Patas del Este · Costa del Este",
+    detail:
+      "Acceso a 12 días de guardería durante el mes calendario. Sin cobros ni carrito dentro de Pikety Comunidad.",
+    img: "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=800&q=80",
+    action: "Ver landing de ejemplo",
+  },
+  {
+    id: 3,
+    tag: "Grooming",
+    zone: "Bella Vista",
+    title: "Plan mensual baño y corte",
+    description:
+      "2 baños sanitarios y 1 corte higiénico al mes con secado suave y limpieza de oídos.",
+    price: "Desde $65 USD",
+    subtitle: "Estética Espuma & Pelos · Bella Vista",
+    detail:
+      "Plan mensual ideal para mantener higiene y pelaje saludable. Reserva directa en la landing del negocio.",
+    img: "https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=800&q=80",
+    action: "Ver landing de ejemplo",
+  },
+];
+
+export const BIZ_DATA = [
+  {
+    id: 1,
+    nombre: "Hotel Canino El Parque",
+    categoria: "Guarderías y hoteles",
+    catKey: "guarderias",
+    zona: "San Francisco",
+    precio: "Desde $25 USD/noche",
+    tipo: ["perro", "gato"],
+    img: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=600&q=80",
+    desc: "Habitaciones climatizadas, control de cupos y paquetes de estancia con reportes diarios.",
+  },
+  {
+    id: 2,
+    nombre: "Club Patas del Este",
+    categoria: "Guarderías y hoteles",
+    catKey: "guarderias",
+    zona: "Costa del Este",
+    precio: "Desde $18 USD/día",
+    tipo: ["perro"],
+    img: "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=600&q=80",
+    desc: "Guardería diurna con áreas supervisadas y opción de baño al finalizar la jornada.",
+  },
+  {
+    id: 3,
+    nombre: "Estética Espuma & Pelos",
+    categoria: "Baño y peluquería",
+    catKey: "bano",
+    zona: "Bella Vista",
+    precio: "Desde $22 USD",
+    tipo: ["perro", "gato"],
+    img: "https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=600&q=80",
+    desc: "Baño sanitario, corte de raza y secado tranquilo con aviso al dueño.",
+  },
+  {
+    id: 4,
+    nombre: "Academia Paso Firme",
+    categoria: "Entrenamiento",
+    catKey: "entrenamiento",
+    zona: "Condado del Rey",
+    precio: "Desde $30 USD/sesión",
+    tipo: ["perro"],
+    img: "https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=600&q=80",
+    desc: "Entrenamiento con refuerzo positivo, obediencia básica y socialización guiada.",
+  },
+];
+
+export const VETS_DATA = [
+  {
+    id: 1,
+    nombre: "Clínica Huellas San Francisco",
+    zona: "San Francisco",
+    servicios: "Consultas · Vacunación",
+    precio: "Consulta desde $25 USD",
+    img: "https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=600&q=80",
+    desc: "Consultas generales, vacunación y desparasitaciones con historial digital.",
+  },
+  {
+    id: 2,
+    nombre: "VetCare Costa del Este",
+    zona: "Costa del Este",
+    servicios: "Hospitalización · Consultas",
+    precio: "Consulta desde $30 USD",
+    img: "https://images.unsplash.com/photo-1583511655826-05700d52f4d9?auto=format&fit=crop&w=600&q=80",
+    desc: "Atención clínica integral y área de hospitalización monitoreada.",
+  },
+  {
+    id: 3,
+    nombre: "Centro Veterinario Bella Vista",
+    zona: "Bella Vista",
+    servicios: "Desparasitación · Vacunas",
+    precio: "Consulta desde $22 USD",
+    img: "https://images.unsplash.com/photo-1596272875729-ed2ff7d6d9c5?auto=format&fit=crop&w=600&q=80",
+    desc: "Controles preventivos, desparasitación y seguimiento periódico.",
+  },
+  {
+    id: 4,
+    nombre: "Hospital Mascota del Rey",
+    zona: "Condado del Rey",
+    servicios: "Hospitalización · Vacunación",
+    precio: "Consulta desde $28 USD",
+    img: "https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=600&q=80",
+    desc: "Atención médica para perros y gatos con control de expediente.",
+  },
+];
+
+export const PROD_DATA = [
+  {
+    id: 1,
+    nombre: "Alimento balanceado adulto",
+    categoria: "Alimento",
+    precio: "Ref. desde $14 USD",
+    img: "https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=600&q=80",
+    desc: "Fórmulas nutritivas disponibles en tiendas locales aliadas en Panamá.",
+  },
+  {
+    id: 2,
+    nombre: "Juguetes interactivos",
+    categoria: "Juguetes",
+    precio: "Ref. desde $9 USD",
+    img: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=600&q=80",
+    desc: "Opciones de estimulación y juego seguro para perros y gatos.",
+  },
+  {
+    id: 3,
+    nombre: "Higiene y cuidado diario",
+    categoria: "Farmacia / Higiene",
+    precio: "Ref. desde $12 USD",
+    img: "https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=600&q=80",
+    desc: "Champús suaves, cepillos y artículos de higiene preventiva.",
+  },
+  {
+    id: 4,
+    nombre: "Arneses y correas de paseo",
+    categoria: "Accesorios",
+    precio: "Ref. desde $16 USD",
+    img: "https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=600&q=80",
+    desc: "Diseño cómodo y resistente para caminatas diarias.",
+  },
+];
+
+export const ADOPT_DATA = [
+  {
+    id: 1,
+    nombre: "Luna",
+    edad: "8 meses",
+    zona: "San Francisco",
+    refugio: "Refugio Patitas Panamá",
+    img: "https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=600&q=80",
+    desc: "Luna es juguetona, cariñosa y ya cuenta con sus vacunas al día. Lista para un hogar amoroso.",
+  },
+  {
+    id: 2,
+    nombre: "Max",
+    edad: "2 años",
+    zona: "Condado del Rey",
+    refugio: "Hogar Seguro PTY",
+    img: "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=600&q=80",
+    desc: "Max es tranquilo, noble y muy obediente. Disfruta paseos calmados y tardes en familia.",
+  },
+  {
+    id: 3,
+    nombre: "Michi",
+    edad: "5 meses",
+    zona: "Bella Vista",
+    refugio: "Rescate Felino Centro",
+    img: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=80",
+    desc: "Michi es curioso, limpio y le encanta descansar junto a la ventana.",
+  },
+  {
+    id: 4,
+    nombre: "Rocco",
+    edad: "1 año",
+    zona: "Costa del Este",
+    refugio: "Huellas del Este",
+    img: "https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=600&q=80",
+    desc: "Rocco es alegre y sociable con otros perros. Ideal para personas activas.",
+  },
+];
+
+export const FRIENDLY_DATA = [
+  {
+    id: 1,
+    nombre: "Café Ladrido",
+    tipoLugar: "Cafetería con terraza",
+    zona: "Bella Vista",
+    img: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=80",
+    desc: "Terraza sombreada con estación de agua fresca para tu mascota.",
+  },
+  {
+    id: 2,
+    nombre: "Parque Omar Zona Verde",
+    tipoLugar: "Parque al aire libre",
+    zona: "San Francisco",
+    img: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=600&q=80",
+    desc: "Amplios senderos y áreas verdes para caminatas seguras.",
+  },
+  {
+    id: 3,
+    nombre: "Terraza Brisa",
+    tipoLugar: "Restaurante",
+    zona: "Costa del Este",
+    img: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80",
+    desc: "Mesas exteriores cómodas para disfrutar en compañía de tu perro.",
+  },
+  {
+    id: 4,
+    nombre: "Paseo del Rey",
+    tipoLugar: "Plaza pet friendly",
+    zona: "Condado del Rey",
+    img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80",
+    desc: "Recorrido abierto con espacios amplios para pasear por la tarde.",
+  },
+];
+
+export const LOST_DATA = [
+  {
+    nombre: "Canela",
+    detalle: "Perra mediana color miel · collar verde",
+    zona: "San Francisco",
+    estado: "Vista hace 2 horas",
+  },
+  {
+    nombre: "Nube",
+    detalle: "Gato blanco de ojos claros",
+    zona: "Bella Vista",
+    estado: "Reportado ayer",
+  },
+  {
+    nombre: "Bruno",
+    detalle: "Perro negro pequeño · sin collar",
+    zona: "Condado del Rey",
+    estado: "Vista esta mañana",
+  },
+];
+
+export const SOON_ITEMS = [
+  {
+    id: "programas-entrenamiento",
+    badge: "Próximamente",
+    title: "Programas de entrenamiento",
+    description:
+      "Rutas guiadas de socialización y obediencia básica con academias locales.",
+  },
+  {
+    id: "encuentros",
+    badge: "Tindog",
+    note: "Nombre en revisión",
+    title: "Encuentros entre mascotas",
+    description:
+      "Espacio para conocer otras mascotas en paseos y parques de tu zona.",
+  },
+  {
+    id: "pikety-lovers",
+    badge: "Próximamente",
+    title: "Pikety Lovers",
+    description:
+      "Foros, guías y comunidad para compartir y aprender sobre cuidado responsable.",
+  },
+  {
+    id: "padrinazgo",
+    badge: "Próximamente",
+    title: "Padrinazgo",
+    description: "Apoyo solidario para refugios y mascotas en recuperación.",
+  },
+];
+
+export const INSURANCE_BANNER = {
+  badge: "Seguro para mascotas",
+  title: "Porque quererlo también es protegerlo ante cualquier imprevisto",
+  subtitle: "Planes pensados para consultas, emergencias y cuidado diario en tu país.",
+  pills: ["Urgencias", "Consultas", "Cobertura en USD"],
+  button: "Quiero asegurar a mi mascota",
+  closing: "Sin trámites eternos · Ideal para perros y gatos",
+  dogBig:
+    "https://images.unsplash.com/photo-1588022274642-f238f77ec193?auto=format&fit=crop&w=400&q=80",
+  cat:
+    "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=400&q=80",
+  dogSmall:
+    "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=400&q=80",
+  vet:
+    "https://images.unsplash.com/photo-1700665537650-1bf37979aae0?auto=format&fit=crop&w=400&q=80",
+  ownerDog:
+    "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=400&q=80",
+  subtitleModal: "Seguros para mascotas · Panamá",
+  desc: "Cobertura informativa para consultas, emergencias y cuidado diario. Consulta planes y condiciones con aliados locales.",
+  modalBadge: "Próximamente",
+  action: "Conocer planes",
+};
+
+export const FOOTER_ENLACES = [
+  "Paquetes destacados",
+  "Negocios y servicios",
+  "Veterinarias",
+  "Productos",
+];
+export const FOOTER_COMUNIDAD = [
+  "Adopción",
+  "Sitios pet friendly",
+  "Mascotas perdidas",
+  "Próximamente",
+];

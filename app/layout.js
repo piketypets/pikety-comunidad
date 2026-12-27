@@ -3,13 +3,14 @@ import "./globals.css";
 
 const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["400", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
 export const metadata = {
-  title: "Pikety Comunidad",
-  description: "¡Tu comunidad para una vida más feliz con tu mascota!",
+  title: "Pikety Comunidad | Todo para tu mascota en Panamá",
+  description:
+    "Encuentra guarderías, hoteles, baño y peluquería, paquetes, tiendas, veterinarias y adopción en Panamá.",
 };
 
 export default function RootLayout({ children }) {
