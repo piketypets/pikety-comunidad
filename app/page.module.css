@@ -2460,3 +2460,75 @@
     width: 100%;
   }
 }
+
+.categoryChipsWrap {
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 16px 40px 0;
+}
+
+.categoryChipsRow {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 32px;
+}
+
+.categoryChipsRow::-webkit-scrollbar {
+  display: none;
+}
+
+.categoryChip {
+  flex-shrink: 0;
+  background-color: var(--surface-white);
+  border: 1px solid var(--brand-tertiary);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.categoryChip:hover {
+  border-color: var(--brand-primary);
+}
+
+.categoryChipsArrow {
+  position: absolute;
+  right: 32px;
+  top: 16px;
+  bottom: 0;
+  background-color: var(--bg-light);
+  border: 1px solid var(--brand-tertiary);
+  border-radius: 8px;
+  color: var(--brand-primary);
+  font-size: 18px;
+  font-weight: 700;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+@media (max-width: 1023px) {
+  .categoryChipsWrap {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+@media (max-width: 639px) {
+  .categoryChipsWrap {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .categoryChipsRow {
+    padding-right: 0;
+  }
+}

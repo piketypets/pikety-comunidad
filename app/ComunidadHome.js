@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import styles from "./page.module.css";
 import { SiteHeader, SiteFooter } from "./SiteChrome";
 import {
   ADOPT_DATA,
   BIZ_DATA,
+  CATEGORY_CIRCLES,
   DESKTOP_ACCESS,
   FRIENDLY_DATA,
   INSURANCE_BANNER,
@@ -103,6 +104,8 @@ export default function ComunidadHome() {
   const [toast, setToast] = useState("");
   const [modal, setModal] = useState(null);
   const [continuacion, setContinuacion] = useState(null);
+  const chipsRef = useRef(null);
+  const [mostrarFlecha, setMostrarFlecha] = useState(false);
 
   useEffect(() => {
     if (!toast) return;
@@ -127,6 +130,24 @@ export default function ComunidadHome() {
       );
     }
   }, []);
+
+  useEffect(() => {
+    function medir() {
+      const el = chipsRef.current;
+      if (!el) return;
+      setMostrarFlecha(
+        window.innerWidth >= 1024 && el.scrollWidth > el.clientWidth + 4
+      );
+    }
+    medir();
+    window.addEventListener("resize", medir);
+    document.fonts?.ready?.then(medir);
+    return () => window.removeEventListener("resize", medir);
+  }, []);
+
+  function avanzarChips() {
+    chipsRef.current?.scrollBy({ left: 300, behavior: "smooth" });
+  }
 
   function handleSeguros() {
     sessionStorage.setItem("comunidadScroll", String(window.scrollY));
@@ -206,6 +227,31 @@ export default function ComunidadHome() {
             </form>
           </div>
         </section>
+
+        <nav className={styles.categoryChipsWrap} aria-label="Categorías">
+          <div className={styles.categoryChipsRow} ref={chipsRef}>
+            {CATEGORY_CIRCLES.map((circle) => (
+              <button
+                key={circle.cat}
+                type="button"
+                className={styles.categoryChip}
+                onClick={() => router.push(`/categoria/${circle.cat}`)}
+              >
+                {circle.label}
+              </button>
+            ))}
+          </div>
+          {mostrarFlecha && (
+            <button
+              type="button"
+              className={styles.categoryChipsArrow}
+              aria-label="Avanzar categorías"
+              onClick={avanzarChips}
+            >
+              →
+            </button>
+          )}
+        </nav>
 
         {/* Escritorio: 3 accesos de la guía */}
         <section className={styles.accessSection}>
