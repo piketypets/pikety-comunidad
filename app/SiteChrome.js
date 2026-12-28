@@ -43,6 +43,17 @@ export function SiteHeader({ onComunidad }) {
       }
       return;
     }
+    const item = NAV_ITEMS.find((nav) => nav.label === label);
+    if (item?.destino) {
+      if (pathname === "/") {
+        document.getElementById(item.destino.slice(1))?.scrollIntoView({
+          behavior: "smooth",
+        });
+      } else {
+        router.push(`/${item.destino}`);
+      }
+      return;
+    }
     setToast(`${label}: Próximamente`);
   }
 
@@ -72,7 +83,7 @@ export function SiteHeader({ onComunidad }) {
                 onClick={() => handleNav(item.label)}
               >
                 {item.label}
-                {!item.active && (
+                {item.proximamente && (
                   <span className={styles.tooltipBadge}>Próximamente</span>
                 )}
               </button>

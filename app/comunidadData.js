@@ -1,11 +1,10 @@
 // Datos inventados ambientados en Panamá (USD), tomados del contenido de la guía visual.
 
 export const NAV_ITEMS = [
-  { id: "inicio", label: "Inicio", active: false },
-  { id: "servicios", label: "Servicios", active: false },
-  { id: "especialistas", label: "Especialistas", active: false },
-  { id: "productos", label: "Productos", active: false },
+  { id: "inicio", label: "Inicio", active: false, proximamente: true },
   { id: "comunidad", label: "Comunidad", active: true },
+  { id: "negocios", label: "Negocios", active: false, destino: "#sec-negocios" },
+  { id: "productos", label: "Productos", active: false, destino: "#sec-productos" },
 ];
 
 export const DESKTOP_ACCESS = [
@@ -533,6 +532,8 @@ export const PROVIDERS = [
     precio: "Desde $25 USD/noche",
     horario: "Diurna y nocturna",
     disponibilidad: "Abierto",
+    distancia: "1.2 km",
+    opiniones: 152,
     foto: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=600&q=80",
     descripcion:
       "Habitaciones climatizadas, control de cupos y paquetes de estancia con reportes diarios.",
@@ -567,6 +568,8 @@ export const PROVIDERS = [
     precio: "Desde $18 USD/día",
     horario: "Diurno",
     disponibilidad: "Abierto",
+    distancia: "1.5 km",
+    opiniones: 100,
     foto: "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=600&q=80",
     descripcion:
       "Guardería diurna con áreas supervisadas y opción de baño al finalizar la jornada.",
@@ -601,6 +604,8 @@ export const PROVIDERS = [
     precio: "Desde $22 USD",
     horario: "Diurno",
     disponibilidad: "Abierto",
+    distancia: "1.9 km",
+    opiniones: 94,
     foto: "https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=600&q=80",
     descripcion:
       "Baño sanitario, corte de raza y secado tranquilo con aviso al dueño.",
@@ -642,6 +647,8 @@ export const PROVIDERS = [
     precio: "Desde $30 USD/sesión",
     horario: "Diurno",
     disponibilidad: "Abierto",
+    distancia: "2.4 km",
+    opiniones: 68,
     foto: "https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=600&q=80",
     descripcion:
       "Entrenamiento con refuerzo positivo, obediencia básica y socialización guiada.",
@@ -668,6 +675,8 @@ export const PROVIDERS = [
     precio: "Ref. desde $9 USD",
     horario: "Diurno",
     disponibilidad: "Abierto",
+    distancia: "1.1 km",
+    opiniones: 75,
     foto: "https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=600&q=80",
     descripcion:
       "Alimento, juguetes, higiene y accesorios para perros y gatos en Panamá.",
@@ -704,6 +713,8 @@ export const PROVIDERS = [
     precio: "Consulta desde $25 USD",
     horario: "Diurno",
     disponibilidad: "Abierto",
+    distancia: "1.4 km",
+    opiniones: 120,
     foto: "https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=600&q=80",
     descripcion:
       "Consultas generales, vacunación y desparasitaciones con historial digital.",
@@ -730,6 +741,8 @@ export const PROVIDERS = [
     precio: "Consulta desde $30 USD",
     horario: "Diurna y nocturna",
     disponibilidad: "Abierto",
+    distancia: "1.7 km",
+    opiniones: 88,
     foto: "https://images.unsplash.com/photo-1583511655826-05700d52f4d9?auto=format&fit=crop&w=600&q=80",
     descripcion:
       "Atención clínica integral y área de hospitalización monitoreada.",
@@ -756,6 +769,8 @@ export const PROVIDERS = [
     precio: "Entrada libre",
     horario: "Diurno",
     disponibilidad: "Abierto",
+    distancia: "1.3 km",
+    opiniones: 61,
     foto: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=80",
     descripcion:
       "Terraza sombreada con estación de agua fresca para tu mascota.",
@@ -782,6 +797,8 @@ export const PROVIDERS = [
     precio: "Entrada libre",
     horario: "Diurno",
     disponibilidad: "Abierto",
+    distancia: "2.0 km",
+    opiniones: 47,
     foto: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=600&q=80",
     descripcion: "Amplios senderos y áreas verdes para caminatas seguras.",
     servicios: [],
@@ -798,6 +815,8 @@ export const PROVIDERS = [
     precio: "Adopción",
     horario: "Diurno",
     disponibilidad: "Abierto",
+    distancia: "1.6 km",
+    opiniones: 83,
     foto: "https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=600&q=80",
     descripcion: "Ficha de refugio aliado con mascotas listas para un hogar.",
     servicios: [
@@ -823,6 +842,8 @@ export const PROVIDERS = [
     precio: "Gratuito",
     horario: "Diurno",
     disponibilidad: "Abierto",
+    distancia: "1.8 km",
+    opiniones: 39,
     foto: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=600&q=80",
     descripcion: "Reportes recientes por zona y apoyo comunitario.",
     servicios: [
@@ -838,3 +859,112 @@ export const PROVIDERS = [
     productos: [],
   },
 ];
+
+export const CATEGORY_SYNONYMS = {
+  guarderias: [
+    "guarderia", "hotel", "hoteles", "estancia", "alojamiento", "cuidado",
+    "diurno", "nocturno", "cupos", "paseo", "socializacion",
+  ],
+  bano: [
+    "bano", "pelo", "sucio", "peluqueria", "corte", "aseo", "limpieza",
+    "unas", "secado", "champu", "estetica",
+  ],
+  entrenamiento: [
+    "entrenamiento", "entrenar", "obediencia", "adiestramiento", "clases",
+    "socializacion", "refuerzo",
+  ],
+  tiendas: [
+    "tienda", "tiendas", "producto", "productos", "alimento", "comida",
+    "juguete", "juguetes", "arnes", "correa", "higiene", "farmacia", "comprar",
+  ],
+  veterinarias: [
+    "veterinaria", "veterinarias", "veterinario", "clinica", "doctor",
+    "consulta", "vacuna", "vacunas", "desparasitacion", "hospital", "salud",
+    "emergencia", "urgencia", "enfermo",
+  ],
+  petfriendly: [
+    "pet", "friendly", "parque", "cafe", "restaurante", "terraza",
+    "lugares", "pasear", "salidas", "mascota",
+  ],
+  adopcion: [
+    "adopcion", "adoptar", "refugio", "ong", "hogar", "rescatar",
+    "padrinazgo", "cachorro",
+  ],
+  perdidas: [
+    "perdida", "perdidas", "perdido", "extraviado", "reporte",
+    "avistamiento", "reunir", "buscar",
+  ],
+};
+
+export function normalizarTexto(texto) {
+  return String(texto || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export function distanciaEdicion(a, b) {
+  if (a === b) return 0;
+  if (!a.length || !b.length) return Math.max(a.length, b.length);
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const fila = [i];
+    for (let j = 1; j <= b.length; j++) {
+      const costo = a[i - 1] === b[j - 1] ? 0 : 1;
+      fila[j] = Math.min(
+        fila[j - 1] + 1,
+        prev[j] + 1,
+        prev[j - 1] + costo
+      );
+    }
+    prev = fila;
+  }
+  return prev[b.length];
+}
+
+function palabraCercana(word, target) {
+  if (!word || !target) return false;
+  if (word === target || target.includes(word) || word.includes(target)) return true;
+  const tol = word.length <= 4 ? 1 : 2;
+  return distanciaEdicion(word, target) <= tol && Math.min(word.length, target.length) >= 3;
+}
+
+export function interpretarBusqueda(query) {
+  const texto = normalizarTexto(query);
+  if (!texto) return null;
+  const palabras = texto.split(" ").filter(Boolean);
+  let mejor = null;
+
+  for (const circle of CATEGORY_CIRCLES) {
+    const terms = [
+      ...normalizarTexto(circle.label).split(" "),
+      ...CATEGORY_SYNONYMS[circle.cat],
+    ];
+    let puntos = 0;
+    for (const w of palabras) {
+      if (terms.some((t) => palabraCercana(w, t))) puntos += 1;
+    }
+    if (puntos > 0 && (!mejor || puntos > mejor.puntos)) {
+      mejor = { slug: circle.cat, puntos };
+    }
+  }
+
+  for (const p of PROVIDERS) {
+    const terms = [
+      normalizarTexto(p.nombre),
+      ...p.servicios.map((s) => normalizarTexto(s.nombre)),
+      ...p.productos.map((pr) => normalizarTexto(pr.nombre)),
+    ];
+    const coincide = palabras.some((w) =>
+      terms.some((t) => t.split(" ").some((parte) => palabraCercana(w, parte)))
+    );
+    if (coincide && p.categorias.length > 0 && (!mejor || mejor.puntos === 0)) {
+      mejor = { slug: p.categorias[0], puntos: 1, nombre: p.nombre };
+    }
+  }
+
+  return mejor ? { slug: mejor.slug } : null;
+}

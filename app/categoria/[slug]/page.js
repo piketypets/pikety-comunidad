@@ -1,19 +1,30 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import styles from "../../page.module.css";
 import { SiteHeader, SiteFooter } from "../../SiteChrome";
-import { CATEGORY_CIRCLES, PROVIDERS } from "../../comunidadData";
+import {
+  CATEGORY_CIRCLES,
+  interpretarBusqueda,
+  PROVIDERS,
+} from "../../comunidadData";
 
 export default function CategoriaPage() {
   const params = useParams();
   const router = useRouter();
-  const slug = String(params.slug || "");
+  const searchParams = useSearchParams();
+  const q = (searchParams.get("q") || "").trim();
+  const interpretada = q ? interpretarBusqueda(q) : null;
+  const slug = interpretada ? interpretada.slug : String(params.slug || "");
   const categoria = CATEGORY_CIRCLES.find((c) => c.cat === slug);
+  const sinResultado = Boolean(q) && !interpretada;
 
   const base = useMemo(
-    () => PROVIDERS.filter((p) => p.categorias.includes(slug)),
+    () =>
+      slug === "todas"
+        ? PROVIDERS
+        : PROVIDERS.filter((p) => p.categorias.includes(slug)),
     [slug]
   );
 
@@ -30,8 +41,16 @@ export default function CategoriaPage() {
   const [horario, setHorario] = useState("todos");
   const [disponibilidad, setDisponibilidad] = useState("todas");
   const [orden, setOrden] = useState("relevancia");
-  const [detalle, setDetalle] = useState(null);
-  const [confirmacion, setConfirmacion] = useState(null);
+  const [continuacion, setContinuacion] = useState(null);
+
+  function volver() {
+    sessionStorage.setItem("comunidadRestore", "1");
+    router.push("/");
+  }
+
+  function abrirContinuacion(negocio, destino) {
+    setContinuacion({ negocio, destino });
+  }
 
   const lista = useMemo(() => {
     const filtrados = base.filter((p) => {
@@ -89,15 +108,6 @@ export default function CategoriaPage() {
     setOrden("relevancia");
   }
 
-  function simular(provider, item, tipo) {
-    setConfirmacion({
-      negocio: provider.nombre,
-      nombre: item.nombre,
-      precio: item.precio,
-      tipo,
-    });
-  }
-
   return (
     <div className={styles.page}>
       <SiteHeader />
@@ -107,7 +117,7 @@ export default function CategoriaPage() {
           <button
             type="button"
             className={styles.backLink}
-            onClick={() => router.push("/")}
+            onClick={volver}
           >
             ← Volver a Comunidad
           </button>
@@ -118,12 +128,12 @@ export default function CategoriaPage() {
         <section className={styles.categoryHead}>
           <div className={styles.siteContainer}>
             <h1 className={styles.categoryTitle}>
-              {categoria ? categoria.label : "Categoría"}
+              {sinResultado ? "Categorías" : categoria ? categoria.label : "Categoría"}
             </h1>
             <p className={styles.categoryNote}>
-              {lista.length} negocio{lista.length === 1 ? "" : "s"} disponible
-              {lista.length === 1 ? "" : "s"} · Explora, filtra y elige sin
-              salir de Pikety
+              {sinResultado
+                ? "Elige una categoría"
+                : `${lista.length} negocio${lista.length === 1 ? "" : "s"} disponible${lista.length === 1 ? "" : "s"} · Explora, filtra y elige sin salir de Pikety`}
             </p>
           </div>
         </section>
@@ -234,6 +244,21 @@ export default function CategoriaPage() {
               </div>
             )}
 
+            {sinResultado && (
+              <div className={styles.brandFilterRow}>
+                {CATEGORY_CIRCLES.map((circle) => (
+                  <button
+                    key={circle.cat}
+                    type="button"
+                    className={styles.actionOutline}
+                    onClick={() => router.push(`/categoria/${circle.cat}`)}
+                  >
+                    {circle.label}
+                  </button>
+                ))}
+              </div>
+            )}
+
             {lista.length === 0 ? (
               <div className={styles.emptyState} style={{ marginTop: 24 }}>
                 <p>No encontramos negocios con esos filtros.</p>
@@ -282,7 +307,8 @@ export default function CategoriaPage() {
                               {provider.nombre}
                             </h2>
                             <p className={styles.providerMeta}>
-                              {provider.zona} · {provider.horario}
+                              {provider.zona} · {provider.distancia} ·{" "}
+                              {provider.opiniones} opiniones
                             </p>
                           </div>
                         </div>
@@ -292,14 +318,27 @@ export default function CategoriaPage() {
                         <button
                           type="button"
                           className={styles.pillOrange}
-                          onClick={() => setDetalle(provider)}
+                          onClick={() =>
+                            abrirContinuacion(
+                              provider.nombre,
+                              provider.servicios[0]?.nombre ||
+                                provider.productos[0]?.nombre ||
+                                categoria?.label ||
+                                "su categoría"
+                            )
+                          }
                         >
                           Ver detalles
                         </button>
                         <button
                           type="button"
                           className={styles.actionOutline}
-                          onClick={() => router.push(`/negocio/${provider.id}`)}
+                          onClick={() =>
+                            abrirContinuacion(
+                              provider.nombre,
+                              categoria?.label || "su negocio"
+                            )
+                          }
                         >
                           Ver más de este negocio
                         </button>
@@ -315,13 +354,10 @@ export default function CategoriaPage() {
 
       <SiteFooter />
 
-      {(detalle || confirmacion) && (
+      {continuacion && (
         <div
           className={styles.modalOverlay}
-          onClick={() => {
-            setDetalle(null);
-            setConfirmacion(null);
-          }}
+          onClick={() => setContinuacion(null)}
           role="presentation"
         >
           <div
@@ -330,107 +366,21 @@ export default function CategoriaPage() {
             aria-modal="true"
             onClick={(e) => e.stopPropagation()}
           >
-            {confirmacion ? (
-              <div className={styles.modalBody}>
-                <p className={styles.modalSubtitle}>{confirmacion.tipo}</p>
-                <h3 className={styles.modalTitle}>{confirmacion.nombre}</h3>
-                <p className={styles.modalDesc}>
-                  {confirmacion.negocio} · {confirmacion.precio}
-                </p>
-                <p className={styles.simulatedNote}>
-                  Resumen simulado · Sin cobro ni agenda real.
-                </p>
-                <div className={styles.modalActions}>
-                  <button
-                    type="button"
-                    className={styles.actionGreen}
-                    onClick={() => {
-                      setDetalle(null);
-                      setConfirmacion(null);
-                    }}
-                  >
-                    Volver
-                  </button>
-                </div>
+            <div className={styles.modalBody}>
+              <p className={styles.modalDesc}>
+                Aquí continúa en el link de {continuacion.negocio}, en{" "}
+                {continuacion.destino}
+              </p>
+              <div className={styles.modalActions}>
+                <button
+                  type="button"
+                  className={styles.pillOrange}
+                  onClick={() => setContinuacion(null)}
+                >
+                  Volver a Comunidad
+                </button>
               </div>
-            ) : (
-              <>
-                <div className={styles.modalImageWrap}>
-                  <img
-                    src={detalle.foto}
-                    alt={detalle.nombre}
-                    className={styles.modalImage}
-                  />
-                  <button
-                    type="button"
-                    className={styles.modalClose}
-                    aria-label="Cerrar modal"
-                    onClick={() => setDetalle(null)}
-                  >
-                    ×
-                  </button>
-                  <span className={styles.modalBadge}>{detalle.precio}</span>
-                </div>
-                <div className={styles.modalBody}>
-                  <p className={styles.modalSubtitle}>
-                    {detalle.zona} · {detalle.horario}
-                  </p>
-                  <h3 className={styles.modalTitle}>{detalle.nombre}</h3>
-                  <p className={styles.modalDesc}>{detalle.descripcion}</p>
-                  {(detalle.servicios.length > 0 ||
-                    detalle.productos.length > 0) && (
-                    <div className={styles.serviceList}>
-                      {detalle.servicios.slice(0, 2).map((s) => (
-                        <div key={s.id} className={styles.serviceCard}>
-                          <div className={styles.serviceInfo}>
-                            <h4 className={styles.serviceName}>{s.nombre}</h4>
-                            <p className={styles.serviceDesc}>{s.descripcion}</p>
-                          </div>
-                          <button
-                            type="button"
-                            className={styles.pillOrangeSmall}
-                            onClick={() => simular(detalle, s, s.accion)}
-                          >
-                            {s.accion}
-                          </button>
-                        </div>
-                      ))}
-                      {detalle.productos.slice(0, 2).map((pr) => (
-                        <div key={pr.id} className={styles.serviceCard}>
-                          <div className={styles.serviceInfo}>
-                            <h4 className={styles.serviceName}>{pr.nombre}</h4>
-                            <p className={styles.serviceDesc}>{pr.precio}</p>
-                          </div>
-                          <button
-                            type="button"
-                            className={styles.pillOrangeSmall}
-                            onClick={() => simular(detalle, pr, "Comprar")}
-                          >
-                            Comprar
-                          </button>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                  <div className={styles.modalActions}>
-                    <button
-                      type="button"
-                      className={styles.modalGhostBtn}
-                      onClick={() => setDetalle(null)}
-                    >
-                      Cerrar
-                    </button>
-                    <button
-                      type="button"
-                      className={styles.actionGreen}
-                      onClick={() => router.push(`/negocio/${detalle.id}`)}
-                    >
-                      Ver más de este negocio
-                    </button>
-                  </div>
-                </div>
-              </>
-            )}
+            </div>
           </div>
         </div>
       )}

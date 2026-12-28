@@ -7,18 +7,15 @@ import { SiteHeader, SiteFooter } from "./SiteChrome";
 import {
   ADOPT_DATA,
   BIZ_DATA,
-  CATEGORY_CIRCLES,
-  CATEGORIAS,
   DESKTOP_ACCESS,
   FRIENDLY_DATA,
   INSURANCE_BANNER,
+  interpretarBusqueda,
   LOST_DATA,
-  MASCOTAS,
   PACKAGES,
   PROD_DATA,
   SOON_ITEMS,
   VETS_DATA,
-  ZONAS,
 } from "./comunidadData";
 
 function IconoAcceso({ kind }) {
@@ -101,14 +98,11 @@ function IconoSeguro({ name }) {
 
 export default function ComunidadHome() {
   const router = useRouter();
-  const [filtersOpen, setFiltersOpen] = useState(false);
-  const [categoria, setCategoria] = useState("todas");
-  const [tipo, setTipo] = useState("todos");
-  const [zona, setZona] = useState("todas");
-  const [selectedCircle, setSelectedCircle] = useState("");
+  const [busqueda, setBusqueda] = useState("");
   const [bizLista, setBizLista] = useState(BIZ_DATA);
   const [toast, setToast] = useState("");
   const [modal, setModal] = useState(null);
+  const [continuacion, setContinuacion] = useState(null);
 
   useEffect(() => {
     if (!toast) return;
@@ -122,11 +116,29 @@ export default function ComunidadHome() {
     const y = Number(sessionStorage.getItem("comunidadScroll") || 0);
     sessionStorage.removeItem("comunidadScroll");
     requestAnimationFrame(() => window.scrollTo(0, y));
+    return;
+  }, []);
+
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (hash === "#sec-negocios" || hash === "#sec-productos") {
+      requestAnimationFrame(() =>
+        document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "smooth" })
+      );
+    }
   }, []);
 
   function handleSeguros() {
     sessionStorage.setItem("comunidadScroll", String(window.scrollY));
     router.push("/seguros");
+  }
+
+  function handleSearch(event) {
+    event.preventDefault();
+    sessionStorage.setItem("comunidadScroll", String(window.scrollY));
+    const resultado = interpretarBusqueda(busqueda);
+    const slug = resultado ? resultado.slug : "todas";
+    router.push(`/categoria/${slug}?q=${encodeURIComponent(busqueda.trim())}`);
   }
 
   function scrollToSection(id) {
@@ -145,58 +157,11 @@ export default function ComunidadHome() {
     setModal(null);
   }
 
-  function handleNav(label) {
-    setMenuOpen(false);
-    if (label === "Comunidad") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      return;
-    }
-    showToast(`${label}: Próximamente`);
-  }
-
-  function applyFilters(event) {
-    if (event) event.preventDefault();
-    const filtrados = BIZ_DATA.filter(
-      (b) =>
-        (categoria === "todas" ||
-          categoria === "veterinarias" ||
-          categoria === "tiendas" ||
-          categoria === "petfriendly" ||
-          categoria === "adopcion" ||
-          categoria === "perdidas" ||
-          b.catKey === categoria) &&
-        (tipo === "todos" || b.tipo.includes(tipo)) &&
-        (zona === "todas" || b.zona === zona)
-    );
-    setBizLista(filtrados);
-    setFiltersOpen(false);
-
-    if (categoria === "veterinarias") scrollToSection("sec-veterinarias");
-    else if (categoria === "tiendas") scrollToSection("sec-productos");
-    else if (categoria === "petfriendly" || categoria === "adopcion")
-      scrollToSection("sec-comunidad");
-    else if (categoria === "perdidas") scrollToSection("sec-perdidas");
-    else scrollToSection("sec-negocios");
-
-    showToast(`Filtros aplicados: ${filtrados.length} negocio(s) en la lista.`);
-  }
-
-  function resetFilters() {
-    setCategoria("todas");
-    setTipo("todos");
-    setZona("todas");
-    setSelectedCircle("");
-    setBizLista(BIZ_DATA);
-    showToast("Mostrando todas las categorías en Panamá.");
-  }
-
-  function selectCircle(circle) {
-    router.push(`/categoria/${circle.cat}`);
+  function abrirContinuacion(negocio, destino) {
+    setContinuacion({ negocio, destino });
   }
 
   function goToAccess(item) {
-    setCategoria(item.categoria);
-    setFiltersOpen(false);
     scrollToSection(item.target);
   }
 
@@ -214,159 +179,31 @@ export default function ComunidadHome() {
 
   return (
     <div className={styles.page}>
-      <SiteHeader onComunidad={() => handleSelectSection("Comunidad")} />
+      <SiteHeader />
 
       <main>
         <section className={styles.heroSection}>
           <div className={styles.siteContainer}>
             <div className={styles.heroCopy}>
               <h1 className={styles.heroTitle}>¿Qué necesita hoy tu mascota?</h1>
-              <p className={styles.heroSubtitle}>
-                Encuentra guarderías, hoteles, baño y peluquería, paquetes,
-                tiendas, veterinarias y adopción en Panamá.
-              </p>
             </div>
 
-            {/* Escritorio: barra de filtros de la guía */}
-            <form className={styles.desktopFilterBar} onSubmit={applyFilters}>
-              <div className={styles.filterColCategory}>
-                <label htmlFor="desktopCategoria" className={styles.fieldLabel}>
-                  Categoría
-                </label>
-                <select
-                  id="desktopCategoria"
-                  className={styles.fieldSelect}
-                  value={categoria}
-                  onChange={(e) => setCategoria(e.target.value)}
-                >
-                  {CATEGORIAS.map((op) => (
-                    <option key={op.value} value={op.value}>
-                      {op.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div className={styles.filterColTipo}>
-                <label htmlFor="desktopTipo" className={styles.fieldLabel}>
-                  Perro o gato
-                </label>
-                <select
-                  id="desktopTipo"
-                  className={styles.fieldSelect}
-                  value={tipo}
-                  onChange={(e) => setTipo(e.target.value)}
-                >
-                  {MASCOTAS.map((op) => (
-                    <option key={op.value} value={op.value}>
-                      {op.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div className={styles.filterColZona}>
-                <label htmlFor="desktopZona" className={styles.fieldLabel}>
-                  Zona en Panamá
-                </label>
-                <select
-                  id="desktopZona"
-                  className={styles.fieldSelect}
-                  value={zona}
-                  onChange={(e) => setZona(e.target.value)}
-                >
-                  {ZONAS.map((op) => (
-                    <option key={op.value} value={op.value}>
-                      {op.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div className={styles.filterColSubmit}>
-                <button type="submit" className={styles.searchSubmitBtn}>
-                  <svg viewBox="0 0 24 24" fill="none" className={styles.searchSvg} aria-hidden="true">
-                    <path d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                  Buscar
-                </button>
-              </div>
-            </form>
-
-            {/* Teléfono: un solo buscador que abre los filtros */}
-            <div className={styles.mobileSearchWrap}>
-              <button
-                type="button"
-                className={styles.mobileSearchBtn}
-                aria-expanded={filtersOpen}
-                aria-controls="filtros-movil"
-                onClick={() => setFiltersOpen((prev) => !prev)}
-              >
-                <span>Buscar en Comunidad</span>
-                <span className={styles.mobileSearchAction}>
-                  {filtersOpen ? "Cerrar" : "Filtros"}
-                </span>
+            <form className={styles.singleSearchBar} onSubmit={handleSearch}>
+              <input
+                type="search"
+                className={styles.singleSearchInput}
+                placeholder="Baño para mi perro"
+                aria-label="Buscar en Comunidad"
+                value={busqueda}
+                onChange={(e) => setBusqueda(e.target.value)}
+              />
+              <button type="submit" className={styles.searchSubmitBtn}>
+                <svg viewBox="0 0 24 24" fill="none" className={styles.searchSvg} aria-hidden="true">
+                  <path d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                Buscar
               </button>
-              {filtersOpen && (
-                <div id="filtros-movil" className={styles.mobileFilterPanel}>
-                  <div className={styles.filterField}>
-                    <label htmlFor="mobileCategoria" className={styles.fieldLabel}>
-                      Categoría
-                    </label>
-                    <select
-                      id="mobileCategoria"
-                      className={styles.fieldSelect}
-                      value={categoria}
-                      onChange={(e) => setCategoria(e.target.value)}
-                    >
-                      {CATEGORIAS.map((op) => (
-                        <option key={op.value} value={op.value}>
-                          {op.label}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  <div className={styles.filterField}>
-                    <label htmlFor="mobileTipo" className={styles.fieldLabel}>
-                      Perro o gato
-                    </label>
-                    <select
-                      id="mobileTipo"
-                      className={styles.fieldSelect}
-                      value={tipo}
-                      onChange={(e) => setTipo(e.target.value)}
-                    >
-                      {MASCOTAS.map((op) => (
-                        <option key={op.value} value={op.value}>
-                          {op.label}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  <div className={styles.filterField}>
-                    <label htmlFor="mobileZona" className={styles.fieldLabel}>
-                      Zona en Panamá
-                    </label>
-                    <select
-                      id="mobileZona"
-                      className={styles.fieldSelect}
-                      value={zona}
-                      onChange={(e) => setZona(e.target.value)}
-                    >
-                      {ZONAS.map((op) => (
-                        <option key={op.value} value={op.value}>
-                          {op.label}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  <button
-                    type="button"
-                    className={styles.applyBtn}
-                    onClick={() => applyFilters()}
-                  >
-                    Aplicar
-                  </button>
-                </div>
-              )}
-            </div>
+            </form>
           </div>
         </section>
 
@@ -392,48 +229,6 @@ export default function ComunidadHome() {
               ))}
             </div>
 
-          </div>
-        </section>
-
-        {/* 8 círculos de categorías con foto (fila deslizable hasta escritorio) */}
-        <section className={styles.categorySection}>
-          <div className={styles.siteContainer}>
-            <div className={styles.sectionHeadRow}>
-              <div>
-                <h2 className={styles.sectionTitle}>Explora por categoría</h2>
-                <p className={styles.sectionNote}>
-                  Ordenadas por prioridad en Pikety Comunidad
-                </p>
-              </div>
-              <button type="button" className={styles.verTodasBtn} onClick={resetFilters}>
-                Ver todas
-              </button>
-            </div>
-            <div className={styles.circleRow}>
-              {CATEGORY_CIRCLES.map((circle) => (
-                <button
-                  key={circle.cat}
-                  type="button"
-                  className={styles.catCircle}
-                  onClick={() => selectCircle(circle)}
-                >
-                  <span
-                    className={`${styles.catRing} ${
-                      styles[circle.ring === "green" ? "ringGreen" : "ringLight"]
-                    } ${selectedCircle === circle.cat ? styles.catRingActive : ""}`}
-                  >
-                    <img src={circle.img} alt={circle.label} className={styles.catImg} />
-                  </span>
-                  <span
-                    className={`${styles.catLabel} ${
-                      selectedCircle === circle.cat ? styles.catLabelActive : ""
-                    }`}
-                  >
-                    {circle.label}
-                  </span>
-                </button>
-              ))}
-            </div>
           </div>
         </section>
 
@@ -467,14 +262,7 @@ export default function ComunidadHome() {
                         type="button"
                         className={styles.pillOrange}
                         onClick={() =>
-                          openModal({
-                            title: pack.title,
-                            subtitle: pack.subtitle,
-                            img: pack.img,
-                            desc: pack.detail,
-                            badge: pack.price,
-                            action: pack.action,
-                          })
+                          abrirContinuacion(pack.subtitle, pack.title)
                         }
                       >
                         Ver detalles
@@ -505,7 +293,7 @@ export default function ComunidadHome() {
               {bizLista.length === 0 ? (
                 <div className={styles.emptyState}>
                   <p>No encontramos negocios con ese filtro.</p>
-                  <button type="button" className={styles.verTodasBtn} onClick={resetFilters}>
+                  <button type="button" className={styles.verTodasBtn} onClick={() => setBizLista(BIZ_DATA)}>
                     Mostrar todos
                   </button>
                 </div>
@@ -530,16 +318,7 @@ export default function ComunidadHome() {
                         <button
                           type="button"
                           className={styles.pillOrange}
-                          onClick={() =>
-                            openModal({
-                              title: b.nombre,
-                              subtitle: `${b.categoria} · ${b.zona}`,
-                              img: b.img,
-                              desc: b.desc,
-                              badge: b.precio,
-                              action: "Ver landing del proveedor",
-                            })
-                          }
+                          onClick={() => abrirContinuacion(b.nombre, b.categoria)}
                         >
                           Ver detalles
                         </button>
@@ -576,16 +355,7 @@ export default function ComunidadHome() {
                       <button
                         type="button"
                         className={styles.pillOrangeSmall}
-                        onClick={() =>
-                          openModal({
-                            title: v.nombre,
-                            subtitle: `${v.servicios} · ${v.zona}`,
-                            img: v.img,
-                            desc: v.desc,
-                            badge: v.precio,
-                            action: "Ver landing clínica",
-                          })
-                        }
+                        onClick={() => abrirContinuacion(v.nombre, v.servicios)}
                       >
                         Ver detalles
                       </button>
@@ -696,14 +466,7 @@ export default function ComunidadHome() {
                         type="button"
                         className={styles.pillOrangeSmall}
                         onClick={() =>
-                          openModal({
-                            title: p.nombre,
-                            subtitle: `${p.categoria} · Informativo`,
-                            img: p.img,
-                            desc: p.desc,
-                            badge: p.precio,
-                            action: "Ver tienda aliada",
-                          })
+                          abrirContinuacion("Tienda Patitas Panamá", p.nombre)
                         }
                       >
                         Ver detalles
@@ -744,14 +507,7 @@ export default function ComunidadHome() {
                         type="button"
                         className={styles.fullOrangeBtn}
                         onClick={() =>
-                          openModal({
-                            title: pet.nombre,
-                            subtitle: `${pet.edad} · ${pet.refugio} · ${pet.zona}`,
-                            img: pet.img,
-                            desc: pet.desc,
-                            badge: "Adopción",
-                            action: "Conocer refugio",
-                          })
+                          abrirContinuacion(pet.refugio, pet.nombre)
                         }
                       >
                         Conocer
@@ -930,6 +686,37 @@ export default function ComunidadHome() {
                   }}
                 >
                   {modal.action}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {continuacion && (
+        <div
+          className={styles.modalOverlay}
+          onClick={() => setContinuacion(null)}
+          role="presentation"
+        >
+          <div
+            className={styles.modalCard}
+            role="dialog"
+            aria-modal="true"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className={styles.modalBody}>
+              <p className={styles.modalDesc}>
+                Aquí continúa en el link de {continuacion.negocio}, en{" "}
+                {continuacion.destino}
+              </p>
+              <div className={styles.modalActions}>
+                <button
+                  type="button"
+                  className={styles.pillOrange}
+                  onClick={() => setContinuacion(null)}
+                >
+                  Volver a Comunidad
                 </button>
               </div>
             </div>
