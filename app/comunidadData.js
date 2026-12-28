@@ -1,7 +1,6 @@
 // Datos inventados ambientados en Panamá (USD), tomados del contenido de la guía visual.
 
 export const NAV_ITEMS = [
-  { id: "inicio", label: "Inicio", active: false, proximamente: true },
   { id: "comunidad", label: "Comunidad", active: true },
   { id: "negocios", label: "Negocios", active: false, destino: "#sec-negocios" },
   { id: "productos", label: "Productos", active: false, destino: "#sec-productos" },

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import styles from "./page.module.css";
 import {
@@ -26,9 +26,13 @@ export function SiteHeader({ onComunidad }) {
   const pathname = usePathname();
   const router = useRouter();
   const [activo, setActivo] = useState("Comunidad");
+  const manualRef = useRef(null);
+  const timerRef = useRef(null);
+  const actualizarRef = useRef(() => {});
 
   useEffect(() => {
     function actualizar() {
+      if (manualRef.current) return;
       if (pathname !== "/") {
         setActivo("Comunidad");
         return;
@@ -48,6 +52,7 @@ export function SiteHeader({ onComunidad }) {
       else if (neg <= 160) setActivo("Negocios");
       else setActivo("Comunidad");
     }
+    actualizarRef.current = actualizar;
     actualizar();
     window.addEventListener("scroll", actualizar, { passive: true });
     window.addEventListener("hashchange", actualizar);
@@ -56,6 +61,18 @@ export function SiteHeader({ onComunidad }) {
       window.removeEventListener("hashchange", actualizar);
     };
   }, [pathname]);
+
+  useEffect(() => () => clearTimeout(timerRef.current), []);
+
+  function fijarActivo(label) {
+    setActivo(label);
+    manualRef.current = label;
+    clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => {
+      manualRef.current = null;
+      actualizarRef.current();
+    }, 900);
+  }
 
   useEffect(() => {
     if (!toast) return;
@@ -66,7 +83,7 @@ export function SiteHeader({ onComunidad }) {
   function handleNav(label) {
     setMenuOpen(false);
     if (label === "Comunidad") {
-      setActivo("Comunidad");
+      fijarActivo("Comunidad");
       if (onComunidad) return onComunidad();
       if (pathname === "/") {
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -77,7 +94,7 @@ export function SiteHeader({ onComunidad }) {
     }
     const item = NAV_ITEMS.find((nav) => nav.label === label);
     if (item?.destino) {
-      setActivo(label);
+      fijarActivo(label);
       if (pathname === "/") {
         document.getElementById(item.destino.slice(1))?.scrollIntoView({
           behavior: "smooth",
