@@ -81,6 +81,15 @@
   border-radius: 999px;
 }
 
+.navActiveText {
+  background-color: transparent;
+  color: var(--brand-primary);
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 0;
+  border-bottom: 2px solid var(--brand-primary);
+}
+
 .navActive:hover {
   color: var(--bg-light);
 }

@@ -25,6 +25,37 @@ export function SiteHeader({ onComunidad }) {
   const [toast, setToast] = useState("");
   const pathname = usePathname();
   const router = useRouter();
+  const [activo, setActivo] = useState("Comunidad");
+
+  useEffect(() => {
+    function actualizar() {
+      if (pathname !== "/") {
+        setActivo("Comunidad");
+        return;
+      }
+      if (
+        window.location.hash === "#sec-negocios" ||
+        window.location.hash === "#sec-productos"
+      ) {
+        setActivo(
+          window.location.hash === "#sec-negocios" ? "Negocios" : "Productos"
+        );
+        return;
+      }
+      const neg = document.getElementById("sec-negocios")?.getBoundingClientRect().top ?? Infinity;
+      const prod = document.getElementById("sec-productos")?.getBoundingClientRect().top ?? Infinity;
+      if (prod <= 160) setActivo("Productos");
+      else if (neg <= 160) setActivo("Negocios");
+      else setActivo("Comunidad");
+    }
+    actualizar();
+    window.addEventListener("scroll", actualizar, { passive: true });
+    window.addEventListener("hashchange", actualizar);
+    return () => {
+      window.removeEventListener("scroll", actualizar);
+      window.removeEventListener("hashchange", actualizar);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     if (!toast) return;
@@ -35,6 +66,7 @@ export function SiteHeader({ onComunidad }) {
   function handleNav(label) {
     setMenuOpen(false);
     if (label === "Comunidad") {
+      setActivo("Comunidad");
       if (onComunidad) return onComunidad();
       if (pathname === "/") {
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -45,6 +77,7 @@ export function SiteHeader({ onComunidad }) {
     }
     const item = NAV_ITEMS.find((nav) => nav.label === label);
     if (item?.destino) {
+      setActivo(label);
       if (pathname === "/") {
         document.getElementById(item.destino.slice(1))?.scrollIntoView({
           behavior: "smooth",
@@ -79,7 +112,7 @@ export function SiteHeader({ onComunidad }) {
               <button
                 key={item.id}
                 type="button"
-                className={`${styles.navItem} ${item.active ? styles.navActive : ""}`}
+                className={`${styles.navItem} ${activo === item.label ? styles.navActiveText : ""}`}
                 onClick={() => handleNav(item.label)}
               >
                 {item.label}
@@ -119,7 +152,7 @@ export function SiteHeader({ onComunidad }) {
               <button
                 key={item.id}
                 type="button"
-                className={`${styles.navItem} ${item.active ? styles.navActive : ""}`}
+                className={`${styles.navItem} ${activo === item.label ? styles.navActiveText : ""}`}
                 onClick={() => handleNav(item.label)}
               >
                 {item.label}
