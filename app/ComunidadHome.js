@@ -1,20 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import styles from "./page.module.css";
+import { SiteHeader, SiteFooter } from "./SiteChrome";
 import {
   ADOPT_DATA,
   BIZ_DATA,
   CATEGORY_CIRCLES,
   CATEGORIAS,
   DESKTOP_ACCESS,
-  FOOTER_COMUNIDAD,
-  FOOTER_ENLACES,
   FRIENDLY_DATA,
   INSURANCE_BANNER,
   LOST_DATA,
   MASCOTAS,
-  NAV_ITEMS,
   PACKAGES,
   PROD_DATA,
   SOON_ITEMS,
@@ -101,7 +100,7 @@ function IconoSeguro({ name }) {
 }
 
 export default function ComunidadHome() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const router = useRouter();
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [categoria, setCategoria] = useState("todas");
   const [tipo, setTipo] = useState("todos");
@@ -179,10 +178,7 @@ export default function ComunidadHome() {
   }
 
   function selectCircle(circle) {
-    setSelectedCircle(circle.cat);
-    setCategoria(circle.cat);
-    scrollToSection(circle.section);
-    showToast(`Explorando: ${circle.label}`);
+    router.push(`/categoria/${circle.cat}`);
   }
 
   function goToAccess(item) {
@@ -205,104 +201,9 @@ export default function ComunidadHome() {
 
   return (
     <div className={styles.page}>
-      <header className={styles.siteHeader}>
-        <div className={styles.headerInner}>
-          <button
-            type="button"
-            className={styles.brandLink}
-            onClick={() => handleNav("Comunidad")}
-            aria-label="Ir al inicio de Comunidad"
-          >
-            <img
-              src="/assets/marca/Pikety-Logo%201.svg"
-              alt="Pikety"
-              className={styles.brandLogo}
-            />
-          </button>
-
-          <nav className={styles.desktopNav} aria-label="Navegación principal">
-            {NAV_ITEMS.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                className={`${styles.navItem} ${item.active ? styles.navActive : ""}`}
-                onClick={() => handleNav(item.label)}
-              >
-                {item.label}
-                {!item.active && (
-                  <span className={styles.tooltipBadge}>Próximamente</span>
-                )}
-              </button>
-            ))}
-          </nav>
-
-          <button
-            type="button"
-            className={styles.entrarBtn}
-            onClick={() => handleNav("Entrar")}
-          >
-            Entrar
-          </button>
-
-          <button
-            type="button"
-            className={styles.menuBtn}
-            aria-expanded={menuOpen}
-            aria-controls="menu-movil"
-            onClick={() => setMenuOpen((prev) => !prev)}
-          >
-            {menuOpen ? "Cerrar" : "Menú"}
-          </button>
-        </div>
-
-        {menuOpen && (
-          <nav
-            id="menu-movil"
-            className={styles.mobileNav}
-            aria-label="Navegación móvil"
-          >
-            {NAV_ITEMS.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                className={`${styles.navItem} ${item.active ? styles.navActive : ""}`}
-                onClick={() => handleNav(item.label)}
-              >
-                {item.label}
-              </button>
-            ))}
-            <button
-              type="button"
-              className={styles.entrarBtn}
-              onClick={() => handleNav("Entrar")}
-            >
-              Entrar
-            </button>
-          </nav>
-        )}
-      </header>
+      <SiteHeader onComunidad={() => handleSelectSection("Comunidad")} />
 
       <main>
-        <section className={styles.breadcrumbBar}>
-          <div className={styles.breadcrumbInner}>
-            <div className={styles.breadcrumbRoute}>
-              <button
-                type="button"
-                className={styles.breadcrumbLink}
-                onClick={() => handleNav("Inicio")}
-              >
-                Inicio
-              </button>
-              <span>&gt;</span>
-              <span className={styles.breadcrumbCurrent}>Comunidad</span>
-              <span>· Panamá (USD)</span>
-            </div>
-            <span className={styles.breadcrumbNote}>
-              Explora libremente sin iniciar sesión
-            </span>
-          </div>
-        </section>
-
         <section className={styles.heroSection}>
           <div className={styles.siteContainer}>
             <div className={styles.heroCopy}>
@@ -985,56 +886,7 @@ export default function ComunidadHome() {
         </section>
       </main>
 
-      <footer className={styles.siteFooter}>
-        <div className={styles.siteContainer}>
-          <div className={styles.footerGrid}>
-            <div className={styles.footerBrand}>
-              <img
-                src="/assets/marca/Pikety-Logo%201.svg"
-                alt="Pikety"
-                className={styles.footerLogo}
-              />
-              <p className={styles.footerText}>
-                Directorio y comunidad para conectar a dueños de mascotas con
-                negocios, servicios y refugios en Panamá.
-              </p>
-            </div>
-            <div>
-              <h3 className={styles.footerColTitle}>Explorar</h3>
-              <ul className={styles.footerList}>
-                {FOOTER_ENLACES.map((label) => (
-                  <li key={label}>
-                    <button type="button" className={styles.footerLink} onClick={() => handleFooter(label)}>
-                      {label}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 className={styles.footerColTitle}>Comunidad</h3>
-              <ul className={styles.footerList}>
-                {FOOTER_COMUNIDAD.map((label) => (
-                  <li key={label}>
-                    <button type="button" className={styles.footerLink} onClick={() => handleFooter(label)}>
-                      {label}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 className={styles.footerColTitle}>Panamá</h3>
-              <p className={styles.footerText}>Precios referenciales en USD.</p>
-              <p className={styles.footerSmall}>Sin registro requerido para explorar.</p>
-            </div>
-          </div>
-          <div className={styles.footerBottom}>
-            <span>© 2026 Pikety Panamá. Todos los derechos reservados.</span>
-            <span>Pikety Comunidad · Inicio &gt; Comunidad</span>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter onFooter={handleFooter} />
 
       {modal && (
         <div className={styles.modalOverlay} onClick={closeModal} role="presentation">

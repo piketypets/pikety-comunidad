@@ -144,56 +144,6 @@
   display: none;
 }
 
-/* Breadcrumb */
-.breadcrumbBar {
-  border-bottom: 1px solid rgba(216, 229, 192, 0.8);
-  background-color: var(--bg-light);
-}
-
-.breadcrumbInner {
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 10px 40px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: 12px;
-  color: var(--text-secondary);
-}
-
-.breadcrumbRoute {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.breadcrumbLink {
-  background: transparent;
-  border: none;
-  padding: 0;
-  font-size: 12px;
-  color: var(--text-secondary);
-  cursor: pointer;
-}
-
-.breadcrumbLink:hover {
-  color: var(--text-primary);
-}
-
-.breadcrumbCurrent {
-  font-weight: 600;
-  color: var(--brand-primary);
-}
-
-.breadcrumbNote {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--text-secondary);
-}
-
 /* Hero */
 .heroSection {
   border-bottom: 1px solid rgba(216, 229, 192, 0.8);
@@ -1691,15 +1641,9 @@
 /* Tableta (640 a 1023 px): 2 columnas en las tarjetas */
 @media (min-width: 640px) and (max-width: 1023px) {
   .siteContainer,
-  .headerInner,
-  .breadcrumbInner {
+  .headerInner {
     padding-left: 24px;
     padding-right: 24px;
-  }
-
-  .breadcrumbInner,
-  .breadcrumbLink {
-    font-size: 14px;
   }
 
   .heroTitle {
@@ -1818,15 +1762,9 @@
 /* Computadora (1024 px o más): copia fiel de la guía */
 @media (min-width: 1024px) {
   .siteContainer,
-  .headerInner,
-  .breadcrumbInner {
+  .headerInner {
     padding-left: 40px;
     padding-right: 40px;
-  }
-
-  .breadcrumbInner,
-  .breadcrumbLink {
-    font-size: 14px;
   }
 
   .desktopNav {
@@ -2004,8 +1942,7 @@
 /* Teléfono (menos de 640 px): Menú, un buscador, círculos deslizables, 1 columna */
 @media (max-width: 639px) {
   .siteContainer,
-  .headerInner,
-  .breadcrumbInner {
+  .headerInner {
     padding-left: 16px;
     padding-right: 16px;
   }
@@ -2046,10 +1983,6 @@
 
   .mobileSearchWrap {
     display: block;
-  }
-
-  .breadcrumbNote {
-    display: none;
   }
 
   .insuranceSection {
@@ -2121,5 +2054,338 @@
 
   .cardFooter {
     flex-wrap: wrap;
+  }
+}
+
+/* Listas de categoría y negocio virtual (rutas internas) */
+.backBar {
+  position: sticky;
+  top: 80px;
+  z-index: 30;
+  background-color: var(--brand-tertiary);
+  border-bottom: 1px solid rgba(117, 147, 89, 0.25);
+  padding: 12px 40px;
+}
+
+.backInner {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.backLink {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--brand-primary);
+  cursor: pointer;
+}
+
+.backLink:hover {
+  text-decoration: underline;
+}
+
+.categoryHead {
+  padding: 32px 0 16px;
+}
+
+.categoryTitle {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.categoryNote {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.categoryFilterBar {
+  background-color: var(--surface-white);
+  border: 2px solid var(--brand-tertiary);
+  border-radius: 24px;
+  box-shadow: 0 4px 16px rgba(46, 46, 46, 0.06);
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  align-items: end;
+}
+
+.filterChips {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.filterChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--surface-white);
+  border: 1px solid var(--brand-tertiary);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.filterChip:hover {
+  border-color: var(--brand-primary);
+}
+
+.chipClose {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.providerHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.providerLogo {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.logoGreen {
+  background-color: var(--brand-primary);
+  color: var(--bg-light);
+}
+
+.logoOrange {
+  background-color: var(--brand-secondary);
+  color: var(--bg-light);
+}
+
+.logoLight {
+  background-color: var(--brand-tertiary);
+  color: var(--text-primary);
+}
+
+.providerName {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.providerMeta {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.cardActions {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cardActions > button {
+  padding: 10px 8px;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.cardActions > .pillOrange {
+  flex: 1;
+}
+
+.cardActions > .actionOutline {
+  flex: 2;
+}
+
+.actionGreen,
+.actionOutline {
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.actionGreen {
+  background-color: var(--brand-primary);
+  color: var(--bg-light);
+  border: none;
+}
+
+.actionOutline {
+  background-color: transparent;
+  border: 2px solid var(--brand-primary);
+  color: var(--brand-primary);
+}
+
+.actionGreen:hover,
+.actionOutline:hover {
+  opacity: 0.9;
+}
+
+.sectionBlock {
+  padding: 32px 0;
+}
+
+.virtualHead {
+  background-color: var(--brand-tertiary);
+  border-radius: 24px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.virtualHeadCopy {
+  flex: 1;
+  min-width: 240px;
+}
+
+.virtualTitle {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.virtualMeta {
+  margin: 8px 0 0;
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+.virtualDesc {
+  margin: 12px 0 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.serviceList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.serviceCard {
+  background-color: var(--surface-white);
+  border: 1px solid var(--brand-tertiary);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.serviceInfo {
+  flex: 1;
+  min-width: 220px;
+}
+
+.serviceName {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.serviceDesc {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.servicePrice {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.simulatedNote {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .categoryFilterBar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .categoryTitle,
+  .virtualTitle {
+    font-size: 34px;
+  }
+
+  .virtualHead {
+    padding: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .categoryFilterBar {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .categoryFilterBar > * {
+    grid-column: span 2;
+  }
+
+  .categoryTitle,
+  .virtualTitle {
+    font-size: 34px;
+  }
+
+  .virtualHead {
+    padding: 32px;
+  }
+}
+
+@media (max-width: 639px) {
+  .backBar {
+    padding: 12px 16px;
+  }
+
+  .categoryHead {
+    padding: 24px 0 12px;
+  }
+
+  .virtualHead {
+    padding: 20px;
   }
 }
