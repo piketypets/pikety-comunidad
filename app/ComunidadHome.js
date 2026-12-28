@@ -116,6 +116,19 @@ export default function ComunidadHome() {
     return () => clearTimeout(timer);
   }, [toast]);
 
+  useEffect(() => {
+    if (sessionStorage.getItem("comunidadRestore") !== "1") return;
+    sessionStorage.removeItem("comunidadRestore");
+    const y = Number(sessionStorage.getItem("comunidadScroll") || 0);
+    sessionStorage.removeItem("comunidadScroll");
+    requestAnimationFrame(() => window.scrollTo(0, y));
+  }, []);
+
+  function handleSeguros() {
+    sessionStorage.setItem("comunidadScroll", String(window.scrollY));
+    router.push("/seguros");
+  }
+
   function scrollToSection(id) {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   }
@@ -645,16 +658,7 @@ export default function ComunidadHome() {
                 <button
                   type="button"
                   className={styles.insuranceBtn}
-                  onClick={() =>
-                    openModal({
-                      title: "Asegura a tu mascota",
-                      subtitle: INSURANCE_BANNER.subtitleModal,
-                      img: INSURANCE_BANNER.dogBig,
-                      desc: INSURANCE_BANNER.desc,
-                      badge: INSURANCE_BANNER.modalBadge,
-                      action: INSURANCE_BANNER.action,
-                    })
-                  }
+                  onClick={handleSeguros}
                 >
                   <IconoSeguro name="paw" />
                   {INSURANCE_BANNER.button}

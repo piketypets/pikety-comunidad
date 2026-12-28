@@ -448,6 +448,78 @@ export const FOOTER_COMUNIDAD = [
   "Próximamente",
 ];
 
+// Planes inventados de seguros para mascotas (USD). Total anual = mensual x 12.
+export const INSURANCE_BRANDS = ["Todas", "Seguro Huella", "Patitas Protegidas"];
+
+export const INSURANCE_PLANS = [
+  {
+    id: "huella-basica",
+    marca: "Seguro Huella",
+    nombre: "Huella Básica",
+    mensual: 6,
+    anual: 72,
+    coberturas: ["Consultas veterinarias", "Vacunas anuales", "Asistencia telefónica"],
+    incluye: ["1 consulta al mes", "Vacunas de rutina", "Orientación veterinaria"],
+    noIncluye: ["Cirugías", "Hospitalización", "Urgencias en el extranjero"],
+    recomendado: false,
+  },
+  {
+    id: "huella-plus",
+    marca: "Seguro Huella",
+    nombre: "Huella Plus",
+    mensual: 12,
+    anual: 144,
+    coberturas: ["Consultas sin límite", "Urgencias 24/7", "Descuento en farmacia"],
+    incluye: ["Consultas sin límite", "Urgencias 24/7", "20% en medicamentos"],
+    noIncluye: ["Cirugías complejas", "Cuidado dental"],
+    recomendado: true,
+  },
+  {
+    id: "huella-total",
+    marca: "Seguro Huella",
+    nombre: "Huella Total",
+    mensual: 22,
+    anual: 264,
+    coberturas: ["Urgencias 24/7", "Hospitalización", "Cirugías cubiertas"],
+    incluye: ["Urgencias 24/7", "Hospitalización hasta 5 días", "Cirugías cubiertas"],
+    noIncluye: ["Enfermedades preexistentes", "Cobertura internacional"],
+    recomendado: false,
+  },
+  {
+    id: "patitas-esencial",
+    marca: "Patitas Protegidas",
+    nombre: "Patitas Esencial",
+    mensual: 7,
+    anual: 84,
+    coberturas: ["Chequeo mensual", "Vacunas anuales", "Desparasitación"],
+    incluye: ["1 chequeo al mes", "Vacunas anuales", "Desparasitación semestral"],
+    noIncluye: ["Urgencias", "Cirugías"],
+    recomendado: false,
+  },
+  {
+    id: "patitas-cuidado",
+    marca: "Patitas Protegidas",
+    nombre: "Patitas Cuidado",
+    mensual: 14,
+    anual: 168,
+    coberturas: ["Consultas", "Urgencias 24/7", "Exámenes básicos"],
+    incluye: ["Consultas sin límite", "Urgencias 24/7", "Exámenes básicos"],
+    noIncluye: ["Hospitalización prolongada", "Cirugías especializadas"],
+    recomendado: true,
+  },
+  {
+    id: "patitas-completo",
+    marca: "Patitas Protegidas",
+    nombre: "Patitas Completo",
+    mensual: 20,
+    anual: 240,
+    coberturas: ["Urgencias 24/7", "Hospitalización", "Cobertura dental"],
+    incluye: ["Urgencias 24/7", "Hospitalización", "Limpieza dental anual"],
+    noIncluye: ["Enfermedades preexistentes", "Cobertura internacional"],
+    recomendado: false,
+  },
+];
+
 // Proveedores inventados que simulan estar registrados en Pikety (Panamá, USD).
 export const PROVIDERS = [
   {
