@@ -64,7 +64,7 @@
   font-size: 15px;
   font-weight: 500;
   padding: 8px 12px;
-  border-radius: 12px;
+  border-radius: 8px;
   cursor: pointer;
   transition: color 0.15s ease;
 }
@@ -78,7 +78,7 @@
   color: var(--bg-light);
   font-weight: 600;
   padding: 8px 16px;
-  border-radius: 999px;
+  border-radius: 8px;
 }
 
 .navActiveText {
@@ -106,8 +106,8 @@
   background-color: var(--brand-tertiary);
   color: var(--text-primary);
   padding: 2px 10px;
-  border-radius: 999px;
-  box-shadow: 0 2px 6px rgba(46, 46, 46, 0.15);
+  border-radius: 8px;
+  box-shadow: none;
   opacity: 0;
   pointer-events: none;
   transition: all 0.2s ease;
@@ -121,12 +121,12 @@
 
 .entrarBtn {
   background: transparent;
-  border: 2px solid var(--bg-light);
+  border: 0.5px solid var(--brand-tertiary);
   color: var(--bg-light);
   font-size: 15px;
   font-weight: 600;
   padding: 9px 20px;
-  border-radius: 999px;
+  border-radius: 8px;
   cursor: pointer;
   flex-shrink: 0;
   transition: background-color 0.2s ease, border-color 0.2s ease;
@@ -140,7 +140,7 @@
 .menuBtn {
   display: none;
   background: transparent;
-  border: 1px solid rgba(250, 247, 240, 0.25);
+  border: 0.5px solid var(--brand-tertiary);
   color: var(--bg-light);
   border-radius: 8px;
   padding: 8px 12px;
@@ -186,11 +186,11 @@
 /* Filtros de escritorio */
 .desktopFilterBar {
   margin-top: 24px;
-  background-color: var(--bg-light);
-  border-radius: 24px;
+  background-color: var(--surface-white);
+  border-radius: 8px;
   padding: 16px;
-  border: 2px solid var(--brand-tertiary);
-  box-shadow: 0 4px 6px -1px rgba(46, 46, 46, 0.1), 0 2px 4px -2px rgba(46, 46, 46, 0.1);
+  border: 0.5px solid var(--brand-tertiary);
+  box-shadow: none;
   display: grid;
   grid-template-columns: 1fr;
   gap: 12px;
@@ -208,9 +208,9 @@
 
 .fieldSelect {
   width: 100%;
-  background-color: var(--bg-light);
-  border: 1px solid var(--brand-tertiary);
-  border-radius: 16px;
+  background-color: var(--surface-white);
+  border: 0.5px solid var(--brand-tertiary);
+  border-radius: 8px;
   padding: 12px 16px;
   font-size: 14px;
   font-weight: 500;
@@ -227,12 +227,12 @@
   width: 100%;
   background-color: var(--brand-secondary);
   border: none;
-  border-radius: 16px;
+  border-radius: 8px;
   padding: 12px 24px;
   font-size: 15px;
   font-weight: 700;
   color: var(--bg-light);
-  box-shadow: 0 4px 6px -1px rgba(46, 46, 46, 0.1);
+  box-shadow: none;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -250,7 +250,6 @@
 }
 
 .searchSubmitBtn:active {
-  transform: scale(0.98);
 }
 
 .searchSvg {
@@ -267,10 +266,10 @@
 .mobileSearchBtn {
   width: 100%;
   background-color: var(--surface-white);
-  border: 2px solid var(--brand-tertiary);
-  border-radius: 16px;
+  border: 0.5px solid var(--brand-tertiary);
+  border-radius: 8px;
   padding: 14px 16px;
-  box-shadow: 0 4px 16px rgba(46, 46, 46, 0.06);
+  box-shadow: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -292,13 +291,13 @@
 .mobileFilterPanel {
   margin-top: 12px;
   background-color: var(--surface-white);
-  border: 2px solid var(--brand-tertiary);
-  border-radius: 16px;
+  border: 0.5px solid var(--brand-tertiary);
+  border-radius: 8px;
   padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  box-shadow: 0 4px 16px rgba(46, 46, 46, 0.06);
+  box-shadow: none;
 }
 
 .filterField {
@@ -309,7 +308,7 @@
 .applyBtn {
   background-color: var(--brand-secondary);
   border: none;
-  border-radius: 16px;
+  border-radius: 8px;
   padding: 12px 24px;
   font-size: 15px;
   font-weight: 700;
@@ -329,29 +328,28 @@
 }
 
 .desktopAccessCard {
-  background-color: var(--bg-light);
-  border: 2px solid var(--brand-tertiary);
-  border-radius: 24px;
+  background-color: var(--surface-white);
+  border: 0.5px solid var(--brand-tertiary);
+  border-radius: 8px;
   padding: 20px;
   display: flex;
   align-items: center;
   gap: 16px;
   text-align: left;
   cursor: pointer;
-  box-shadow: 0 8px 24px -6px rgba(46, 46, 46, 0.08);
+  box-shadow: none;
   transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .desktopAccessCard:hover {
   border-color: var(--brand-primary);
-  transform: translateY(-4px);
-  box-shadow: 0 14px 30px -8px rgba(46, 46, 46, 0.14);
+  box-shadow: none;
 }
 
 .accessIconBox {
   width: 48px;
   height: 48px;
-  border-radius: 16px;
+  border-radius: 8px;
   background-color: var(--brand-tertiary);
   display: flex;
   align-items: center;
@@ -486,7 +484,7 @@
 .catRing {
   width: 96px;
   height: 96px;
-  border-radius: 999px;
+  border-radius: 8px;
   border: 4px solid;
   overflow: hidden;
   background-color: var(--brand-tertiary);
@@ -503,7 +501,7 @@
 
 .catRingActive {
   border-color: var(--brand-primary);
-  box-shadow: 0 0 0 4px rgba(117, 147, 89, 0.28);
+  box-shadow: none;
   transform: scale(1.05);
 }
 
@@ -534,7 +532,8 @@
 
 .packagesInner {
   background-color: var(--brand-tertiary);
-  border-radius: 24px;
+  border: 0.5px solid var(--brand-tertiary);
+  border-radius: 8px;
   padding: 24px;
 }
 
@@ -557,17 +556,14 @@
 }
 
 .ticketCard {
-  border-left: 6px solid var(--brand-primary);
-  background-color: var(--bg-light);
-  border-radius: 16px;
-  border-top: 1px solid rgba(117, 147, 89, 0.25);
-  border-right: 1px solid rgba(117, 147, 89, 0.25);
-  border-bottom: 1px solid rgba(117, 147, 89, 0.25);
+  border: 0.5px solid var(--brand-tertiary);
+  background-color: var(--surface-white);
+  border-radius: 8px;
   padding: 24px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: 0 8px 24px -6px rgba(46, 46, 46, 0.08);
+  box-shadow: none;
 }
 
 .ticketBadgeRow {
@@ -586,7 +582,7 @@
   color: var(--brand-primary);
   background-color: var(--brand-tertiary);
   padding: 4px 12px;
-  border-radius: 999px;
+  border-radius: 8px;
 }
 
 .ticketZone {
@@ -637,7 +633,7 @@
   background-color: var(--brand-secondary);
   color: var(--bg-light);
   border: none;
-  border-radius: 999px;
+  border-radius: 8px;
   font-weight: 700;
   cursor: pointer;
   flex-shrink: 0;
@@ -655,13 +651,12 @@
 
 /* Tarjetas con foto */
 .cardSoft {
-  box-shadow: 0 8px 24px -6px rgba(46, 46, 46, 0.08);
+  box-shadow: none;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .cardSoft:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 14px 30px -8px rgba(46, 46, 46, 0.14);
+  box-shadow: none;
 }
 
 .businessSection {
@@ -676,19 +671,18 @@
 }
 
 .businessCard {
-  background-color: var(--bg-light);
-  border: 1px solid var(--brand-tertiary);
-  border-radius: 24px;
+  background-color: var(--surface-white);
+  border: 0.5px solid var(--brand-tertiary);
+  border-radius: 8px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 8px 24px -6px rgba(46, 46, 46, 0.08);
+  box-shadow: none;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .businessCard:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 14px 30px -8px rgba(46, 46, 46, 0.14);
+  box-shadow: none;
 }
 
 .cardImageWrap {
@@ -725,7 +719,7 @@
   background-color: var(--brand-tertiary);
   color: var(--text-primary);
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: 8px;
   margin-bottom: 8px;
 }
 
@@ -769,8 +763,8 @@
 
 .emptyState {
   grid-column: 1 / -1;
-  border: 2px solid var(--brand-tertiary);
-  border-radius: 24px;
+  border: 0.5px solid var(--brand-tertiary);
+  border-radius: 8px;
   padding: 32px;
   text-align: center;
   color: var(--text-secondary);
@@ -782,10 +776,10 @@
 }
 
 .vetInner {
-  border: 2px solid var(--brand-tertiary);
-  border-radius: 24px;
+  border: 0.5px solid var(--brand-tertiary);
+  border-radius: 8px;
   padding: 24px;
-  background-color: var(--bg-light);
+  background-color: var(--surface-white);
 }
 
 .vetTitle {
@@ -802,14 +796,14 @@
 }
 
 .vetCard {
-  border: 1px solid var(--brand-tertiary);
-  border-radius: 16px;
-  background-color: var(--bg-light);
+  border: 0.5px solid var(--brand-tertiary);
+  border-radius: 8px;
+  background-color: var(--surface-white);
   padding: 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: 0 8px 24px -6px rgba(46, 46, 46, 0.08);
+  box-shadow: none;
 }
 
 .vetCardTitle {
@@ -850,7 +844,8 @@
 .insuranceBanner {
   position: relative;
   overflow: hidden;
-  border-radius: 24px;
+  border: 0.5px solid var(--brand-tertiary);
+  border-radius: 8px;
   background-color: var(--brand-secondary);
   min-height: 300px;
   padding: 28px 24px;
@@ -858,7 +853,7 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  box-shadow: 0 8px 24px -6px rgba(46, 46, 46, 0.08);
+  box-shadow: none;
 }
 
 .insuranceBlobTL,
@@ -1096,7 +1091,7 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
   padding: 6px 14px;
-  border-radius: 999px;
+  border-radius: 8px;
   margin-bottom: 10px;
 }
 
@@ -1134,12 +1129,12 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background-color: var(--bg-light);
+  background-color: var(--surface-white);
   color: var(--text-primary);
   font-size: 12px;
   font-weight: 600;
   padding: 5px 12px;
-  border-radius: 999px;
+  border-radius: 8px;
 }
 
 .insurancePill .insuranceIconSvg {
@@ -1153,14 +1148,14 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background-color: var(--bg-light);
+  background-color: var(--surface-white);
   color: var(--text-primary);
   border: none;
-  border-radius: 999px;
+  border-radius: 8px;
   padding: 10px 22px;
   font-size: 15px;
   font-weight: 700;
-  box-shadow: 0 4px 6px -1px rgba(46, 46, 46, 0.1);
+  box-shadow: none;
   cursor: pointer;
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
@@ -1173,7 +1168,6 @@
 
 .insuranceBtn:hover {
   opacity: 0.9;
-  transform: translateY(-2px);
 }
 
 .insuranceBtn:focus-visible {
@@ -1224,7 +1218,7 @@
   margin-top: 20px;
   width: 100%;
   border: none;
-  border-radius: 999px;
+  border-radius: 8px;
   padding: 10px 16px;
   font-size: 12px;
   font-weight: 700;
@@ -1264,9 +1258,9 @@
 }
 
 .lostCard {
-  border: 1px solid rgba(204, 102, 51, 0.4);
-  border-radius: 16px;
-  background-color: var(--bg-light);
+  border: 0.5px solid var(--brand-tertiary);
+  border-radius: 8px;
+  background-color: var(--surface-white);
   padding: 16px;
   display: flex;
   align-items: center;
@@ -1302,7 +1296,7 @@
   background-color: var(--brand-tertiary);
   color: var(--text-primary);
   border: none;
-  border-radius: 999px;
+  border-radius: 8px;
   padding: 8px 14px;
   font-size: 12px;
   font-weight: 700;
@@ -1330,9 +1324,9 @@
 }
 
 .soonCard {
-  border: 1px solid var(--brand-tertiary);
-  border-radius: 24px;
-  background-color: var(--bg-light);
+  border: 0.5px solid var(--brand-tertiary);
+  border-radius: 8px;
+  background-color: var(--surface-white);
   padding: 20px;
   display: flex;
   flex-direction: column;
@@ -1346,7 +1340,7 @@
   background-color: var(--brand-tertiary);
   color: var(--text-primary);
   padding: 4px 12px;
-  border-radius: 999px;
+  border-radius: 8px;
   margin-bottom: 12px;
 }
 
@@ -1354,11 +1348,11 @@
   display: inline-block;
   font-size: 10px;
   font-weight: 600;
-  background-color: var(--bg-light);
+  background-color: var(--surface-white);
   color: var(--text-secondary);
-  border: 1px solid var(--brand-tertiary);
+  border: 0.5px solid var(--brand-tertiary);
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: 8px;
   margin-left: 4px;
 }
 
@@ -1383,7 +1377,8 @@
 
 .bannerInner {
   background-color: var(--brand-primary);
-  border-radius: 24px;
+  border: 0.5px solid var(--brand-tertiary);
+  border-radius: 8px;
   padding: 32px;
   color: var(--bg-light);
   display: flex;
@@ -1391,7 +1386,7 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 32px;
-  box-shadow: 0 10px 15px -3px rgba(46, 46, 46, 0.1);
+  box-shadow: none;
 }
 
 .bannerCopy {
@@ -1417,11 +1412,11 @@
   background-color: var(--brand-secondary);
   color: var(--bg-light);
   border: none;
-  border-radius: 999px;
+  border-radius: 8px;
   padding: 16px 32px;
   font-size: 16px;
   font-weight: 700;
-  box-shadow: 0 4px 6px -1px rgba(46, 46, 46, 0.1);
+  box-shadow: none;
   cursor: pointer;
 }
 
@@ -1523,13 +1518,13 @@
 }
 
 .modalCard {
-  background-color: var(--bg-light);
-  border: 1px solid var(--brand-tertiary);
-  border-radius: 24px;
+  background-color: var(--surface-white);
+  border: 0.5px solid var(--brand-tertiary);
+  border-radius: 8px;
   max-width: 512px;
   width: 100%;
   overflow: hidden;
-  box-shadow: 0 25px 50px -12px rgba(46, 46, 46, 0.25);
+  box-shadow: none;
 }
 
 .modalImageWrap {
@@ -1551,7 +1546,7 @@
   right: 12px;
   width: 36px;
   height: 36px;
-  border-radius: 999px;
+  border-radius: 8px;
   border: none;
   background-color: rgba(46, 46, 46, 0.8);
   color: var(--bg-light);
@@ -1572,8 +1567,8 @@
   font-size: 12px;
   font-weight: 700;
   padding: 4px 12px;
-  border-radius: 999px;
-  box-shadow: 0 2px 6px rgba(46, 46, 46, 0.15);
+  border-radius: 8px;
+  box-shadow: none;
 }
 
 .modalBody {
@@ -1611,8 +1606,8 @@
 }
 
 .modalGhostBtn {
-  border: 1px solid var(--brand-tertiary);
-  border-radius: 999px;
+  border: 0.5px solid var(--brand-tertiary);
+  border-radius: 8px;
   background: transparent;
   color: var(--text-secondary);
   padding: 10px 20px;
@@ -1628,9 +1623,9 @@
   z-index: 60;
   background-color: var(--bg-dark);
   color: var(--bg-light);
-  border: 1px solid rgba(117, 147, 89, 0.4);
-  border-radius: 16px;
-  box-shadow: 0 20px 25px -5px rgba(46, 46, 46, 0.2);
+  border: 0.5px solid var(--brand-tertiary);
+  border-radius: 8px;
+  box-shadow: none;
   padding: 12px 20px;
   font-size: 14px;
   font-weight: 500;
@@ -1642,7 +1637,7 @@
 .toastDot {
   width: 10px;
   height: 10px;
-  border-radius: 999px;
+  border-radius: 8px;
   background-color: var(--brand-primary);
   flex-shrink: 0;
 }
@@ -2120,9 +2115,9 @@
 
 .categoryFilterBar {
   background-color: var(--surface-white);
-  border: 2px solid var(--brand-tertiary);
-  border-radius: 24px;
-  box-shadow: 0 4px 16px rgba(46, 46, 46, 0.06);
+  border: 0.5px solid var(--brand-tertiary);
+  border-radius: 8px;
+  box-shadow: none;
   padding: 16px;
   display: grid;
   grid-template-columns: 1fr;
@@ -2143,8 +2138,8 @@
   align-items: center;
   gap: 6px;
   background-color: var(--surface-white);
-  border: 1px solid var(--brand-tertiary);
-  border-radius: 999px;
+  border: 0.5px solid var(--brand-tertiary);
+  border-radius: 8px;
   padding: 6px 12px;
   font-size: 12px;
   font-weight: 600;
@@ -2172,7 +2167,7 @@
 .providerLogo {
   width: 48px;
   height: 48px;
-  border-radius: 12px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2233,7 +2228,7 @@
 
 .actionGreen,
 .actionOutline {
-  border-radius: 999px;
+  border-radius: 8px;
   padding: 10px 16px;
   font-size: 12px;
   font-weight: 700;
@@ -2248,7 +2243,7 @@
 
 .actionOutline {
   background-color: transparent;
-  border: 2px solid var(--brand-primary);
+  border: 0.5px solid var(--brand-tertiary);
   color: var(--brand-primary);
 }
 
@@ -2263,7 +2258,7 @@
 
 .virtualHead {
   background-color: var(--brand-tertiary);
-  border-radius: 24px;
+  border-radius: 8px;
   padding: 24px;
   display: flex;
   align-items: center;
@@ -2305,8 +2300,8 @@
 
 .serviceCard {
   background-color: var(--surface-white);
-  border: 1px solid var(--brand-tertiary);
-  border-radius: 16px;
+  border: 0.5px solid var(--brand-tertiary);
+  border-radius: 8px;
   padding: 20px;
   display: flex;
   align-items: center;
@@ -2429,9 +2424,9 @@
 .singleSearchBar {
   margin-top: 24px;
   background-color: var(--surface-white);
-  border: 2px solid var(--brand-tertiary);
-  border-radius: 24px;
-  box-shadow: 0 4px 16px rgba(46, 46, 46, 0.06);
+  border: 0.5px solid var(--brand-tertiary);
+  border-radius: 8px;
+  box-shadow: none;
   padding: 16px;
   display: flex;
   align-items: center;
@@ -2441,9 +2436,9 @@
 .singleSearchInput {
   flex: 1;
   min-width: 180px;
-  background-color: var(--bg-light);
-  border: 1px solid var(--brand-tertiary);
-  border-radius: 16px;
+  background-color: var(--surface-white);
+  border: 0.5px solid var(--brand-tertiary);
+  border-radius: 8px;
   padding: 12px 16px;
   font-size: 15px;
   font-weight: 400;
@@ -2495,8 +2490,8 @@
 .categoryChip {
   flex-shrink: 0;
   background-color: var(--surface-white);
-  border: 1px solid var(--brand-tertiary);
-  border-radius: 999px;
+  border: 0.5px solid var(--brand-tertiary);
+  border-radius: 8px;
   padding: 8px 16px;
   font-size: 15px;
   font-weight: 500;
@@ -2514,8 +2509,8 @@
   right: 32px;
   top: 16px;
   bottom: 0;
-  background-color: var(--bg-light);
-  border: 1px solid var(--brand-tertiary);
+  background-color: var(--surface-white);
+  border: 0.5px solid var(--brand-tertiary);
   border-radius: 8px;
   color: var(--brand-primary);
   font-size: 18px;
