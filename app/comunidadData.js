@@ -859,6 +859,82 @@ export const PROVIDERS = [
   },
 ];
 
+// Listados inventados de servicios (8 por categoría). Fotos reutilizadas del proyecto.
+export const SERVICIOS_CATEGORIAS = new Set([
+  "guarderias",
+  "bano",
+  "entrenamiento",
+  "veterinarias",
+]);
+
+const FOTOS_PROYECTO = [
+  "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=600&q=80",
+  "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=600&q=80",
+  "https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=600&q=80",
+  "https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=600&q=80",
+  "https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=600&q=80",
+  "https://images.unsplash.com/photo-1583511655826-05700d52f4d9?auto=format&fit=crop&w=600&q=80",
+  "https://images.unsplash.com/photo-1596272875729-ed2ff7d6d9c5?auto=format&fit=crop&w=600&q=80",
+  "https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=600&q=80",
+  "https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=600&q=80",
+  "https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=600&q=80",
+];
+
+const BASE_SERVICIOS = [
+  // Guarderías y hoteles (8)
+  ["guarderias", "Residencia Canina Villa Verde", "San Francisco", "Calle 50 Este, San Francisco", "Diurna y nocturna", "1.2 km", 152, 25, "Hospedaje supervisado"],
+  ["guarderias", "Patio de Colas del Este", "Costa del Este", "Avenida El Dorado, Costa del Este", "Diurno", "1.5 km", 100, 18, "Guardería diurna"],
+  ["guarderias", "Casa Alameda para Mascotas", "Bella Vista", "Avenida Balboa, Bella Vista", "Diurna y nocturna", "1.9 km", 94, 28, "Hotel para mascotas"],
+  ["guarderias", "Refugio de Siestas del Rey", "Condado del Rey", "Calle Condado del Rey, Panamá", "Diurno", "2.4 km", 68, 20, "Guardería diurna"],
+  ["guarderias", "Posada Patitas de Obarrio", "Obarrio", "Calle 57 Este, Obarrio", "Diurna y nocturna", "1.1 km", 75, 24, "Hospedaje supervisado"],
+  ["guarderias", "Jardín de Huellas Punta Pacífica", "Punta Pacífica", "Avenida Punta Pacífica, Panamá", "Diurno", "1.4 km", 120, 32, "Guardería diurna"],
+  ["guarderias", "Hotel Colinas de Cáceres", "Cáceres", "Avenida Cáceres, Panamá", "Diurna y nocturna", "1.7 km", 88, 26, "Hotel para mascotas"],
+  ["guarderias", "Rincón Feliz de Tumba Muerto", "Tumba Muerto", "Vía Tumba Muerto, Panamá", "Diurno", "1.3 km", 61, 19, "Guardería diurna"],
+  // Baño y peluquería (8)
+  ["bano", "Estética Espuma & Pelos", "Bella Vista", "Calle Aquilino de la Guardia, Bella Vista", "Diurno", "1.9 km", 94, 22, "Baño sanitario"],
+  ["bano", "Salón Rizo y Cepillo", "San Francisco", "Calle 50 Este, San Francisco", "Diurno", "1.2 km", 83, 20, "Corte y peinado"],
+  ["bano", "Baños Burbuja del Este", "Costa del Este", "Avenida El Dorado, Costa del Este", "Diurna y nocturna", "1.5 km", 112, 26, "Baño completo"],
+  ["bano", "Peluquería Cola Suave", "Condado del Rey", "Calle Condado del Rey, Panamá", "Diurno", "2.4 km", 57, 18, "Corte higiénico"],
+  ["bano", "Centro de Aseo Huella Limpia", "Obarrio", "Calle 57 Este, Obarrio", "Diurno", "1.1 km", 69, 21, "Baño sanitario"],
+  ["bano", "Estilo Canino Marbella", "Marbella", "Avenida Balboa, Marbella", "Diurno", "1.7 km", 104, 25, "Corte y peinado"],
+  ["bano", "Aseo y Secado Punta Pacífica", "Punta Pacífica", "Avenida Punta Pacífica, Panamá", "Diurna y nocturna", "1.4 km", 76, 24, "Baño completo"],
+  ["bano", "Taller del Pelaje Feliz", "El Cangrejo", "Calle Vía España, El Cangrejo", "Diurno", "2.0 km", 48, 17, "Corte higiénico"],
+  // Entrenamiento (8)
+  ["entrenamiento", "Academia Paso Firme", "Condado del Rey", "Calle Condado del Rey, Panamá", "Diurno", "2.4 km", 68, 30, "Obediencia básica"],
+  ["entrenamiento", "Club Patas del Este", "Costa del Este", "Avenida El Dorado, Costa del Este", "Diurno", "1.5 km", 100, 18, "Socialización guiada"],
+  ["entrenamiento", "Escuela Oído Atento", "San Francisco", "Calle 50 Este, San Francisco", "Diurno", "1.2 km", 91, 28, "Entrenamiento con refuerzo"],
+  ["entrenamiento", "Paseo y Disciplina Bella Vista", "Bella Vista", "Avenida Balboa, Bella Vista", "Diurna y nocturna", "1.9 km", 64, 24, "Paseo entrenado"],
+  ["entrenamiento", "Aula de Colas Obarrio", "Obarrio", "Calle 57 Este, Obarrio", "Diurno", "1.1 km", 79, 27, "Obediencia básica"],
+  ["entrenamiento", "Campo de Juegos Cáceres", "Cáceres", "Avenida Cáceres, Panamá", "Diurno", "1.7 km", 53, 22, "Socialización guiada"],
+  ["entrenamiento", "Guía de Pasos Punta Pacífica", "Punta Pacífica", "Avenida Punta Pacífica, Panamá", "Diurno", "1.4 km", 86, 32, "Entrenamiento avanzado"],
+  ["entrenamiento", "Taller Mascota Atenta", "El Cangrejo", "Calle Vía España, El Cangrejo", "Diurno", "2.0 km", 44, 20, "Obediencia básica"],
+  // Veterinarias (8)
+  ["veterinarias", "Clínica Huellas San Francisco", "San Francisco", "Calle 50 Este, San Francisco", "Diurno", "1.2 km", 152, 25, "Consulta general"],
+  ["veterinarias", "VetCare Costa del Este", "Costa del Este", "Avenida El Dorado, Costa del Este", "Diurna y nocturna", "1.5 km", 100, 30, "Hospitalización"],
+  ["veterinarias", "Centro Veterinario Bella Vista", "Bella Vista", "Avenida Balboa, Bella Vista", "Diurno", "1.9 km", 94, 22, "Vacunación"],
+  ["veterinarias", "Hospital Mascota del Rey", "Condado del Rey", "Calle Condado del Rey, Panamá", "Diurna y nocturna", "2.4 km", 68, 28, "Consulta general"],
+  ["veterinarias", "Clínica Patas de Obarrio", "Obarrio", "Calle 57 Este, Obarrio", "Diurno", "1.1 km", 120, 26, "Desparasitación"],
+  ["veterinarias", "Centro Médico Marbella Pet", "Marbella", "Avenida Balboa, Marbella", "Diurno", "1.7 km", 88, 29, "Consulta general"],
+  ["veterinarias", "Veterinaria Colinas Verdes", "Cáceres", "Avenida Cáceres, Panamá", "Diurna y nocturna", "1.4 km", 75, 24, "Urgencias"],
+  ["veterinarias", "Consultorio Huella Viva", "El Cangrejo", "Calle Vía España, El Cangrejo", "Diurno", "2.0 km", 61, 21, "Vacunación"],
+];
+
+export const SERVICE_LISTINGS = BASE_SERVICIOS.map((fila, i) => ({
+  id: `servicio-${i + 1}`,
+  categoria: fila[0],
+  nombre: fila[1],
+  zona: fila[2],
+  direccion: fila[3],
+  horario: fila[4],
+  distancia: fila[5],
+  opiniones: fila[6],
+  precioNum: fila[7],
+  precio: `Desde $${fila[7]} USD`,
+  servicios: [{ nombre: fila[8] }],
+  disponibilidad: "Abierto",
+  foto: FOTOS_PROYECTO[i % FOTOS_PROYECTO.length],
+}));
+
 export const CATEGORY_SYNONYMS = {
   guarderias: [
     "guarderia", "hotel", "hoteles", "estancia", "alojamiento", "cuidado",

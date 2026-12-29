@@ -8,6 +8,8 @@ import {
   CATEGORY_CIRCLES,
   interpretarBusqueda,
   PROVIDERS,
+  SERVICE_LISTINGS,
+  SERVICIOS_CATEGORIAS,
 } from "../../comunidadData";
 
 export default function CategoriaPage() {
@@ -19,14 +21,14 @@ export default function CategoriaPage() {
   const slug = interpretada ? interpretada.slug : String(params.slug || "");
   const categoria = CATEGORY_CIRCLES.find((c) => c.cat === slug);
   const sinResultado = Boolean(q) && !interpretada;
+  const esServicio = SERVICIOS_CATEGORIAS.has(slug);
 
-  const base = useMemo(
-    () =>
-      slug === "todas"
-        ? PROVIDERS
-        : PROVIDERS.filter((p) => p.categorias.includes(slug)),
-    [slug]
-  );
+  const base = useMemo(() => {
+    if (esServicio) return SERVICE_LISTINGS.filter((p) => p.categoria === slug);
+    return slug === "todas"
+      ? PROVIDERS
+      : PROVIDERS.filter((p) => p.categorias.includes(slug));
+  }, [slug, esServicio]);
 
   const serviciosDisponibles = useMemo(() => {
     const nombres = new Set();
@@ -56,9 +58,9 @@ export default function CategoriaPage() {
     const filtrados = base.filter((p) => {
       const coincideTexto =
         !buscar.trim() ||
-        `${p.nombre} ${p.zona} ${p.descripcion} ${p.servicios
+        `${p.nombre} ${p.zona} ${p.direccion || ""} ${p.descripcion || ""} ${p.servicios
           .map((s) => s.nombre)
-          .join(" ")} ${p.productos.map((pr) => pr.nombre).join(" ")}`
+          .join(" ")} ${(p.productos || []).map((pr) => pr.nombre).join(" ")}`
           .toLowerCase()
           .includes(buscar.trim().toLowerCase());
       const coincideServicio =
@@ -276,7 +278,42 @@ export default function CategoriaPage() {
                 style={{ marginTop: 28 }}
                 aria-label="Negocios de la categoría"
               >
-                {lista.map((provider) => (
+                {lista.map((provider) =>
+                  esServicio ? (
+                    <button
+                      key={provider.id}
+                      type="button"
+                      className={styles.serviceListingCard}
+                      onClick={() => abrirContinuacion(provider.nombre)}
+                    >
+                      <img
+                        src={provider.foto}
+                        alt={provider.nombre}
+                        className={styles.serviceListingImage}
+                      />
+                      <span className={styles.serviceListingBody}>
+                        <span className={styles.serviceListingName}>
+                          {provider.nombre}
+                        </span>
+                        <span className={styles.serviceListingMeta}>
+                          {provider.horario}
+                        </span>
+                        <span className={styles.serviceListingMeta}>
+                          {provider.direccion}
+                        </span>
+                        <span className={styles.serviceListingMeta}>
+                          {provider.distancia}
+                        </span>
+                        <span className={styles.serviceListingRating}>
+                          <span className={styles.serviceListingStars}>★★★★★</span>{" "}
+                          {provider.opiniones} opiniones
+                        </span>
+                        <span className={styles.serviceListingPrice}>
+                          {provider.precio}
+                        </span>
+                      </span>
+                    </button>
+                  ) : (
                   <article key={provider.id} className={styles.businessCard}>
                     <div className={styles.cardImageWrap}>
                       <img
@@ -345,7 +382,8 @@ export default function CategoriaPage() {
                       </div>
                     </div>
                   </article>
-                ))}
+                  )
+                )}
               </div>
             )}
           </div>
@@ -368,8 +406,8 @@ export default function CategoriaPage() {
           >
             <div className={styles.modalBody}>
               <p className={styles.modalDesc}>
-                Aquí continúa en el link de {continuacion.negocio}, en{" "}
-                {continuacion.destino}
+                Aquí continúa en el link de {continuacion.negocio}
+                {continuacion.destino ? `, en ${continuacion.destino}` : ""}
               </p>
               <div className={styles.modalActions}>
                 <button
