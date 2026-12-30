@@ -3,7 +3,7 @@
 export const NAV_ITEMS = [
   { id: "comunidad", label: "Comunidad", active: true },
   { id: "negocios", label: "Negocios", active: false, destino: "#sec-negocios" },
-  { id: "productos", label: "Productos", active: false, destino: "#sec-productos" },
+  { id: "productos", label: "Productos", active: false, destino: "/categoria/productos" },
 ];
 
 export const DESKTOP_ACCESS = [
@@ -919,21 +919,132 @@ const BASE_SERVICIOS = [
   ["veterinarias", "Consultorio Huella Viva", "El Cangrejo", "Calle Vía España, El Cangrejo", "Diurno", "2.0 km", 61, 21, "Vacunación"],
 ];
 
-export const SERVICE_LISTINGS = BASE_SERVICIOS.map((fila, i) => ({
-  id: `servicio-${i + 1}`,
-  categoria: fila[0],
-  nombre: fila[1],
-  zona: fila[2],
-  direccion: fila[3],
-  horario: fila[4],
-  distancia: fila[5],
-  opiniones: fila[6],
-  precioNum: fila[7],
-  precio: `Desde $${fila[7]} USD`,
-  servicios: [{ nombre: fila[8] }],
-  disponibilidad: "Abierto",
-  foto: FOTOS_PROYECTO[i % FOTOS_PROYECTO.length],
-}));
+export const SERVICE_LISTINGS = BASE_SERVICIOS.map((fila, i) => {
+  const base = fila[7];
+  const servicio = fila[8];
+  return {
+    id: `servicio-${i + 1}`,
+    categoria: fila[0],
+    nombre: fila[1],
+    zona: fila[2],
+    direccion: fila[3],
+    horario: fila[4],
+    distancia: fila[5],
+    opiniones: fila[6],
+    precioNum: base,
+    precio: `Desde $${base} USD`,
+    precios: [
+      { etiqueta: servicio, valor: `Desde $${base} USD` },
+      { etiqueta: `${servicio} ampliado`, valor: `$${base + 10} USD` },
+      { etiqueta: `${servicio} mensual`, valor: `$${base + 20} USD` },
+    ],
+    servicios: [{ nombre: servicio }],
+    disponibilidad: "Abierto",
+    foto: FOTOS_PROYECTO[i % FOTOS_PROYECTO.length],
+    fotos: [
+      FOTOS_PROYECTO[i % FOTOS_PROYECTO.length],
+      FOTOS_PROYECTO[(i + 3) % FOTOS_PROYECTO.length],
+      FOTOS_PROYECTO[(i + 6) % FOTOS_PROYECTO.length],
+    ],
+    link: `https://appclientesstaging.pikety.com/discover/specialists/${10 + i}?type=1`,
+  };
+});
+
+export const LINK_PROVEEDOR_EJEMPLO =
+  "https://appclientesstaging.pikety.com/discover/specialists/10?type=1";
+
+export const PRODUCT_CATEGORIES = {
+  Alimentos: [
+    "seco",
+    "húmedo",
+    "semi-húmedo",
+    "clínico / dietético",
+    "BARF",
+    "deshidratado / liofilizado",
+  ],
+  "Salud y farmacia": [
+    "medicamentos y fármacos",
+    "antiparasitarios",
+    "vacunas",
+    "vitaminas y suplementos",
+    "laboratorio",
+  ],
+  "Higiene y cuidado": [
+    "higiene y cuidado diario",
+    "higiene y cosmética medicinal",
+  ],
+  "Accesorios y estilo de vida": [
+    "accesorios",
+    "alimentación y bebederos",
+    "paseo y viaje",
+    "descanso y confort",
+    "juguetes y entretenimiento",
+  ],
+};
+
+const TIENDAS_PRODUCTOS = [
+  ["Tienda Patitas Panamá", "Bella Vista"],
+  ["Farmacia Veterinaria Huella", "San Francisco"],
+  ["Boutique Mascota Bella", "Bella Vista"],
+  ["Mercado Pet del Este", "Costa del Este"],
+  ["Casa Animal San Francisco", "San Francisco"],
+  ["Tienda Cola Feliz", "Condado del Rey"],
+];
+
+const BASE_PRODUCTOS = [
+  ["Alimento seco para perros adultos", "Fórmula equilibrada para energía diaria", 24, true, "Alimentos", "seco", "Perros", 0, true, 180, false],
+  ["Alimento húmedo en lata para gatos", "Salsa suave con trozos seleccionados", 9, false, "Alimentos", "húmedo", "Gatos", 1, false, 140, false],
+  ["Alimento semi-húmedo para cachorros", "Textura tierna para crecimiento", 16, false, "Alimentos", "semi-húmedo", "Perros", 2, false, 95, true],
+  ["Dieta clínica renal para gatos", "Control mineral para cuidado renal", 38, false, "Alimentos", "clínico / dietético", "Gatos", 3, false, 60, false],
+  ["Mix BARF para perros", "Carne, vegetales y suplementos naturales", 22, false, "Alimentos", "BARF", "Perros", 4, true, 75, false],
+  ["Alimento deshidratado para gatos", "Ligero y fácil de servir", 28, true, "Alimentos", "deshidratado / liofilizado", "Gatos", 5, false, 50, true],
+  ["Analgésico veterinario", "Alivio breve indicado por veterinario", 18, false, "Salud y farmacia", "medicamentos y fármacos", "Perros", 1, false, 40, false],
+  ["Antiparasitario interno", "Control de parásitos intestinales", 14, false, "Salud y farmacia", "antiparasitarios", "Perros", 3, true, 210, false],
+  ["Vacuna antirrábica", "Inmunización anual en consulta", 12, false, "Salud y farmacia", "vacunas", "Perros", 4, false, 0, false],
+  ["Vitaminas y suplementos para pelaje", "Apoyo nutricional para piel y manto", 15, false, "Salud y farmacia", "vitaminas y suplementos", "Gatos", 0, false, 120, true],
+  ["Kit de laboratorio preventivo", "Toma de muestras para chequeo básico", 32, false, "Salud y farmacia", "laboratorio", "Otros", 5, false, 35, false],
+  ["Champú suave diario", "Limpieza delicada para uso frecuente", 11, false, "Higiene y cuidado", "higiene y cuidado diario", "Perros", 2, false, 160, false],
+  ["Cosmética medicinal dermatológica", "Cuidado específico para piel sensible", 21, true, "Higiene y cuidado", "higiene y cosmética medicinal", "Gatos", 1, false, 55, false],
+  ["Arnés urbano ajustable", "Ajuste cómodo para paseos diarios", 19, false, "Accesorios y estilo de vida", "accesorios", "Perros", 0, true, 130, false],
+  ["Bebedero automático", "Agua fresca disponible todo el día", 26, false, "Accesorios y estilo de vida", "alimentación y bebederos", "Gatos", 4, false, 85, true],
+  ["Correa extensible de paseo", "Mayor libertad con control seguro", 17, true, "Accesorios y estilo de vida", "paseo y viaje", "Perros", 5, false, 110, false],
+  ["Cama ortopédica", "Descanso firme para articulaciones", 42, false, "Accesorios y estilo de vida", "descanso y confort", "Perros", 3, false, 45, false],
+  ["Juguete interactivo dispensador", "Estimulación con premios escondidos", 13, false, "Accesorios y estilo de vida", "juguetes y entretenimiento", "Perros", 2, true, 190, true],
+  ["Alimento seco para gatos esterilizados", "Control de peso y pelaje brillante", 21, false, "Alimentos", "seco", "Gatos", 0, false, 150, false],
+  ["Antiparasitario externo en gotas", "Protección mensual aplicable en casa", 16, true, "Salud y farmacia", "antiparasitarios", "Gatos", 3, false, 125, false],
+  ["Vacuna felina triple", "Protección básica en consulta", 15, false, "Salud y farmacia", "vacunas", "Gatos", 4, false, 0, false],
+  ["Cepillo desenredante", "Cuido suave del pelaje sin tirones", 9, false, "Higiene y cuidado", "higiene y cuidado diario", "Gatos", 1, false, 170, false],
+  ["Transportadora de viaje", "Espacio ventilado y seguro", 35, false, "Accesorios y estilo de vida", "paseo y viaje", "Otros", 5, false, 65, true],
+  ["Juguete de peluche resistente", "Costuras reforzadas para juego diario", 8, false, "Accesorios y estilo de vida", "juguetes y entretenimiento", "Perros", 2, false, 205, false],
+];
+
+export const PRODUCT_CATALOG = BASE_PRODUCTOS.map((fila, i) => {
+  const [nombre, descripcion, precioNum, oferta, categoria, subcategoria, mascota, tiendaIdx, recomendado, vendidos, nuevo] = fila;
+  return {
+    id: `producto-${i + 1}`,
+    nombre,
+    descripcion,
+    precioNum,
+    precio: `$${precioNum} USD`,
+    oferta,
+    categoria,
+    subcategoria,
+    mascota,
+    tienda: TIENDAS_PRODUCTOS[tiendaIdx][0],
+    zona: TIENDAS_PRODUCTOS[tiendaIdx][1],
+    fotos: [
+      FOTOS_PROYECTO[i % FOTOS_PROYECTO.length],
+      FOTOS_PROYECTO[(i + 3) % FOTOS_PROYECTO.length],
+      FOTOS_PROYECTO[(i + 6) % FOTOS_PROYECTO.length],
+    ],
+    recomendado,
+    vendidos,
+    nuevo,
+    requiereReceta: subcategoria === "medicamentos y fármacos",
+    sinCompra: subcategoria === "vacunas",
+    link: LINK_PROVEEDOR_EJEMPLO,
+  };
+});
 
 export const CATEGORY_SYNONYMS = {
   guarderias: [

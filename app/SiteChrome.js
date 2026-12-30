@@ -33,6 +33,10 @@ export function SiteHeader({ onComunidad }) {
   useEffect(() => {
     function actualizar() {
       if (manualRef.current) return;
+      if (pathname === "/categoria/productos") {
+        setActivo("Productos");
+        return;
+      }
       if (pathname !== "/") {
         setActivo("Comunidad");
         return;
@@ -95,6 +99,10 @@ export function SiteHeader({ onComunidad }) {
     const item = NAV_ITEMS.find((nav) => nav.label === label);
     if (item?.destino) {
       fijarActivo(label);
+      if (item.destino.startsWith("/")) {
+        router.push(item.destino);
+        return;
+      }
       if (pathname === "/") {
         document.getElementById(item.destino.slice(1))?.scrollIntoView({
           behavior: "smooth",
