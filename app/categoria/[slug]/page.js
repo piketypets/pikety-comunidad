@@ -61,9 +61,9 @@ export default function CategoriaPage() {
   const [zonaProducto, setZonaProducto] = useState("todas");
   const [mascotaProducto, setMascotaProducto] = useState("Todos");
   const [categoriaSubcategoria, setCategoriaSubcategoria] = useState("todas");
-  const [ordenProducto, setOrdenProducto] = useState("recomendados");
   const [buscarProducto, setBuscarProducto] = useState("");
   const [comprado, setComprado] = useState(false);
+  const [fotoActiva, setFotoActiva] = useState(0);
 
   useEffect(() => {
     if (detalle || productoDetalle) return;
@@ -82,7 +82,6 @@ export default function CategoriaPage() {
     setZonaProducto("todas");
     setMascotaProducto("Todos");
     setCategoriaSubcategoria("todas");
-    setOrdenProducto("recomendados");
     setBuscarProducto("");
   }
 
@@ -90,6 +89,7 @@ export default function CategoriaPage() {
     sessionStorage.setItem("detalleScroll", String(window.scrollY));
     sessionStorage.setItem("detalleDesdeLista", "1");
     setComprado(false);
+    setFotoActiva(0);
     router.push(`/categoria/productos?producto=${producto.id}`);
   }
 
@@ -112,16 +112,13 @@ export default function CategoriaPage() {
       avisoZona = `Sin resultados en ${zonaProducto}. Mostramos productos de Ciudad de Panamá.`;
     }
 
-    if (ordenProducto === "menor-precio")
-      return { lista: [...lista].sort((a, b) => a.precioNum - b.precioNum), avisoZona };
-    if (ordenProducto === "mayor-precio")
-      return { lista: [...lista].sort((a, b) => b.precioNum - a.precioNum), avisoZona };
-    if (ordenProducto === "mas-vendidos")
-      return { lista: [...lista].sort((a, b) => b.vendidos - a.vendidos), avisoZona };
-    if (ordenProducto === "recien-agregados")
-      return { lista: [...lista].sort((a, b) => Number(b.nuevo) - Number(a.nuevo)), avisoZona };
-    return { lista: [...lista].sort((a, b) => Number(b.recomendado) - Number(a.recomendado)), avisoZona };
-  }, [zonaProducto, mascotaProducto, categoriaSubcategoria, ordenProducto, buscarProducto]);
+    return {
+      lista: [...lista].sort(
+        (a, b) => Number(b.recomendado) - Number(a.recomendado)
+      ),
+      avisoZona,
+    };
+  }, [zonaProducto, mascotaProducto, categoriaSubcategoria, buscarProducto]);
 
   function abrirDetalle(provider) {
     sessionStorage.setItem("detalleScroll", String(window.scrollY));
@@ -228,15 +225,29 @@ export default function CategoriaPage() {
             <div className={styles.siteContainer}>
               <div className={styles.detailCard}>
                 <div className={styles.detailGrid}>
-                  <div className={styles.detailGallery}>
-                    {productoDetalle.fotos.map((foto, i) => (
-                      <img
-                        key={i}
-                        src={foto}
-                        alt={productoDetalle.nombre}
-                        className={styles.detailPhoto}
-                      />
-                    ))}
+                  <div className={styles.detailMedia}>
+                    <img
+                      src={productoDetalle.fotos[fotoActiva]}
+                      alt={productoDetalle.nombre}
+                      className={styles.detailMainPhoto}
+                    />
+                    <div className={styles.detailThumbs}>
+                      {productoDetalle.fotos.map((foto, i) => (
+                        <button
+                          key={i}
+                          type="button"
+                          className={styles.detailThumbBtn}
+                          aria-label={`Foto ${i + 1} de ${productoDetalle.nombre}`}
+                          onClick={() => setFotoActiva(i)}
+                        >
+                          <img
+                            src={foto}
+                            alt=""
+                            className={styles.detailThumb}
+                          />
+                        </button>
+                      ))}
+                    </div>
                   </div>
                   <div className={styles.detailBody}>
                     <p className={styles.eyebrowGreen}>
@@ -347,6 +358,30 @@ export default function CategoriaPage() {
           >
             <div className={styles.siteContainer}>
               <div className={styles.productFiltersTop}>
+                <div className={styles.productSearchWrap}>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    className={styles.productSearchIcon}
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  <input
+                    id="prodBuscar"
+                    type="search"
+                    className={`${styles.fieldSelect} ${styles.productSearchInput}`}
+                    placeholder="Encuentra un producto"
+                    value={buscarProducto}
+                    onChange={(e) => setBuscarProducto(e.target.value)}
+                  />
+                </div>
                 <div className={styles.productFiltersLeft}>
                   <select
                     id="prodCat"
@@ -382,30 +417,6 @@ export default function CategoriaPage() {
                     ))}
                   </select>
                 </div>
-                <div className={styles.productSearchWrap}>
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    className={styles.productSearchIcon}
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                  <input
-                    id="prodBuscar"
-                    type="search"
-                    className={`${styles.fieldSelect} ${styles.productSearchInput}`}
-                    placeholder="Encuentra un producto"
-                    value={buscarProducto}
-                    onChange={(e) => setBuscarProducto(e.target.value)}
-                  />
-                </div>
               </div>
 
               <hr className={styles.productDivider} />
@@ -415,19 +426,6 @@ export default function CategoriaPage() {
                   Productos
                   <span className={styles.productCount}>{lista.length}</span>
                 </h1>
-                <select
-                  id="prodOrden"
-                  className={`${styles.fieldSelect} ${styles.productOrderSelect}`}
-                  aria-label="Ordenar productos"
-                  value={ordenProducto}
-                  onChange={(e) => setOrdenProducto(e.target.value)}
-                >
-                  <option value="recomendados">Recomendados</option>
-                  <option value="mas-vendidos">Más vendidos</option>
-                  <option value="recien-agregados">Recién agregados</option>
-                  <option value="menor-precio">Menor precio</option>
-                  <option value="mayor-precio">Mayor precio</option>
-                </select>
               </div>
 
               <div className={styles.brandFilterRow}>
