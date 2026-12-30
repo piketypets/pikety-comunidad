@@ -1,12 +1,14 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import styles from "../../page.module.css";
 import { SiteHeader, SiteFooter } from "../../SiteChrome";
 import {
   CATEGORY_CIRCLES,
   interpretarBusqueda,
+  PRODUCT_CATALOG,
+  PRODUCT_CATEGORIES,
   PROVIDERS,
   SERVICE_LISTINGS,
   SERVICIOS_CATEGORIAS,
@@ -22,6 +24,17 @@ export default function CategoriaPage() {
   const categoria = CATEGORY_CIRCLES.find((c) => c.cat === slug);
   const sinResultado = Boolean(q) && !interpretada;
   const esServicio = SERVICIOS_CATEGORIAS.has(slug);
+  const servicioId = searchParams.get("servicio");
+  const detalle =
+    esServicio && servicioId
+      ? SERVICE_LISTINGS.find((p) => p.id === servicioId)
+      : null;
+  const esProductos = slug === "productos";
+  const productoId = searchParams.get("producto");
+  const productoDetalle =
+    esProductos && productoId
+      ? PRODUCT_CATALOG.find((p) => p.id === productoId)
+      : null;
 
   const base = useMemo(() => {
     if (esServicio) return SERVICE_LISTINGS.filter((p) => p.categoria === slug);
@@ -44,6 +57,89 @@ export default function CategoriaPage() {
   const [disponibilidad, setDisponibilidad] = useState("todas");
   const [orden, setOrden] = useState("relevancia");
   const [continuacion, setContinuacion] = useState(null);
+  const [agendado, setAgendado] = useState(false);
+  const [zonaProducto, setZonaProducto] = useState("todas");
+  const [mascotaProducto, setMascotaProducto] = useState("Todos");
+  const [categoriaSubcategoria, setCategoriaSubcategoria] = useState("todas");
+  const [ordenProducto, setOrdenProducto] = useState("recomendados");
+  const [buscarProducto, setBuscarProducto] = useState("");
+  const [comprado, setComprado] = useState(false);
+
+  useEffect(() => {
+    if (detalle || productoDetalle) return;
+    const y = sessionStorage.getItem("detalleScroll");
+    if (y === null) return;
+    sessionStorage.removeItem("detalleScroll");
+    requestAnimationFrame(() => window.scrollTo(0, Number(y)));
+  }, [detalle, productoDetalle]);
+
+  const zonasProductos = useMemo(
+    () => Array.from(new Set(PRODUCT_CATALOG.map((p) => p.zona))),
+    []
+  );
+
+  function limpiarProductos() {
+    setZonaProducto("todas");
+    setMascotaProducto("Todos");
+    setCategoriaSubcategoria("todas");
+    setOrdenProducto("recomendados");
+    setBuscarProducto("");
+  }
+
+  function abrirDetalleProducto(producto) {
+    sessionStorage.setItem("detalleScroll", String(window.scrollY));
+    sessionStorage.setItem("detalleDesdeLista", "1");
+    setComprado(false);
+    router.push(`/categoria/productos?producto=${producto.id}`);
+  }
+
+  const productosFiltrados = useMemo(() => {
+    const coincide = (p, usarZona) =>
+      (usarZona ? zonaProducto === "todas" || p.zona === zonaProducto : true) &&
+      (mascotaProducto === "Todos" || p.mascota === mascotaProducto) &&
+      (categoriaSubcategoria === "todas" ||
+        p.categoria === categoriaSubcategoria ||
+        p.subcategoria === categoriaSubcategoria) &&
+      (!buscarProducto.trim() ||
+        `${p.nombre} ${p.descripcion} ${p.tienda} ${p.zona} ${p.subcategoria}`
+          .toLowerCase()
+          .includes(buscarProducto.trim().toLowerCase()));
+
+    let lista = PRODUCT_CATALOG.filter((p) => coincide(p, true));
+    let avisoZona = "";
+    if (lista.length === 0 && zonaProducto !== "todas") {
+      lista = PRODUCT_CATALOG.filter((p) => coincide(p, false));
+      avisoZona = `Sin resultados en ${zonaProducto}. Mostramos productos de Ciudad de Panamá.`;
+    }
+
+    if (ordenProducto === "menor-precio")
+      return { lista: [...lista].sort((a, b) => a.precioNum - b.precioNum), avisoZona };
+    if (ordenProducto === "mayor-precio")
+      return { lista: [...lista].sort((a, b) => b.precioNum - a.precioNum), avisoZona };
+    if (ordenProducto === "mas-vendidos")
+      return { lista: [...lista].sort((a, b) => b.vendidos - a.vendidos), avisoZona };
+    if (ordenProducto === "recien-agregados")
+      return { lista: [...lista].sort((a, b) => Number(b.nuevo) - Number(a.nuevo)), avisoZona };
+    return { lista: [...lista].sort((a, b) => Number(b.recomendado) - Number(a.recomendado)), avisoZona };
+  }, [zonaProducto, mascotaProducto, categoriaSubcategoria, ordenProducto, buscarProducto]);
+
+  function abrirDetalle(provider) {
+    sessionStorage.setItem("detalleScroll", String(window.scrollY));
+    sessionStorage.setItem("detalleDesdeLista", "1");
+    setAgendado(false);
+    router.push(
+      `/categoria/${slug}?servicio=${provider.id}${q ? `&q=${encodeURIComponent(q)}` : ""}`
+    );
+  }
+
+  function volverLista() {
+    if (sessionStorage.getItem("detalleDesdeLista") === "1") {
+      sessionStorage.removeItem("detalleDesdeLista");
+      router.back();
+      return;
+    }
+    router.push(`/categoria/${slug}${q ? `?q=${encodeURIComponent(q)}` : ""}`);
+  }
 
   function volver() {
     sessionStorage.setItem("comunidadRestore", "1");
@@ -110,6 +206,420 @@ export default function CategoriaPage() {
     setOrden("relevancia");
   }
 
+  if (productoDetalle) {
+    return (
+      <div className={styles.page}>
+        <SiteHeader />
+
+        <div className={styles.backBar}>
+          <div className={styles.backInner}>
+            <button
+              type="button"
+              className={styles.backLink}
+              onClick={volverLista}
+            >
+              Volver
+            </button>
+          </div>
+        </div>
+
+        <main>
+          <section className={styles.sectionBlock}>
+            <div className={styles.siteContainer}>
+              <div className={styles.detailCard}>
+                <div className={styles.detailGrid}>
+                  <div className={styles.detailGallery}>
+                    {productoDetalle.fotos.map((foto, i) => (
+                      <img
+                        key={i}
+                        src={foto}
+                        alt={productoDetalle.nombre}
+                        className={styles.detailPhoto}
+                      />
+                    ))}
+                  </div>
+                  <div className={styles.detailBody}>
+                    <p className={styles.eyebrowGreen}>
+                      {productoDetalle.categoria} · {productoDetalle.subcategoria}
+                    </p>
+                    <h1 className={styles.virtualTitle}>
+                      {productoDetalle.nombre}
+                    </h1>
+                    <p className={styles.serviceName}>{productoDetalle.tienda}</p>
+                    <p className={styles.providerMeta}>
+                      {productoDetalle.descripcion}
+                    </p>
+                    <p className={styles.providerMeta}>
+                      {productoDetalle.zona} · Ciudad de Panamá
+                    </p>
+                    {productoDetalle.oferta && (
+                      <div className={styles.brandFilterRow} style={{ marginBottom: 0 }}>
+                        <span className={styles.cardPill}>Oferta</span>
+                      </div>
+                    )}
+                    <p className={styles.servicePrice}>
+                      {productoDetalle.precio}
+                    </p>
+                    <div
+                      className={styles.modalActions}
+                      style={{ justifyContent: "flex-start" }}
+                    >
+                      {productoDetalle.requiereReceta && (
+                        <span className={styles.eyebrowOrange}>
+                          Requiere receta
+                        </span>
+                      )}
+                      {productoDetalle.sinCompra ? (
+                        <span className={styles.eyebrowGreen}>
+                          Se aplica en la veterinaria
+                        </span>
+                      ) : (
+                        <button
+                          type="button"
+                          className={styles.actionGreen}
+                          onClick={() => setComprado(true)}
+                        >
+                          {comprado ? "Próximamente" : "Comprar"}
+                        </button>
+                      )}
+                      <a
+                        className={styles.actionOutline}
+                        href={productoDetalle.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Ver más de este negocio
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <SiteFooter />
+      </div>
+    );
+  }
+
+  if (esProductos) {
+    const { lista, avisoZona } = productosFiltrados;
+    const chipsProductos = [
+      categoriaSubcategoria !== "todas" && {
+        label: categoriaSubcategoria,
+        clear: () => setCategoriaSubcategoria("todas"),
+      },
+      zonaProducto !== "todas" && {
+        label: zonaProducto,
+        clear: () => setZonaProducto("todas"),
+      },
+      mascotaProducto !== "Todos" && {
+        label: mascotaProducto,
+        clear: () => setMascotaProducto("Todos"),
+      },
+      buscarProducto.trim() && {
+        label: buscarProducto.trim(),
+        clear: () => setBuscarProducto(""),
+      },
+    ].filter(Boolean);
+
+    return (
+      <div className={styles.page}>
+        <SiteHeader />
+
+        <div className={styles.backBar}>
+          <div className={styles.backInner}>
+            <button
+              type="button"
+              className={styles.backLink}
+              onClick={volver}
+            >
+              ← Volver a Comunidad
+            </button>
+          </div>
+        </div>
+
+        <main>
+          <section
+            className={styles.sectionBlock}
+            style={{ paddingTop: 24, paddingBottom: 48 }}
+          >
+            <div className={styles.siteContainer}>
+              <div className={styles.productFiltersTop}>
+                <div className={styles.productFiltersLeft}>
+                  <select
+                    id="prodCat"
+                    className={styles.fieldSelect}
+                    aria-label="Todas las categorías"
+                    value={categoriaSubcategoria}
+                    onChange={(e) => setCategoriaSubcategoria(e.target.value)}
+                  >
+                    <option value="todas">Todas las categorías</option>
+                    {Object.entries(PRODUCT_CATEGORIES).map(([cat, items]) => (
+                      <optgroup key={cat} label={cat}>
+                        <option value={cat}>{cat}</option>
+                        {items.map((item) => (
+                          <option key={item} value={item}>
+                            {item}
+                          </option>
+                        ))}
+                      </optgroup>
+                    ))}
+                  </select>
+                  <select
+                    id="prodZona"
+                    className={styles.fieldSelect}
+                    aria-label="Todas las zonas"
+                    value={zonaProducto}
+                    onChange={(e) => setZonaProducto(e.target.value)}
+                  >
+                    <option value="todas">Todas las zonas</option>
+                    {zonasProductos.map((zona) => (
+                      <option key={zona} value={zona}>
+                        {zona}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div className={styles.productSearchWrap}>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    className={styles.productSearchIcon}
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  <input
+                    id="prodBuscar"
+                    type="search"
+                    className={`${styles.fieldSelect} ${styles.productSearchInput}`}
+                    placeholder="Encuentra un producto"
+                    value={buscarProducto}
+                    onChange={(e) => setBuscarProducto(e.target.value)}
+                  />
+                </div>
+              </div>
+
+              <hr className={styles.productDivider} />
+
+              <div className={styles.productFiltersMiddle}>
+                <h1 className={styles.categoryTitle}>
+                  Productos
+                  <span className={styles.productCount}>{lista.length}</span>
+                </h1>
+                <select
+                  id="prodOrden"
+                  className={`${styles.fieldSelect} ${styles.productOrderSelect}`}
+                  aria-label="Ordenar productos"
+                  value={ordenProducto}
+                  onChange={(e) => setOrdenProducto(e.target.value)}
+                >
+                  <option value="recomendados">Recomendados</option>
+                  <option value="mas-vendidos">Más vendidos</option>
+                  <option value="recien-agregados">Recién agregados</option>
+                  <option value="menor-precio">Menor precio</option>
+                  <option value="mayor-precio">Mayor precio</option>
+                </select>
+              </div>
+
+              <div className={styles.brandFilterRow}>
+                {["Todos", "Perros", "Gatos", "Otros"].map((m) => (
+                  <button
+                    key={m}
+                    type="button"
+                    className={
+                      mascotaProducto === m
+                        ? styles.actionGreen
+                        : styles.actionOutline
+                    }
+                    aria-pressed={mascotaProducto === m}
+                    onClick={() => setMascotaProducto(m)}
+                  >
+                    {m}
+                  </button>
+                ))}
+              </div>
+
+              {avisoZona && (
+                <p className={styles.categoryNote} style={{ marginBottom: 16 }}>
+                  {avisoZona}
+                </p>
+              )}
+
+              {chipsProductos.length > 0 && (
+                <div className={styles.filterChips}>
+                  {chipsProductos.map((chip) => (
+                    <button
+                      key={chip.label}
+                      type="button"
+                      className={styles.filterChip}
+                      onClick={chip.clear}
+                    >
+                      {chip.label}
+                      <span className={styles.chipClose} aria-hidden="true">
+                        ×
+                      </span>
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    className={styles.verTodasBtn}
+                    onClick={limpiarProductos}
+                  >
+                    Limpiar
+                  </button>
+                </div>
+              )}
+
+              {lista.length === 0 ? (
+                <div className={styles.emptyState} style={{ marginTop: 24 }}>
+                  <p>No encontramos productos con esos filtros.</p>
+                  <button
+                    type="button"
+                    className={styles.verTodasBtn}
+                    onClick={limpiarProductos}
+                  >
+                    Limpiar filtros
+                  </button>
+                </div>
+              ) : (
+                <div className={styles.businessGrid} style={{ marginTop: 24 }}>
+                  {lista.map((producto) => (
+                    <button
+                      key={producto.id}
+                      type="button"
+                      className={styles.serviceListingCard}
+                      onClick={() => abrirDetalleProducto(producto)}
+                    >
+                      <span className={styles.productOfferWrap}>
+                        <img
+                          src={producto.fotos[0]}
+                          alt={producto.nombre}
+                          className={styles.serviceListingImage}
+                        />
+                        {producto.oferta && (
+                          <span className={styles.productOfferBadge}>Oferta</span>
+                        )}
+                      </span>
+                      <span className={styles.serviceListingBody}>
+                        <span className={styles.serviceListingName}>
+                          {producto.nombre}
+                        </span>
+                        <span className={styles.serviceListingMeta}>
+                          {producto.descripcion}
+                        </span>
+                        <span className={styles.serviceListingMeta}>
+                          {producto.tienda} · {producto.zona}
+                        </span>
+                        <span className={styles.serviceListingPrice}>
+                          {producto.precio}
+                        </span>
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </section>
+        </main>
+
+        <SiteFooter />
+      </div>
+    );
+  }
+
+  if (detalle) {
+    return (
+      <div className={styles.page}>
+        <SiteHeader />
+
+        <div className={styles.backBar}>
+          <div className={styles.backInner}>
+            <button
+              type="button"
+              className={styles.backLink}
+              onClick={volverLista}
+            >
+              Volver
+            </button>
+          </div>
+        </div>
+
+        <main>
+          <section className={styles.sectionBlock}>
+            <div className={styles.siteContainer}>
+              <div className={styles.detailCard}>
+                <div className={styles.detailGallery}>
+                  {detalle.fotos.map((foto, i) => (
+                    <img
+                      key={i}
+                      src={foto}
+                      alt={detalle.nombre}
+                      className={styles.detailPhoto}
+                    />
+                  ))}
+                </div>
+                <div className={styles.detailBody}>
+                  <p className={styles.eyebrowGreen}>{categoria?.label}</p>
+                  <h1 className={styles.virtualTitle}>
+                    {detalle.servicios[0]?.nombre}
+                  </h1>
+                  <p className={styles.serviceName}>{detalle.nombre}</p>
+                  <p className={styles.providerMeta}>
+                    {detalle.direccion} · {detalle.distancia}
+                  </p>
+                  <p className={styles.serviceListingRating}>
+                    <span className={styles.serviceListingStars}>★★★★★</span>{" "}
+                    {detalle.opiniones} opiniones
+                  </p>
+                  <div className={styles.serviceList}>
+                    {detalle.precios.map((precio) => (
+                      <div key={precio.etiqueta} className={styles.serviceCard}>
+                        <span className={styles.serviceName}>
+                          {precio.etiqueta}
+                        </span>
+                        <span className={styles.servicePrice}>
+                          {precio.valor}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className={styles.modalActions}>
+                    <button
+                      type="button"
+                      className={styles.actionGreen}
+                      onClick={() => setAgendado(true)}
+                    >
+                      {agendado ? "Próximamente" : "Agendar este servicio"}
+                    </button>
+                    <a
+                      className={styles.actionOutline}
+                      href={detalle.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Ver más de este negocio
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <SiteFooter />
+      </div>
+    );
+  }
+
   return (
     <div className={styles.page}>
       <SiteHeader />
@@ -119,9 +629,9 @@ export default function CategoriaPage() {
           <button
             type="button"
             className={styles.backLink}
-            onClick={volver}
+            onClick={detalle ? volverLista : volver}
           >
-            ← Volver a Comunidad
+            {detalle ? "Volver" : "← Volver a Comunidad"}
           </button>
         </div>
       </div>
@@ -284,7 +794,7 @@ export default function CategoriaPage() {
                       key={provider.id}
                       type="button"
                       className={styles.serviceListingCard}
-                      onClick={() => abrirContinuacion(provider.nombre)}
+                      onClick={() => abrirDetalle(provider)}
                     >
                       <img
                         src={provider.foto}
