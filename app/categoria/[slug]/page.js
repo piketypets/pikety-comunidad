@@ -371,9 +371,20 @@ export default function CategoriaPage() {
         </div>
 
         <main>
+          <section className={styles.categoryHead}>
+            <div className={styles.siteContainer}>
+              <h1 className={styles.categoryTitle}>Productos</h1>
+              <p className={styles.categoryNote}>
+                {lista.length} producto{lista.length === 1 ? "" : "s"} disponible
+                {lista.length === 1 ? "" : "s"} · Explora, filtra y elige sin
+                salir de Pikety
+              </p>
+            </div>
+          </section>
+
           <section
             className={styles.sectionBlock}
-            style={{ paddingTop: 24, paddingBottom: 48 }}
+            style={{ paddingTop: 0, paddingBottom: 48 }}
           >
             <div className={styles.siteContainer}>
               <div className={styles.productFiltersTop}>
@@ -438,16 +449,7 @@ export default function CategoriaPage() {
                 </div>
               </div>
 
-              <hr className={styles.productDivider} />
-
-              <div className={styles.productFiltersMiddle}>
-                <h1 className={styles.categoryTitle}>
-                  Productos
-                  <span className={styles.productCount}>{lista.length}</span>
-                </h1>
-              </div>
-
-              <div className={styles.brandFilterRow}>
+              <div className={styles.brandFilterRow} style={{ marginTop: 16 }}>
                 {["Todos", "Perros", "Gatos", "Otros"].map((m) => (
                   <button
                     key={m}
