@@ -37,33 +37,14 @@ export function SiteHeader({ onComunidad }) {
         setActivo("Productos");
         return;
       }
-      if (pathname !== "/") {
-        setActivo("Comunidad");
+      if (pathname === "/categoria/negocios") {
+        setActivo("Negocios");
         return;
       }
-      if (
-        window.location.hash === "#sec-negocios" ||
-        window.location.hash === "#sec-productos"
-      ) {
-        setActivo(
-          window.location.hash === "#sec-negocios" ? "Negocios" : "Productos"
-        );
-        return;
-      }
-      const neg = document.getElementById("sec-negocios")?.getBoundingClientRect().top ?? Infinity;
-      const prod = document.getElementById("sec-productos")?.getBoundingClientRect().top ?? Infinity;
-      if (prod <= 160) setActivo("Productos");
-      else if (neg <= 160) setActivo("Negocios");
-      else setActivo("Comunidad");
+      setActivo("Comunidad");
     }
     actualizarRef.current = actualizar;
     actualizar();
-    window.addEventListener("scroll", actualizar, { passive: true });
-    window.addEventListener("hashchange", actualizar);
-    return () => {
-      window.removeEventListener("scroll", actualizar);
-      window.removeEventListener("hashchange", actualizar);
-    };
   }, [pathname]);
 
   useEffect(() => () => clearTimeout(timerRef.current), []);
@@ -90,6 +71,9 @@ export function SiteHeader({ onComunidad }) {
       fijarActivo("Comunidad");
       if (onComunidad) return onComunidad();
       if (pathname === "/") {
+        if (window.location.hash || window.location.search) {
+          window.history.replaceState(null, "", "/");
+        }
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
         router.push("/");

@@ -19,11 +19,14 @@ export default function CategoriaPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const q = (searchParams.get("q") || "").trim();
+  const zonaParam = (searchParams.get("zona") || "").trim();
+  const desdeHome = searchParams.get("desde") === "home";
   const interpretada = q ? interpretarBusqueda(q) : null;
   const slug = interpretada ? interpretada.slug : String(params.slug || "");
   const categoria = CATEGORY_CIRCLES.find((c) => c.cat === slug);
   const sinResultado = Boolean(q) && !interpretada;
-  const esServicio = SERVICIOS_CATEGORIAS.has(slug);
+  const esNegocios = slug === "negocios";
+  const esServicio = SERVICIOS_CATEGORIAS.has(slug) || esNegocios;
   const servicioId = searchParams.get("servicio");
   const detalle =
     esServicio && servicioId
@@ -37,11 +40,19 @@ export default function CategoriaPage() {
       : null;
 
   const base = useMemo(() => {
-    if (esServicio) return SERVICE_LISTINGS.filter((p) => p.categoria === slug);
-    return slug === "todas"
-      ? PROVIDERS
-      : PROVIDERS.filter((p) => p.categorias.includes(slug));
-  }, [slug, esServicio]);
+    const enZona = (p) =>
+      !zonaParam || zonaParam === "todas" || p.zona === zonaParam;
+    if (esNegocios) return SERVICE_LISTINGS.filter(enZona);
+    if (esServicio)
+      return SERVICE_LISTINGS.filter(
+        (p) => p.categoria === slug && enZona(p)
+      );
+    const lista =
+      slug === "todas"
+        ? PROVIDERS
+        : PROVIDERS.filter((p) => p.categorias.includes(slug));
+    return lista.filter(enZona);
+  }, [slug, esServicio, zonaParam]);
 
   const serviciosDisponibles = useMemo(() => {
     const nombres = new Set();
@@ -58,7 +69,11 @@ export default function CategoriaPage() {
   const [orden, setOrden] = useState("relevancia");
   const [continuacion, setContinuacion] = useState(null);
   const [agendado, setAgendado] = useState(false);
-  const [zonaProducto, setZonaProducto] = useState("todas");
+  const [zonaProducto, setZonaProducto] = useState(() =>
+    zonaParam && PRODUCT_CATALOG.some((p) => p.zona === zonaParam)
+      ? zonaParam
+      : "todas"
+  );
   const [mascotaProducto, setMascotaProducto] = useState("Todos");
   const [categoriaSubcategoria, setCategoriaSubcategoria] = useState("todas");
   const [buscarProducto, setBuscarProducto] = useState("");
@@ -130,6 +145,10 @@ export default function CategoriaPage() {
   }
 
   function volverLista() {
+    if (desdeHome) {
+      router.push("/");
+      return;
+    }
     if (sessionStorage.getItem("detalleDesdeLista") === "1") {
       sessionStorage.removeItem("detalleDesdeLista");
       router.back();
@@ -638,7 +657,13 @@ export default function CategoriaPage() {
         <section className={styles.categoryHead}>
           <div className={styles.siteContainer}>
             <h1 className={styles.categoryTitle}>
-              {sinResultado ? "Categorías" : categoria ? categoria.label : "Categoría"}
+              {sinResultado
+                ? "Categorías"
+                : esNegocios
+                  ? "Negocios"
+                  : categoria
+                    ? categoria.label
+                    : "Categoría"}
             </h1>
             <p className={styles.categoryNote}>
               {sinResultado

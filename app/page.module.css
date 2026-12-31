@@ -611,9 +611,13 @@
   padding-top: 16px;
   border-top: 1px solid var(--brand-tertiary);
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: stretch;
   gap: 12px;
+}
+
+.ticketFooter > button {
+  width: 100%;
 }
 
 .priceLabel {
@@ -750,9 +754,13 @@
   padding-top: 16px;
   border-top: 1px solid var(--brand-tertiary);
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.cardFooter > button {
+  width: 100%;
 }
 
 .priceText {
@@ -825,9 +833,13 @@
   padding-top: 12px;
   border-top: 1px solid var(--brand-tertiary);
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.vetFooter > button {
+  width: 100%;
 }
 
 .vetPrice {
@@ -2208,22 +2220,16 @@
 .cardActions {
   margin-top: 12px;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: stretch;
   gap: 8px;
 }
 
 .cardActions > button {
-  padding: 10px 8px;
+  width: 100%;
+  padding: 10px 16px;
   white-space: nowrap;
   text-align: center;
-}
-
-.cardActions > .pillOrange {
-  flex: 1;
-}
-
-.cardActions > .actionOutline {
-  flex: 2;
 }
 
 .actionGreen,
@@ -2651,6 +2657,22 @@
   font-size: 11px;
   font-weight: 600;
   color: var(--text-primary);
+}
+
+.homeResults {
+  margin-top: 20px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.homeResultsHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
 }
 
 .productFiltersTop {

@@ -2,7 +2,7 @@
 
 export const NAV_ITEMS = [
   { id: "comunidad", label: "Comunidad", active: true },
-  { id: "negocios", label: "Negocios", active: false, destino: "#sec-negocios" },
+  { id: "negocios", label: "Negocios", active: false, destino: "/categoria/negocios" },
   { id: "productos", label: "Productos", active: false, destino: "/categoria/productos" },
 ];
 
@@ -1018,6 +1018,13 @@ const BASE_PRODUCTOS = [
   ["Juguete de peluche resistente", "Costuras reforzadas para juego diario", 8, false, "Accesorios y estilo de vida", "juguetes y entretenimiento", "Perros", 2, false, 205, false],
 ];
 
+const DISTANCIAS_PRODUCTOS = [
+  "0.9 km", "1.1 km", "1.3 km", "1.5 km", "1.7 km", "1.9 km",
+  "2.1 km", "2.3 km", "1.0 km", "1.2 km", "1.4 km", "1.6 km",
+  "1.8 km", "2.0 km", "2.2 km", "2.4 km", "2.6 km", "2.8 km",
+  "1.15 km", "1.35 km", "1.45 km", "1.65 km", "2.5 km", "2.7 km",
+];
+
 export const PRODUCT_CATALOG = BASE_PRODUCTOS.map((fila, i) => {
   const [nombre, descripcion, precioNum, oferta, categoria, subcategoria, mascota, tiendaIdx, recomendado, vendidos, nuevo] = fila;
   return {
@@ -1032,6 +1039,7 @@ export const PRODUCT_CATALOG = BASE_PRODUCTOS.map((fila, i) => {
     mascota,
     tienda: TIENDAS_PRODUCTOS[tiendaIdx][0],
     zona: TIENDAS_PRODUCTOS[tiendaIdx][1],
+    distancia: DISTANCIAS_PRODUCTOS[i],
     fotos: [
       FOTOS_PROYECTO[i % FOTOS_PROYECTO.length],
       FOTOS_PROYECTO[(i + 3) % FOTOS_PROYECTO.length],
@@ -1113,9 +1121,11 @@ export function distanciaEdicion(a, b) {
 
 function palabraCercana(word, target) {
   if (!word || !target) return false;
-  if (word === target || target.includes(word) || word.includes(target)) return true;
+  if (word === target) return true;
+  if (target.length >= 4 && (target.startsWith(word) || word.startsWith(target)))
+    return true;
   const tol = word.length <= 4 ? 1 : 2;
-  return distanciaEdicion(word, target) <= tol && Math.min(word.length, target.length) >= 3;
+  return distanciaEdicion(word, target) <= tol && Math.min(word.length, target.length) >= 4;
 }
 
 export function interpretarBusqueda(query) {
@@ -1153,4 +1163,145 @@ export function interpretarBusqueda(query) {
   }
 
   return mejor ? { slug: mejor.slug } : null;
+}
+
+const STOPWORDS_HOME = new Set([
+  "mi", "para", "necesito", "un", "una", "unos", "unas", "de", "del", "la",
+  "el", "los", "las", "en", "con", "por", "q", "quiero", "busco", "hay", "al",
+  "a", "o", "y", "su", "sus", "me", "se", "lo", "le", "eso", "ese", "esa",
+  "algo", "bueno", "buena", "cerca", "zona", "mascota", "mascotas",
+]);
+
+const SINTOMAS_HOME = [
+  "rasca", "rascarse", "picor", "vomita", "vomitar", "enfermo", "enferma",
+  "dolor", "fiebre", "diarrea", "tos", "herida", "cojea", "come", "decaido",
+  "decaida", "letargo", "alergia", "sangre", "mal", "pulgas", "garrapatas",
+];
+
+const ESPECIALES_HOME = {
+  adopcion: "adopcion",
+  adoptar: "adopcion",
+  refugio: "adopcion",
+  perdida: "perdidas",
+  perdidas: "perdidas",
+  perdido: "perdidas",
+  extraviado: "perdidas",
+  pet: "petfriendly",
+  friendly: "petfriendly",
+  parque: "petfriendly",
+  cafe: "petfriendly",
+  restaurante: "petfriendly",
+};
+
+const PRODUCT_SYNONYMS_HOME = {
+  Alimentos: CATEGORY_SYNONYMS.tiendas,
+  "Salud y farmacia": CATEGORY_SYNONYMS.veterinarias,
+  "Higiene y cuidado": CATEGORY_SYNONYMS.bano,
+  "Accesorios y estilo de vida": CATEGORY_SYNONYMS.tiendas,
+};
+
+function textoBuscableHome(item, esServicio) {
+  return normalizarTexto(
+    [
+      item.nombre,
+      item.descripcion,
+      item.categoria,
+      item.subcategoria || "",
+      item.zona,
+      item.direccion || "",
+      item.tienda || "",
+      ...(item.servicios || []).map((s) => s.nombre),
+      ...(esServicio
+        ? CATEGORY_SYNONYMS[item.categoria] || []
+        : PRODUCT_SYNONYMS_HOME[item.categoria] || []),
+    ].join(" ")
+  );
+}
+
+export function buscarHome(texto) {
+  const limpio = normalizarTexto(texto);
+  if (!limpio) return { servicios: [], productos: [], especial: null, zona: null };
+  const palabras = limpio.split(" ").filter((w) => w && !STOPWORDS_HOME.has(w));
+
+  const zona = ZONAS.map((z) => z.value).find(
+    (z) => z !== "todas" && limpio.includes(normalizarTexto(z))
+  ) || null;
+
+  const mascota = palabras.some((w) => w.startsWith("perro") || w === "canino")
+    ? "Perros"
+    : palabras.some((w) => w.startsWith("gato") || w === "felino")
+      ? "Gatos"
+      : null;
+
+  const especial =
+    palabras.map((w) => ESPECIALES_HOME[w]).find(Boolean) || null;
+  if (especial) return { servicios: [], productos: [], especial, zona };
+
+  const sintoma = palabras.some((w) =>
+    SINTOMAS_HOME.some(
+      (s) =>
+        w.includes(s) ||
+        (s.length >= 4 && distanciaEdicion(w, s) <= 1)
+    )
+  );
+
+  const mascotaPalabras = new Set([
+    "perro", "perros", "canino", "gato", "gatos", "felino",
+  ]);
+  const zonaPalabras = zona
+    ? new Set(normalizarTexto(zona).split(" "))
+    : new Set();
+  const clave = palabras.filter(
+    (w) => !mascotaPalabras.has(w) && !zonaPalabras.has(w)
+  );
+
+  const coincide = (item, esServicio) => {
+    if (clave.length === 0) return true;
+    const texto = textoBuscableHome(item, esServicio);
+    const terminos = texto.split(" ").filter(Boolean);
+    return clave.some((w) => terminos.some((t) => palabraCercana(w, t)));
+  };
+
+  const porDistancia = (a, b) =>
+    parseFloat(a.distancia || "99") - parseFloat(b.distancia || "99");
+  const enZona = (p) => !zona || p.zona === zona;
+  const enMascota = (p) =>
+    !mascota || !p.mascota || p.mascota === mascota || p.mascota === "Otros";
+
+  let servicios = SERVICE_LISTINGS.filter(
+    (p) =>
+      enZona(p) &&
+      enMascota(p) &&
+      (sintoma
+        ? p.categoria === "veterinarias"
+        : coincide(p, true))
+  )
+    .sort(porDistancia)
+    .slice(0, 4);
+
+  let productos = sintoma
+    ? PRODUCT_CATALOG.filter(
+        (p) =>
+          enZona(p) &&
+          enMascota(p) &&
+          (p.subcategoria === "antiparasitarios" ||
+            p.subcategoria === "medicamentos y fármacos")
+      )
+        .sort(porDistancia)
+        .slice(0, 4)
+    : PRODUCT_CATALOG.filter(
+        (p) => enZona(p) && enMascota(p) && coincide(p, false)
+      )
+        .sort(porDistancia)
+        .slice(0, 4);
+
+  if (sintoma && servicios.length === 0 && productos.length === 0) {
+    servicios = SERVICE_LISTINGS.filter(
+      (p) => enZona(p) && enMascota(p) && p.categoria === "veterinarias"
+    )
+      .sort(porDistancia)
+      .slice(0, 4);
+  }
+
+  return { servicios, productos, especial: null, zona, sintoma };
 }

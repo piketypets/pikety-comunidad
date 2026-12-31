@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import styles from "./page.module.css";
 import { SiteHeader, SiteFooter } from "./SiteChrome";
@@ -11,6 +11,7 @@ import {
   DESKTOP_ACCESS,
   FRIENDLY_DATA,
   INSURANCE_BANNER,
+  buscarHome,
   interpretarBusqueda,
   LOST_DATA,
   PACKAGES,
@@ -18,6 +19,18 @@ import {
   SOON_ITEMS,
   VETS_DATA,
 } from "./comunidadData";
+
+const PLACEHOLDERS_HOME = [
+  "Baño para mi perro",
+  "Comida para gato",
+  "Guardería en San Francisco",
+];
+
+const ESPECIALES_LABEL = {
+  adopcion: "Adopción",
+  perdidas: "Mascotas perdidas",
+  petfriendly: "Sitios pet friendly",
+};
 
 function IconoAcceso({ kind }) {
   if (kind === "green") {
@@ -100,6 +113,8 @@ function IconoSeguro({ name }) {
 export default function ComunidadHome() {
   const router = useRouter();
   const [busqueda, setBusqueda] = useState("");
+  const [resultadosVisibles, setResultadosVisibles] = useState(false);
+  const [placeholderIdx, setPlaceholderIdx] = useState(0);
   const [bizLista, setBizLista] = useState(BIZ_DATA);
   const [toast, setToast] = useState("");
   const [modal, setModal] = useState(null);
@@ -120,6 +135,31 @@ export default function ComunidadHome() {
     sessionStorage.removeItem("comunidadScroll");
     requestAnimationFrame(() => window.scrollTo(0, y));
     return;
+  }, []);
+
+  useEffect(() => {
+    if (busqueda.trim()) return;
+    const id = setInterval(
+      () => setPlaceholderIdx((i) => (i + 1) % PLACEHOLDERS_HOME.length),
+      3000
+    );
+    return () => clearInterval(id);
+  }, [busqueda]);
+
+  useEffect(() => {
+    const guardado = sessionStorage.getItem("homeBusqueda");
+    if (!guardado) return;
+    sessionStorage.removeItem("homeBusqueda");
+    try {
+      const { q, scroll } = JSON.parse(guardado);
+      if (q) {
+        setBusqueda(q);
+        setResultadosVisibles(true);
+      }
+      requestAnimationFrame(() => window.scrollTo(0, Number(scroll || 0)));
+    } catch {
+      return;
+    }
   }, []);
 
   useEffect(() => {
@@ -154,12 +194,47 @@ export default function ComunidadHome() {
     router.push("/seguros");
   }
 
+  const resultados = useMemo(
+    () =>
+      resultadosVisibles && busqueda.trim() ? buscarHome(busqueda) : null,
+    [busqueda, resultadosVisibles]
+  );
+
+  function handleBusquedaChange(valor) {
+    setBusqueda(valor);
+    if (!valor.trim()) setResultadosVisibles(false);
+  }
+
   function handleSearch(event) {
     event.preventDefault();
-    sessionStorage.setItem("comunidadScroll", String(window.scrollY));
-    const resultado = interpretarBusqueda(busqueda);
-    const slug = resultado ? resultado.slug : "todas";
-    router.push(`/categoria/${slug}?q=${encodeURIComponent(busqueda.trim())}`);
+    if (!busqueda.trim()) {
+      setResultadosVisibles(false);
+      return;
+    }
+    setResultadosVisibles(true);
+  }
+
+  function abrirResultado(item, grupo) {
+    sessionStorage.setItem(
+      "homeBusqueda",
+      JSON.stringify({ q: busqueda, scroll: window.scrollY })
+    );
+    const slug = grupo === "servicios" ? item.categoria : "productos";
+    const param = grupo === "servicios" ? "servicio" : "producto";
+    router.push(`/categoria/${slug}?${param}=${item.id}&desde=home`);
+  }
+
+  function verTodosHome(grupo) {
+    const slug =
+      grupo === "productos"
+        ? "productos"
+        : interpretarBusqueda(busqueda)?.slug ||
+          resultados?.servicios[0]?.categoria ||
+          "negocios";
+    const zona = resultados?.zona ? `&zona=${encodeURIComponent(resultados.zona)}` : "";
+    router.push(
+      `/categoria/${slug}?q=${encodeURIComponent(busqueda.trim())}${zona}`
+    );
   }
 
   function scrollToSection(id) {
@@ -207,16 +282,19 @@ export default function ComunidadHome() {
           <div className={styles.siteContainer}>
             <div className={styles.heroCopy}>
               <h1 className={styles.heroTitle}>¿Qué necesita hoy tu mascota?</h1>
+              <p className={styles.categoryNote}>
+                Agenda servicios o compra productos en tu zona.
+              </p>
             </div>
 
             <form className={styles.singleSearchBar} onSubmit={handleSearch}>
               <input
                 type="search"
                 className={styles.singleSearchInput}
-                placeholder="Baño para mi perro"
+                placeholder={PLACEHOLDERS_HOME[placeholderIdx]}
                 aria-label="Buscar en Comunidad"
                 value={busqueda}
-                onChange={(e) => setBusqueda(e.target.value)}
+                onChange={(e) => handleBusquedaChange(e.target.value)}
               />
               <button type="submit" className={styles.searchSubmitBtn}>
                 <svg viewBox="0 0 24 24" fill="none" className={styles.searchSvg} aria-hidden="true">
@@ -225,6 +303,118 @@ export default function ComunidadHome() {
                 Buscar
               </button>
             </form>
+
+            {resultados && (
+              <section className={styles.homeResults} aria-label="Resultados de búsqueda">
+                {resultados.especial ? (
+                  <button
+                    type="button"
+                    className={styles.actionGreen}
+                    onClick={() =>
+                      router.push(
+                        `/categoria/${resultados.especial}${
+                          resultados.zona
+                            ? `?zona=${encodeURIComponent(resultados.zona)}`
+                            : ""
+                        }`
+                      )
+                    }
+                  >
+                    Ver categoría: {ESPECIALES_LABEL[resultados.especial]}
+                  </button>
+                ) : resultados.servicios.length === 0 &&
+                  resultados.productos.length === 0 ? (
+                  <p className={styles.categoryNote}>
+                    No encontramos eso. Prueba con una categoría.
+                  </p>
+                ) : (
+                  <>
+                    {resultados.servicios.length > 0 && (
+                      <div>
+                        <div className={styles.homeResultsHead}>
+                          <h2 className={styles.subSectionTitle}>Servicios</h2>
+                          <button
+                            type="button"
+                            className={styles.verTodasBtn}
+                            onClick={() => verTodosHome("servicios")}
+                          >
+                            Ver todos
+                          </button>
+                        </div>
+                        <div className={styles.businessGrid}>
+                          {resultados.servicios.map((item) => (
+                            <button
+                              key={item.id}
+                              type="button"
+                              className={styles.serviceListingCard}
+                              onClick={() => abrirResultado(item, "servicios")}
+                            >
+                              <img
+                                src={item.foto}
+                                alt={item.nombre}
+                                className={styles.serviceListingImage}
+                              />
+                              <span className={styles.serviceListingBody}>
+                                <span className={styles.serviceListingName}>
+                                  {item.nombre}
+                                </span>
+                                <span className={styles.serviceListingMeta}>
+                                  {item.zona} · {item.distancia}
+                                </span>
+                                <span className={styles.serviceListingPrice}>
+                                  {item.precio}
+                                </span>
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                    {resultados.productos.length > 0 && (
+                      <div>
+                        <div className={styles.homeResultsHead}>
+                          <h2 className={styles.subSectionTitle}>Productos</h2>
+                          <button
+                            type="button"
+                            className={styles.verTodasBtn}
+                            onClick={() => verTodosHome("productos")}
+                          >
+                            Ver todos
+                          </button>
+                        </div>
+                        <div className={styles.businessGrid}>
+                          {resultados.productos.map((item) => (
+                            <button
+                              key={item.id}
+                              type="button"
+                              className={styles.serviceListingCard}
+                              onClick={() => abrirResultado(item, "productos")}
+                            >
+                              <img
+                                src={item.fotos[0]}
+                                alt={item.nombre}
+                                className={styles.serviceListingImage}
+                              />
+                              <span className={styles.serviceListingBody}>
+                                <span className={styles.serviceListingName}>
+                                  {item.nombre}
+                                </span>
+                                <span className={styles.serviceListingMeta}>
+                                  {item.tienda} · {item.zona} · {item.distancia}
+                                </span>
+                                <span className={styles.serviceListingPrice}>
+                                  {item.precio}
+                                </span>
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </>
+                )}
+              </section>
+            )}
           </div>
         </section>
 
