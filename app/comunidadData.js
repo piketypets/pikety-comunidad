@@ -1,5 +1,25 @@
 // Datos inventados ambientados en Panamá (USD), tomados del contenido de la guía visual.
 
+// Solo las 16 URLs ya existentes en el proyecto, agrupadas por afinidad visual.
+const FOTO = {
+  playa: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80",
+  gato: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=80",
+  grooming: "https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=600&q=80",
+  restaurante: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80",
+  perroDorado: "https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=600&q=80",
+  perroMarron: "https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=600&q=80",
+  perroLengua: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=600&q=80",
+  dosPerros: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=600&q=80",
+  perroFlor: "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=600&q=80",
+  cafeteria: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=80",
+  cachorro: "https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=600&q=80",
+  personaGato: "https://images.unsplash.com/photo-1583511655826-05700d52f4d9?auto=format&fit=crop&w=600&q=80",
+  goldenOutdoor: "https://images.unsplash.com/photo-1588022274642-f238f77ec193?auto=format&fit=crop&w=600&q=80",
+  clinicaA: "https://images.unsplash.com/photo-1596272875729-ed2ff7d6d9c5?auto=format&fit=crop&w=600&q=80",
+  clinicaB: "https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=600&q=80",
+  clinicaC: "https://images.unsplash.com/photo-1700665537650-1bf37979aae0?auto=format&fit=crop&w=600&q=80",
+};
+
 export const NAV_ITEMS = [
   { id: "comunidad", label: "Comunidad", active: true },
   { id: "negocios", label: "Negocios", active: false, destino: "/categoria/negocios" },
@@ -255,7 +275,7 @@ export const PROD_DATA = [
     nombre: "Alimento balanceado adulto",
     categoria: "Alimento",
     precio: "Ref. desde $14 USD",
-    img: "https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=600&q=80",
+    img: FOTO.goldenOutdoor,
     desc: "Fórmulas nutritivas disponibles en tiendas locales aliadas en Panamá.",
   },
   {
@@ -263,7 +283,7 @@ export const PROD_DATA = [
     nombre: "Juguetes interactivos",
     categoria: "Juguetes",
     precio: "Ref. desde $9 USD",
-    img: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=600&q=80",
+    img: FOTO.dosPerros,
     desc: "Opciones de estimulación y juego seguro para perros y gatos.",
   },
   {
@@ -353,7 +373,7 @@ export const FRIENDLY_DATA = [
     nombre: "Paseo del Rey",
     tipoLugar: "Plaza pet friendly",
     zona: "Condado del Rey",
-    img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80",
+    img: FOTO.goldenOutdoor,
     desc: "Recorrido abierto con espacios amplios para pasear por la tarde.",
   },
 ];
@@ -714,7 +734,7 @@ export const PROVIDERS = [
     disponibilidad: "Abierto",
     distancia: "1.4 km",
     opiniones: 120,
-    foto: "https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=600&q=80",
+    foto: FOTO.clinicaC,
     descripcion:
       "Consultas generales, vacunación y desparasitaciones con historial digital.",
     servicios: [
@@ -868,17 +888,36 @@ export const SERVICIOS_CATEGORIAS = new Set([
 ]);
 
 const FOTOS_PROYECTO = [
-  "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=600&q=80",
-  "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=600&q=80",
-  "https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=600&q=80",
-  "https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=600&q=80",
-  "https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=600&q=80",
-  "https://images.unsplash.com/photo-1583511655826-05700d52f4d9?auto=format&fit=crop&w=600&q=80",
-  "https://images.unsplash.com/photo-1596272875729-ed2ff7d6d9c5?auto=format&fit=crop&w=600&q=80",
-  "https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=600&q=80",
-  "https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=600&q=80",
-  "https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=600&q=80",
+  FOTO.dosPerros, FOTO.perroFlor, FOTO.grooming, FOTO.perroDorado,
+  FOTO.perroMarron, FOTO.cachorro, FOTO.gato, FOTO.goldenOutdoor,
+  FOTO.clinicaA, FOTO.clinicaC,
 ];
+
+const FOTOS_SERVICIO = {
+  guarderias: [FOTO.dosPerros, FOTO.perroFlor, FOTO.goldenOutdoor, FOTO.perroDorado, FOTO.cachorro],
+  bano: [FOTO.grooming, FOTO.perroDorado, FOTO.perroFlor, FOTO.cachorro, FOTO.gato],
+  entrenamiento: [FOTO.perroMarron, FOTO.dosPerros, FOTO.perroFlor, FOTO.goldenOutdoor, FOTO.cachorro],
+  veterinarias: [FOTO.clinicaC, FOTO.clinicaA, FOTO.clinicaB, FOTO.personaGato, FOTO.cachorro],
+};
+
+const FOTOS_PRODUCTO = {
+  Alimentos: [FOTO.goldenOutdoor, FOTO.perroDorado, FOTO.gato, FOTO.cachorro, FOTO.perroFlor],
+  "Salud y farmacia": [FOTO.personaGato, FOTO.cachorro, FOTO.clinicaA, FOTO.gato, FOTO.clinicaC],
+  "Higiene y cuidado": [FOTO.grooming, FOTO.perroDorado, FOTO.gato, FOTO.cachorro, FOTO.perroFlor],
+  "Accesorios y estilo de vida": [FOTO.dosPerros, FOTO.perroFlor, FOTO.goldenOutdoor, FOTO.perroMarron, FOTO.gato],
+};
+
+function elegirFotos(pool, indice) {
+  const combos = [];
+  for (let a = 0; a < pool.length - 2; a++) {
+    for (let b = a + 1; b < pool.length - 1; b++) {
+      for (let c = b + 1; c < pool.length; c++) {
+        combos.push([pool[a], pool[b], pool[c]]);
+      }
+    }
+  }
+  return combos[indice % combos.length] || FOTOS_PROYECTO.slice(0, 3);
+}
 
 const BASE_SERVICIOS = [
   // Guarderías y hoteles (8)
@@ -922,9 +961,15 @@ const BASE_SERVICIOS = [
 export const LINK_PROVEEDOR_EJEMPLO =
   "https://appclientesstaging.pikety.com/discover/specialists/10?type=1";
 
+const indiceServicios = {};
 export const SERVICE_LISTINGS = BASE_SERVICIOS.map((fila, i) => {
   const base = fila[7];
   const servicio = fila[8];
+  indiceServicios[fila[0]] = (indiceServicios[fila[0]] || 0) + 1;
+  const fotos = elegirFotos(
+    FOTOS_SERVICIO[fila[0]] || FOTOS_PROYECTO,
+    indiceServicios[fila[0]]
+  );
   return {
     id: `servicio-${i + 1}`,
     categoria: fila[0],
@@ -943,12 +988,8 @@ export const SERVICE_LISTINGS = BASE_SERVICIOS.map((fila, i) => {
     ],
     servicios: [{ nombre: servicio }],
     disponibilidad: "Abierto",
-    foto: FOTOS_PROYECTO[i % FOTOS_PROYECTO.length],
-    fotos: [
-      FOTOS_PROYECTO[i % FOTOS_PROYECTO.length],
-      FOTOS_PROYECTO[(i + 3) % FOTOS_PROYECTO.length],
-      FOTOS_PROYECTO[(i + 6) % FOTOS_PROYECTO.length],
-    ],
+    foto: fotos[0],
+    fotos,
     link: LINK_PROVEEDOR_EJEMPLO,
   };
 });
@@ -1025,8 +1066,14 @@ const DISTANCIAS_PRODUCTOS = [
   "1.15 km", "1.35 km", "1.45 km", "1.65 km", "2.5 km", "2.7 km",
 ];
 
+const indiceProductos = {};
 export const PRODUCT_CATALOG = BASE_PRODUCTOS.map((fila, i) => {
   const [nombre, descripcion, precioNum, oferta, categoria, subcategoria, mascota, tiendaIdx, recomendado, vendidos, nuevo] = fila;
+  indiceProductos[categoria] = (indiceProductos[categoria] || 0) + 1;
+  const fotos = elegirFotos(
+    FOTOS_PRODUCTO[categoria] || FOTOS_PROYECTO,
+    indiceProductos[categoria]
+  );
   return {
     id: `producto-${i + 1}`,
     nombre,
@@ -1040,11 +1087,8 @@ export const PRODUCT_CATALOG = BASE_PRODUCTOS.map((fila, i) => {
     tienda: TIENDAS_PRODUCTOS[tiendaIdx][0],
     zona: TIENDAS_PRODUCTOS[tiendaIdx][1],
     distancia: DISTANCIAS_PRODUCTOS[i],
-    fotos: [
-      FOTOS_PROYECTO[i % FOTOS_PROYECTO.length],
-      FOTOS_PROYECTO[(i + 3) % FOTOS_PROYECTO.length],
-      FOTOS_PROYECTO[(i + 6) % FOTOS_PROYECTO.length],
-    ],
+    foto: fotos[0],
+    fotos,
     recomendado,
     vendidos,
     nuevo,

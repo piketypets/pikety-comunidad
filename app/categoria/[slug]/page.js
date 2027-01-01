@@ -941,9 +941,9 @@ export default function CategoriaPage() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className={styles.modalBody}>
+              <p className={styles.modalSubtitle}>Ir al sitio del proveedor</p>
               <p className={styles.modalDesc}>
-                Aquí continúa en el link de {continuacion.negocio}
-                {continuacion.destino ? `, en ${continuacion.destino}` : ""}
+                {continuacion.negocio} · Vista de ejemplo
               </p>
               <div className={styles.modalActions}>
                 <button
