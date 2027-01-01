@@ -1948,26 +1948,9 @@
   }
 }
 
-/* Menú de la guía oculto desde 768 px */
+/* Menú de la guía: botón «Menú» y desplegable desde 768 px hacia abajo */
 @media (max-width: 767px) {
   .desktopNav {
-    display: none;
-  }
-}
-
-/* Teléfono (menos de 640 px): Menú, un buscador, círculos deslizables, 1 columna */
-@media (max-width: 639px) {
-  .siteContainer,
-  .headerInner {
-    padding-left: 16px;
-    padding-right: 16px;
-  }
-
-  .brandLogo {
-    height: 36px;
-  }
-
-  .headerInner > .entrarBtn {
     display: none;
   }
 
@@ -1990,6 +1973,23 @@
     display: block;
     width: 100%;
     text-align: left;
+  }
+}
+
+/* Teléfono (menos de 640 px): Menú, un buscador, círculos deslizables, 1 columna */
+@media (max-width: 639px) {
+  .siteContainer,
+  .headerInner {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .brandLogo {
+    height: 36px;
+  }
+
+  .headerInner > .entrarBtn {
+    display: none;
   }
 
   .desktopFilterBar,
@@ -2351,8 +2351,8 @@
 @media (min-width: 640px) and (max-width: 1023px) {
   .categoryFilterBar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    padding: 20px;
+    gap: 8px;
+    padding: 12px;
   }
 
   .categoryTitle,
@@ -2795,6 +2795,11 @@
 }
 
 @media (max-width: 639px) {
+  .categoryFilterBar {
+    gap: 8px;
+    padding: 12px;
+  }
+
   .productFiltersTop,
   .productFiltersLeft {
     flex-direction: column;

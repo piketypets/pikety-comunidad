@@ -675,7 +675,7 @@ export default function CategoriaPage() {
           </div>
         </section>
 
-        <section className={styles.sectionBlock}>
+        <section className={styles.sectionBlock} style={{ paddingTop: 0 }}>
           <div className={styles.siteContainer}>
             <div className={styles.categoryFilterBar}>
               <div>
@@ -684,6 +684,7 @@ export default function CategoriaPage() {
                 </label>
                 <input
                   id="catBuscar"
+                  aria-label="Buscar"
                   type="search"
                   className={styles.fieldSelect}
                   placeholder="Negocio, servicio o zona"

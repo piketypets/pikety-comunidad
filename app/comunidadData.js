@@ -919,6 +919,9 @@ const BASE_SERVICIOS = [
   ["veterinarias", "Consultorio Huella Viva", "El Cangrejo", "Calle Vía España, El Cangrejo", "Diurno", "2.0 km", 61, 21, "Vacunación"],
 ];
 
+export const LINK_PROVEEDOR_EJEMPLO =
+  "https://appclientesstaging.pikety.com/discover/specialists/10?type=1";
+
 export const SERVICE_LISTINGS = BASE_SERVICIOS.map((fila, i) => {
   const base = fila[7];
   const servicio = fila[8];
@@ -946,12 +949,9 @@ export const SERVICE_LISTINGS = BASE_SERVICIOS.map((fila, i) => {
       FOTOS_PROYECTO[(i + 3) % FOTOS_PROYECTO.length],
       FOTOS_PROYECTO[(i + 6) % FOTOS_PROYECTO.length],
     ],
-    link: `https://appclientesstaging.pikety.com/discover/specialists/${10 + i}?type=1`,
+    link: LINK_PROVEEDOR_EJEMPLO,
   };
 });
-
-export const LINK_PROVEEDOR_EJEMPLO =
-  "https://appclientesstaging.pikety.com/discover/specialists/10?type=1";
 
 export const PRODUCT_CATEGORIES = {
   Alimentos: [
