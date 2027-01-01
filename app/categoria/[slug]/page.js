@@ -5,7 +5,9 @@ import { useParams, useRouter, useSearchParams } from "next/navigation";
 import styles from "../../page.module.css";
 import { SiteHeader, SiteFooter } from "../../SiteChrome";
 import {
+  asignarPortadas,
   CATEGORY_CIRCLES,
+  galeriaDesde,
   interpretarBusqueda,
   PRODUCT_CATALOG,
   PRODUCT_CATEGORIES,
@@ -198,6 +200,8 @@ export default function CategoriaPage() {
     return filtrados;
   }, [base, buscar, servicio, horario, disponibilidad, orden]);
 
+  const portadasServicios = asignarPortadas("negocios", lista);
+
   const chips = [
     buscar.trim() && { label: buscar.trim(), clear: () => setBuscar("") },
     servicio !== "todos" && {
@@ -335,6 +339,7 @@ export default function CategoriaPage() {
 
   if (esProductos) {
     const { lista, avisoZona } = productosFiltrados;
+    const portadasProductos = asignarPortadas("productos", lista);
     const chipsProductos = [
       categoriaSubcategoria !== "todas" && {
         label: categoriaSubcategoria,
@@ -511,16 +516,25 @@ export default function CategoriaPage() {
                 </div>
               ) : (
                 <div className={styles.businessGrid} style={{ marginTop: 24 }}>
-                  {lista.map((producto) => (
+                  {lista.map((producto, idx) => {
+                    const conFoto = {
+                      ...producto,
+                      fotos: galeriaDesde(
+                        "productos",
+                        portadasProductos[idx],
+                        producto.categoria
+                      ),
+                    };
+                    return (
                     <button
-                      key={producto.id}
+                      key={conFoto.id}
                       type="button"
                       className={styles.serviceListingCard}
-                      onClick={() => abrirDetalleProducto(producto)}
+                      onClick={() => abrirDetalleProducto(conFoto)}
                     >
                       <span className={styles.productOfferWrap}>
                         <img
-                          src={producto.fotos[0]}
+                          src={portadasProductos[idx]}
                           alt={producto.nombre}
                           className={styles.serviceListingImage}
                         />
@@ -543,7 +557,8 @@ export default function CategoriaPage() {
                         </span>
                       </span>
                     </button>
-                  ))}
+                    );
+                  })}
                 </div>
               )}
             </div>
@@ -814,16 +829,22 @@ export default function CategoriaPage() {
                 style={{ marginTop: 28 }}
                 aria-label="Negocios de la categoría"
               >
-                {lista.map((provider) =>
+                {lista.map((provider, idx) =>
                   esServicio ? (
                     <button
                       key={provider.id}
                       type="button"
                       className={styles.serviceListingCard}
-                      onClick={() => abrirDetalle(provider)}
+                      onClick={() =>
+                        abrirDetalle({
+                          ...provider,
+                          foto: portadasServicios[idx],
+                          fotos: galeriaDesde("negocios", portadasServicios[idx]),
+                        })
+                      }
                     >
                       <img
-                        src={provider.foto}
+                        src={portadasServicios[idx]}
                         alt={provider.nombre}
                         className={styles.serviceListingImage}
                       />

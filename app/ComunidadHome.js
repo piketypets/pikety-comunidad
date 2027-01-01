@@ -6,10 +6,12 @@ import styles from "./page.module.css";
 import { SiteHeader, SiteFooter } from "./SiteChrome";
 import {
   ADOPT_DATA,
+  asignarPortadas,
   BIZ_DATA,
   CATEGORY_CIRCLES,
   DESKTOP_ACCESS,
   FRIENDLY_DATA,
+  galeriaDesde,
   INSURANCE_BANNER,
   buscarHome,
   interpretarBusqueda,
@@ -199,6 +201,12 @@ export default function ComunidadHome() {
       resultadosVisibles && busqueda.trim() ? buscarHome(busqueda) : null,
     [busqueda, resultadosVisibles]
   );
+  const portadasServicios = resultados
+    ? asignarPortadas("negocios", resultados.servicios)
+    : [];
+  const portadasProductos = resultados
+    ? asignarPortadas("productos", resultados.productos)
+    : [];
 
   function handleBusquedaChange(valor) {
     setBusqueda(valor);
@@ -342,15 +350,27 @@ export default function ComunidadHome() {
                           </button>
                         </div>
                         <div className={styles.businessGrid}>
-                          {resultados.servicios.map((item) => (
+                          {resultados.servicios.map((item, idx) => (
                             <button
                               key={item.id}
                               type="button"
                               className={styles.serviceListingCard}
-                              onClick={() => abrirResultado(item, "servicios")}
+                              onClick={() =>
+                                abrirResultado(
+                                  {
+                                    ...item,
+                                    foto: portadasServicios[idx],
+                                    fotos: galeriaDesde(
+                                      "negocios",
+                                      portadasServicios[idx]
+                                    ),
+                                  },
+                                  "servicios"
+                                )
+                              }
                             >
                               <img
-                                src={item.foto}
+                                src={portadasServicios[idx]}
                                 alt={item.nombre}
                                 className={styles.serviceListingImage}
                               />
@@ -383,15 +403,27 @@ export default function ComunidadHome() {
                           </button>
                         </div>
                         <div className={styles.businessGrid}>
-                          {resultados.productos.map((item) => (
+                          {resultados.productos.map((item, idx) => (
                             <button
                               key={item.id}
                               type="button"
                               className={styles.serviceListingCard}
-                              onClick={() => abrirResultado(item, "productos")}
+                              onClick={() =>
+                                abrirResultado(
+                                  {
+                                    ...item,
+                                    fotos: galeriaDesde(
+                                      "productos",
+                                      portadasProductos[idx],
+                                      item.categoria
+                                    ),
+                                  },
+                                  "productos"
+                                )
+                              }
                             >
                               <img
-                                src={item.fotos[0]}
+                                src={portadasProductos[idx]}
                                 alt={item.nombre}
                                 className={styles.serviceListingImage}
                               />

@@ -20,6 +20,33 @@ const FOTO = {
   clinicaC: "https://images.unsplash.com/photo-1700665537650-1bf37979aae0?auto=format&fit=crop&w=600&q=80",
 };
 
+// Fotos de contexto de producto (sin retratos genéricos de mascotas), verificadas HTTP 200.
+const FOTO_PROD = {
+  cuencoPerros: "https://images.unsplash.com/photo-1676193866128-03a926df76ef?auto=format&fit=crop&w=600&q=80",
+  cuencoDetalle: "https://images.unsplash.com/photo-1695169954725-fa757fd7315c?auto=format&fit=crop&w=600&q=80",
+  gatoPlato: "https://images.unsplash.com/photo-1762006496712-30db6d0b5c30?auto=format&fit=crop&w=600&q=80",
+  gatoSeco: "https://images.unsplash.com/photo-1764576504536-dbdfa4cb1d9a?auto=format&fit=crop&w=600&q=80",
+  premiosHueso: "https://images.unsplash.com/photo-1568640347023-a616a30bc3bd?auto=format&fit=crop&w=600&q=80",
+  premiosCuenco: "https://images.unsplash.com/photo-1565674244283-993fb27a215f?auto=format&fit=crop&w=600&q=80",
+  huesoKong: "https://images.unsplash.com/photo-1535294435445-d7249524ef2e?auto=format&fit=crop&w=600&q=80",
+  pelucheElefante: "https://images.unsplash.com/photo-1591946614720-90a587da4a36?auto=format&fit=crop&w=600&q=80",
+  champuBlanco: "https://images.unsplash.com/photo-1740046701720-1601d477326a?auto=format&fit=crop&w=600&q=80",
+  frascoMesa: "https://images.unsplash.com/photo-1597931752949-98c74b5b159f?auto=format&fit=crop&w=600&q=80",
+  locionFrasco: "https://images.unsplash.com/photo-1704307068094-c2c88c467014?auto=format&fit=crop&w=600&q=80",
+  botellaAzul: "https://images.unsplash.com/photo-1673482192758-7d3ae2b716f3?auto=format&fit=crop&w=600&q=80",
+  collarCuero: "https://images.unsplash.com/photo-1546687813-3fcc1c363a07?auto=format&fit=crop&w=600&q=80",
+  correaNegra: "https://images.unsplash.com/photo-1555265626-8ed04bde01a1?auto=format&fit=crop&w=600&q=80",
+  correaBoca: "https://images.unsplash.com/photo-1683444066011-bb456c79d79d?auto=format&fit=crop&w=600&q=80",
+  cachorroCorrea: "https://images.unsplash.com/photo-1760615303236-e5923d66a450?auto=format&fit=crop&w=600&q=80",
+  casetaMadera: "https://images.unsplash.com/photo-1749703050879-ee1c2eb5d5e9?auto=format&fit=crop&w=600&q=80",
+  baneraToalla: "https://images.unsplash.com/photo-1647002380358-fc70ed2f04e0?auto=format&fit=crop&w=600&q=80",
+  suplementos: "https://images.unsplash.com/photo-1606235357537-84aea24d4c4f?auto=format&fit=crop&w=600&q=80",
+  instrumentoMedico: "https://images.unsplash.com/photo-1647853042468-a152e59ab9b2?auto=format&fit=crop&w=600&q=80",
+  secadorPelo: "https://images.unsplash.com/photo-1727510190155-51abda425a82?auto=format&fit=crop&w=600&q=80",
+  baneraPerro: "https://images.unsplash.com/photo-1583534778255-5d67d3dcf95d?auto=format&fit=crop&w=600&q=80",
+  cepilloDientes: "https://images.unsplash.com/photo-1632236705239-ac6f4908638d?auto=format&fit=crop&w=600&q=80",
+};
+
 export const NAV_ITEMS = [
   { id: "comunidad", label: "Comunidad", active: true },
   { id: "negocios", label: "Negocios", active: false, destino: "/categoria/negocios" },
@@ -275,7 +302,7 @@ export const PROD_DATA = [
     nombre: "Alimento balanceado adulto",
     categoria: "Alimento",
     precio: "Ref. desde $14 USD",
-    img: FOTO.goldenOutdoor,
+    img: FOTO_PROD.cuencoPerros,
     desc: "Fórmulas nutritivas disponibles en tiendas locales aliadas en Panamá.",
   },
   {
@@ -283,7 +310,7 @@ export const PROD_DATA = [
     nombre: "Juguetes interactivos",
     categoria: "Juguetes",
     precio: "Ref. desde $9 USD",
-    img: FOTO.dosPerros,
+    img: FOTO_PROD.huesoKong,
     desc: "Opciones de estimulación y juego seguro para perros y gatos.",
   },
   {
@@ -291,7 +318,7 @@ export const PROD_DATA = [
     nombre: "Higiene y cuidado diario",
     categoria: "Farmacia / Higiene",
     precio: "Ref. desde $12 USD",
-    img: "https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=600&q=80",
+    img: FOTO_PROD.champuBlanco,
     desc: "Champús suaves, cepillos y artículos de higiene preventiva.",
   },
   {
@@ -299,7 +326,7 @@ export const PROD_DATA = [
     nombre: "Arneses y correas de paseo",
     categoria: "Accesorios",
     precio: "Ref. desde $16 USD",
-    img: "https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=600&q=80",
+    img: FOTO_PROD.collarCuero,
     desc: "Diseño cómodo y resistente para caminatas diarias.",
   },
 ];
@@ -887,36 +914,86 @@ export const SERVICIOS_CATEGORIAS = new Set([
   "veterinarias",
 ]);
 
-const FOTOS_PROYECTO = [
-  FOTO.dosPerros, FOTO.perroFlor, FOTO.grooming, FOTO.perroDorado,
-  FOTO.perroMarron, FOTO.cachorro, FOTO.gato, FOTO.goldenOutdoor,
-  FOTO.clinicaA, FOTO.clinicaC,
+// Dos universos disjuntos: negocios (servicio/clínica/mascota) y productos (objeto/contexto de uso).
+// Los productos se agrupan por categoría para que la foto corresponda a la ficha.
+export const FOTOS_NEGOCIOS = [
+  FOTO.clinicaC, FOTO.clinicaA, FOTO.grooming, FOTO.dosPerros,
+  FOTO.perroFlor, FOTO.clinicaB, FOTO.perroDorado, FOTO.cachorro,
+  FOTO.perroMarron, FOTO.personaGato, FOTO.goldenOutdoor, FOTO.gato,
+  FOTO.perroLengua, FOTO.restaurante, FOTO.cafeteria, FOTO.playa,
 ];
 
-const FOTOS_SERVICIO = {
-  guarderias: [FOTO.dosPerros, FOTO.perroFlor, FOTO.goldenOutdoor, FOTO.perroDorado, FOTO.cachorro],
-  bano: [FOTO.grooming, FOTO.perroDorado, FOTO.perroFlor, FOTO.cachorro, FOTO.gato],
-  entrenamiento: [FOTO.perroMarron, FOTO.dosPerros, FOTO.perroFlor, FOTO.goldenOutdoor, FOTO.cachorro],
-  veterinarias: [FOTO.clinicaC, FOTO.clinicaA, FOTO.clinicaB, FOTO.personaGato, FOTO.cachorro],
+const FOTOS_PRODUCTO_CATEGORIA = {
+  Alimentos: [
+    FOTO_PROD.cuencoPerros, FOTO_PROD.premiosCuenco, FOTO_PROD.gatoPlato,
+    FOTO_PROD.cuencoDetalle, FOTO_PROD.gatoSeco, FOTO_PROD.premiosHueso,
+  ],
+  "Salud y farmacia": [
+    FOTO_PROD.frascoMesa, FOTO_PROD.suplementos, FOTO_PROD.locionFrasco,
+    FOTO_PROD.instrumentoMedico, FOTO_PROD.botellaAzul,
+  ],
+  "Higiene y cuidado": [
+    FOTO_PROD.champuBlanco, FOTO_PROD.baneraToalla, FOTO_PROD.secadorPelo,
+    FOTO_PROD.baneraPerro, FOTO_PROD.cepilloDientes,
+  ],
+  "Accesorios y estilo de vida": [
+    FOTO_PROD.collarCuero, FOTO_PROD.huesoKong, FOTO_PROD.correaNegra,
+    FOTO_PROD.pelucheElefante, FOTO_PROD.correaBoca, FOTO_PROD.cachorroCorrea,
+    FOTO_PROD.casetaMadera,
+  ],
 };
 
-const FOTOS_PRODUCTO = {
-  Alimentos: [FOTO.goldenOutdoor, FOTO.perroDorado, FOTO.gato, FOTO.cachorro, FOTO.perroFlor],
-  "Salud y farmacia": [FOTO.personaGato, FOTO.cachorro, FOTO.clinicaA, FOTO.gato, FOTO.clinicaC],
-  "Higiene y cuidado": [FOTO.grooming, FOTO.perroDorado, FOTO.gato, FOTO.cachorro, FOTO.perroFlor],
-  "Accesorios y estilo de vida": [FOTO.dosPerros, FOTO.perroFlor, FOTO.goldenOutdoor, FOTO.perroMarron, FOTO.gato],
-};
+export const FOTOS_PRODUCTOS = [
+  ...new Set(Object.values(FOTOS_PRODUCTO_CATEGORIA).flat()),
+];
 
-function elegirFotos(pool, indice) {
-  const combos = [];
-  for (let a = 0; a < pool.length - 2; a++) {
-    for (let b = a + 1; b < pool.length - 1; b++) {
-      for (let c = b + 1; c < pool.length; c++) {
-        combos.push([pool[a], pool[b], pool[c]]);
+// Ventana máxima de tarjetas visibles en el viewport (4 columnas × 3 filas en desktop).
+const VENTANA_VISIBLE = 12;
+
+// Reparto sobre la lista visible: prioriza la categoría y evita repetir portada
+// dentro de cualquier ventana de 12 tarjetas, sin importar filtros ni orden.
+export function asignarPortadas(tipo, items) {
+  const pool = tipo === "productos" ? FOTOS_PRODUCTOS : FOTOS_NEGOCIOS;
+  const usadas = [];
+  const contador = {};
+  return items.map((item) => {
+    const clave = tipo === "productos" ? item.categoria : "negocios";
+    const bucket =
+      tipo === "productos"
+        ? FOTOS_PRODUCTO_CATEGORIA[clave] || FOTOS_PRODUCTOS
+        : FOTOS_NEGOCIOS;
+    const n = contador[clave] || 0;
+    contador[clave] = n + 1;
+    const recientes = usadas.slice(-(VENTANA_VISIBLE - 1));
+    let elegida = null;
+    for (let k = 0; k < bucket.length; k++) {
+      const candidata = bucket[(n + k) % bucket.length];
+      if (!recientes.includes(candidata)) {
+        elegida = candidata;
+        break;
       }
     }
-  }
-  return combos[indice % combos.length] || FOTOS_PROYECTO.slice(0, 3);
+    if (!elegida) {
+      elegida =
+        pool.find((c) => !recientes.includes(c)) ||
+        pool[n % pool.length];
+    }
+    usadas.push(elegida);
+    return elegida;
+  });
+}
+
+export function galeriaDesde(tipo, portada, categoria) {
+  const bucket =
+    tipo === "productos"
+      ? FOTOS_PRODUCTO_CATEGORIA[categoria] || FOTOS_PRODUCTOS
+      : FOTOS_NEGOCIOS;
+  const i = Math.max(0, bucket.indexOf(portada));
+  return [
+    portada,
+    bucket[(i + 1) % bucket.length],
+    bucket[(i + 2) % bucket.length],
+  ];
 }
 
 const BASE_SERVICIOS = [
@@ -961,15 +1038,11 @@ const BASE_SERVICIOS = [
 export const LINK_PROVEEDOR_EJEMPLO =
   "https://appclientesstaging.pikety.com/discover/specialists/10?type=1";
 
-const indiceServicios = {};
+const PORTADAS_SERVICIOS = asignarPortadas("negocios", BASE_SERVICIOS);
 export const SERVICE_LISTINGS = BASE_SERVICIOS.map((fila, i) => {
   const base = fila[7];
   const servicio = fila[8];
-  indiceServicios[fila[0]] = (indiceServicios[fila[0]] || 0) + 1;
-  const fotos = elegirFotos(
-    FOTOS_SERVICIO[fila[0]] || FOTOS_PROYECTO,
-    indiceServicios[fila[0]]
-  );
+  const fotos = galeriaDesde("negocios", PORTADAS_SERVICIOS[i]);
   return {
     id: `servicio-${i + 1}`,
     categoria: fila[0],
@@ -1066,14 +1139,10 @@ const DISTANCIAS_PRODUCTOS = [
   "1.15 km", "1.35 km", "1.45 km", "1.65 km", "2.5 km", "2.7 km",
 ];
 
-const indiceProductos = {};
+const PORTADAS_PRODUCTOS = asignarPortadas("productos", BASE_PRODUCTOS);
 export const PRODUCT_CATALOG = BASE_PRODUCTOS.map((fila, i) => {
   const [nombre, descripcion, precioNum, oferta, categoria, subcategoria, mascota, tiendaIdx, recomendado, vendidos, nuevo] = fila;
-  indiceProductos[categoria] = (indiceProductos[categoria] || 0) + 1;
-  const fotos = elegirFotos(
-    FOTOS_PRODUCTO[categoria] || FOTOS_PROYECTO,
-    indiceProductos[categoria]
-  );
+  const fotos = galeriaDesde("productos", PORTADAS_PRODUCTOS[i], categoria);
   return {
     id: `producto-${i + 1}`,
     nombre,
