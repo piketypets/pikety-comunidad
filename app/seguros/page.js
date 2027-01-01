@@ -53,7 +53,7 @@ export default function SegurosPage() {
           </div>
         </section>
 
-        <section className={styles.sectionBlock}>
+        <section className={styles.sectionBlock} style={{ paddingTop: 0 }}>
           <div className={styles.siteContainer}>
             <div className={styles.brandFilterRow} aria-label="Filtrar por marca">
               {INSURANCE_BRANDS.map((nombre) => (
